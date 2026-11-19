@@ -1,58 +1,171 @@
 <!DOCTYPE html>
 <html lang="it" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZDOS // Unified Platform</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'JetBrains Mono', monospace; background-color: #05070a; color: #00ff88; }
-        .box { background: rgba(10, 15, 24, 0.9); border: 1px solid rgba(0, 255, 136, 0.2); }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELVET CITY // ZDOS NEXUS — Porta di Ingresso</title>
+  <meta name="description" content="La porta principale dell'ecosistema Velvet City e ZDOS. Entra attraverso X. 18+ Consensual Reality Nexus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07050a;
+      --panel: rgba(16, 12, 22, 0.75);
+      --crimson: #e11d48;
+      --crimson-glow: rgba(225, 29, 72, 0.35);
+      --gold: #eab308;
+      --ice: #d7e2ea;
+      --steel: #9aafbb;
+      --velvet: #6d3c44;
+      --text: #f5f0f6;
+      --muted: #a698ad;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(ellipse at top, #1a0a14 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: 'Manrope', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    header {
+      padding: 2rem 1.5rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(225, 29, 72, 0.12); border: 1px solid rgba(225, 29, 72, 0.4);
+      color: #fda4af; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 1rem;
+      border-radius: 999px; margin-bottom: 1.2rem;
+    }
+    .badge::before { content: ''; width: 8px; height: 8px; background: var(--crimson); border-radius: 50%; box-shadow: 0 0 12px var(--crimson); }
+    h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700; line-height: 0.95; letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #fff 30%, #fda4af 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px var(--crimson-glow);
+    }
+    .subtitle {
+      font-family: 'JetBrains Mono', monospace; color: var(--steel); margin-top: 0.8rem;
+      font-size: 0.95rem; letter-spacing: 0.08em;
+    }
+    .hero-x {
+      margin: 2.5rem auto; max-width: 520px; padding: 0 1.5rem;
+    }
+    .x-gate {
+      display: block; background: linear-gradient(145deg, #0f0c14, #1a101c);
+      border: 1px solid rgba(225, 29, 72, 0.5); border-radius: 20px;
+      padding: 2rem; text-align: center; text-decoration: none; color: inherit;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 30px 60px rgba(0,0,0,0.6), 0 0 40px var(--crimson-glow);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative; overflow: hidden;
+    }
+    .x-gate::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(225,29,72,0.15), transparent 70%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .x-gate:hover { transform: translateY(-4px) scale(1.02); border-color: var(--crimson); }
+    .x-gate:hover::before { opacity: 1; }
+    .x-gate h2 {
+      font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 0.4rem;
+    }
+    .x-gate .handle {
+      font-family: 'JetBrains Mono', monospace; color: var(--crimson); font-size: 1.3rem;
+      letter-spacing: 0.05em; margin-bottom: 1rem;
+    }
+    .x-gate p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem; }
+    .enter-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: linear-gradient(135deg, var(--crimson), #be123c); color: white;
+      padding: 0.9rem 1.8rem; border-radius: 12px; font-weight: 700; font-size: 1rem;
+      box-shadow: 0 10px 30px var(--crimson-glow);
+    }
+    .grid {
+      max-width: 1100px; margin: 3rem auto; padding: 0 1.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem;
+    }
+    .card {
+      background: var(--panel); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 1.5rem; backdrop-filter: blur(12px);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: rgba(225,29,72,0.4); transform: translateY(-2px); }
+    .card h3 {
+      font-size: 1.15rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .card p { color: var(--muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem; }
+    .card a {
+      display: inline-flex; color: #fda4af; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    .card a:hover { text-decoration: underline; }
+    footer {
+      text-align: center; padding: 3rem 1.5rem 2rem; color: var(--muted); font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em;
+    }
+    footer strong { color: var(--ice); }
+  </style>
 </head>
-<body class="min-h-screen p-6">
-    <header class="mb-8 flex justify-between items-center">
-        <h1 class="text-2xl font-bold text-emerald-400">ZDOS // UNIFIED PLATFORM</h1>
-        <span class="text-xs text-slate-400">1.4 · DisTel-agi LIVE</span>
-    </header>
+<body>
+  <div class="noise"></div>
+  <header>
+    <div class="badge">18+ CONSENSUAL · REALITY · NEXUS</div>
+    <h1>VELVET<br>CITY</h1>
+    <div class="subtitle">ZDOS SOVEREIGN ECOSYSTEM</div>
+  </header>
 
-    <main class="max-w-5xl mx-auto space-y-6">
-        <div class="box rounded-xl p-6">
-            <h2 class="text-xl text-white mb-2">Hub Centrale · Sorgente Unica</h2>
-            <p class="text-slate-400 text-sm">Annunci, quest e aggiornamenti partono da qui e si sincronizzano automaticamente su X, Discord e Telegram tramite DisTel-agi.</p>
-        </div>
+  <div class="hero-x">
+    <a href="https://x.com/ZDOS_Core" target="_blank" rel="noopener" class="x-gate">
+      <h2>La Porta Principale</h2>
+      <div class="handle">@ZDOS_Core</div>
+      <p>Entra nell'ecosistema attraverso X. Annunci, drop, Meat Radar signals e direttive della Loggia partono da qui e si sincronizzano ovunque.</p>
+      <span class="enter-btn">⚡ Entra su X →</span>
+    </a>
+  </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <a href="https://x.com/ZDOS_Core" class="box rounded-lg p-4 hover:border-emerald-400 transition">
-                <div class="font-bold text-white">X</div>
-                <div class="text-xs text-slate-400">@ZDOS_Core · sync attivo</div>
-            </a>
-            <a href="https://discord.me/zdos-agi" class="box rounded-lg p-4 hover:border-emerald-400 transition">
-                <div class="font-bold text-white">Discord</div>
-                <div class="text-xs text-slate-400">Annunci bidirezionali</div>
-            </a>
-            <a href="https://github.com/high-cde/DisTel-agi" class="box rounded-lg p-4 hover:border-emerald-400 transition">
-                <div class="font-bold text-white">DisTel-agi</div>
-                <div class="text-xs text-slate-400">Bridge layer · v0.2</div>
-            </a>
-        </div>
+  <div class="grid">
+    <div class="card">
+      <h3>💥 Meat Radar 30km</h3>
+      <p>Pulse · Scan · Lock WA. Il radar della carne attiva, dentro 30 km, con aggancio diretto WhatsApp.</p>
+      <a href="https://velvet.x-zdos.it" target="_blank">Apri il Radar →</a>
+    </div>
+    <div class="card">
+      <h3>⚡ ZSwap Hub</h3>
+      <p>$OV / $DSN su Solana. Scambio non-custodial, CA live, tesoreria e portali attivi.</p>
+      <a href="https://swap.x-zdos.it" target="_blank">Apri ZSwap →</a>
+    </div>
+    <div class="card">
+      <h3>🔗 Omni Bridge</h3>
+      <p>X · WhatsApp · Telegram unificati. Dispatch unico, Lodge Card e ID Globale $OV.</p>
+      <a href="https://velvet.x-zdos.it" target="_blank">Entra nel Nexus →</a>
+    </div>
+    <div class="card">
+      <h3>👑 VelvetHub</h3>
+      <p>AGI Arena, Creator Studio e airdrop $OV. La metropoli 18+ sotto le Mistress.</p>
+      <a href="https://github.com/high-cde/VelvetHub" target="_blank">Repo & Hub →</a>
+    </div>
+    <div class="card">
+      <h3>⚙️ ZDOS Core</h3>
+      <p>Sistema operativo sovrano, ZLang, ZComm, nodi e infrastruttura bare-metal.</p>
+      <a href="https://github.com/high-cde/ZDOS" target="_blank">Sorgente →</a>
+    </div>
+    <div class="card">
+      <h3>💋 Lodge Card</h3>
+      <p>Il tuo sigillo OV-XXXX-VELVET. Verifica identità, rango e accesso After Dark.</p>
+      <a href="https://velvet.x-zdos.it" target="_blank">Verifica ID →</a>
+    </div>
+  </div>
 
-        <div class="box rounded-xl p-6">
-            <h3 class="text-lg text-emerald-300 mb-3">Moduli Unificati</h3>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm">
-                <div>• Zlang IDE</div>
-                <div>• ZSwap / zRoute</div>
-                <div>• ZQuest</div>
-                <div>• VelvetHub 18+</div>
-                <div>• Æsir</div>
-                <div>• xCLOUD</div>
-            </div>
-        </div>
-    </main>
-
-    <footer class="mt-12 text-center text-xs text-slate-500">
-        ZDOS Sovereign Ecosystem · high-cde · Nessuna promessa di rendimento
-    </footer>
+  <footer>
+    <strong>VELVET CITY · MEAT RADAR 30KM · 18+ CONSENSUAL</strong><br>
+    BUILD WHAT YOU CAN PROVE ⚡
+  </footer>
 </body>
 </html>
