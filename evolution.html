@@ -1,142 +1,317 @@
 <!DOCTYPE html>
-<html lang="it" class="dark">
+<html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VELVET NEXUS — Evoluzione Sovrana ZDOS × OurVelvet</title>
-  <meta name="description" content="La filiera unica e imperiale dell'ecosistema ZDOS e Velvet City. Ingresso sovrano, nessuna doppia voce.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZDOS × VELVET CITY · Sovereign AI & Blockchain Evolution</title>
   <style>
     :root {
-      --bg: #07050a;
+      --bg: #07080d;
+      --surface: rgba(15, 18, 28, 0.84);
+      --surface-2: rgba(22, 26, 40, 0.92);
+      --border: rgba(34, 211, 238, 0.22);
+      --border-crimson: rgba(225, 29, 72, 0.35);
+      --cyan: #22d3ee;
       --crimson: #e11d48;
-      --gold: #eab308;
-      --ice: #d7e2ea;
-      --velvet: #6d3c44;
-      --text: #f5f0f6;
-      --muted: #a698ad;
+      --gold: #fbbf24;
+      --green: #4ade80;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(ellipse at top, #1a0a14 0%, var(--bg) 70%);
+      background: radial-gradient(circle at 15% 10%, rgba(225,29,72,0.14), transparent 38%),
+                  radial-gradient(circle at 85% 20%, rgba(34,211,238,0.14), transparent 42%),
+                  var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
-      line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      padding-top: 68px;
+      padding-bottom: 108px;
     }
-    header {
-      text-align: center;
-      padding: 4rem 1.5rem 2rem;
+    /* TOP NAVBAR */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(7, 8, 13, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(225, 29, 72, 0.15);
-      border: 1px solid var(--crimson);
-      color: #fda4af;
-      padding: 0.5rem 1.2rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: var(--text);
+    }
+    .brand span { color: var(--cyan); }
+    .brand em { font-style: normal; color: var(--crimson); }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      font-size: 12px; font-weight: 600; text-decoration: none;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--text);
+      background: rgba(255,255,255,0.03); transition: 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .nav-btn.agi {
+      background: linear-gradient(135deg, rgba(34,211,238,0.18), rgba(225,29,72,0.22));
+      border-color: var(--cyan); color: #fff;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
+
+    /* HERO */
+    .hero {
+      text-align: center; padding: 28px 16px 22px;
+      border: 1px solid var(--border); border-radius: 20px;
+      background: var(--surface); backdrop-filter: blur(12px);
+      margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--cyan);
+      border: 1px solid var(--border); background: rgba(34,211,238,0.08);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
     }
     h1 {
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      font-weight: 900;
-      background: linear-gradient(180deg, #fff 20%, #fda4af 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 0.95;
+      font-size: clamp(28px, 6vw, 48px); font-weight: 900; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), #fda4af);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
     }
-    .subtitle { color: var(--ice); margin-top: 1rem; font-size: 1.1rem; letter-spacing: 0.08em; }
-    .filiera {
-      max-width: 900px;
-      margin: 3rem auto;
-      padding: 0 1.5rem;
-      display: grid;
-      gap: 1.5rem;
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 18px; font-size: 15px; }
+
+    /* CONNECTORS BAR */
+    .connectors {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 10px;
     }
-    .path {
-      background: rgba(16, 12, 22, 0.8);
-      border: 1px solid rgba(225, 29, 72, 0.3);
-      border-radius: 16px;
-      padding: 2rem;
-      transition: border-color 0.3s, transform 0.3s;
+    .conn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; text-decoration: none; color: var(--text);
+      padding: 7px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.09);
+      transition: 0.2s;
     }
-    .path:hover { border-color: var(--crimson); transform: translateY(-4px); }
-    .path h2 { color: var(--gold); margin-bottom: 0.5rem; }
-    .path p { color: var(--muted); margin-bottom: 1rem; }
-    .path a {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--crimson), #be123c);
-      color: white;
-      padding: 0.8rem 1.6rem;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 700;
+    .conn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .conn b { color: var(--gold); font-weight: 700; }
+
+    /* AGI CHAT CONSOLE */
+    .agi-box {
+      border: 1px solid var(--border); border-radius: 20px;
+      background: var(--surface); backdrop-filter: blur(14px);
+      padding: 18px; margin-bottom: 22px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
     }
-    footer {
-      text-align: center;
-      padding: 4rem 1.5rem 2rem;
-      color: var(--muted);
-      font-size: 0.85rem;
+    .agi-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px;
     }
-    footer strong { color: var(--ice); }
+    .agi-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; color: var(--cyan); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .core-switch { display: flex; gap: 6px; }
+    .core-btn {
+      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14); background: transparent; color: var(--muted); cursor: pointer;
+    }
+    .core-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(34,211,238,0.12); }
+    .chat-log {
+      height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      padding: 10px; border-radius: 12px; background: rgba(5, 6, 10, 0.72);
+      border: 1px solid rgba(255,255,255,0.06); margin-bottom: 12px; font-size: 13.5px;
+    }
+    .msg { padding: 9px 12px; border-radius: 12px; max-width: 88%; word-break: break-word; }
+    .msg.sys { align-self: flex-start; background: rgba(34,211,238,0.09); border: 1px solid rgba(34,211,238,0.22); color: #e0f2fe; }
+    .msg.usr { align-self: flex-end; background: rgba(225,29,72,0.18); border: 1px solid rgba(225,29,72,0.35); color: #fff; }
+    .msg small { display: block; font-size: 10px; opacity: 0.72; margin-bottom: 3px; font-family: monospace; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-input {
+      flex: 1; background: rgba(10, 12, 18, 0.95); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 14px; border-radius: 12px; font-size: 14px; outline: none;
+    }
+    .chat-input:focus { border-color: var(--cyan); }
+    .chat-send {
+      background: linear-gradient(135deg, var(--cyan), #0284c7); color: #041019;
+      font-weight: 800; border: none; border-radius: 12px; padding: 0 18px; cursor: pointer; font-size: 13px;
+    }
+
+    /* ARCHITECTURE GRID */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card.velvet { border-color: var(--border-crimson); }
+    .card h2 { font-size: 16px; letter-spacing: 0.04em; color: var(--gold); margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: #d1d5db; margin-bottom: 16px; }
+    .cta {
+      display: inline-block; text-align: center; text-decoration: none; font-weight: 700; font-size: 13px;
+      padding: 10px 16px; border-radius: 10px; background: var(--crimson); color: #fff;
+    }
+    .cta.cyan { background: rgba(34,211,238,0.15); border: 1px solid var(--cyan); color: var(--cyan); }
+
+    /* TELEMETRY FOOTER */
+    .vcpu-bar {
+      background: rgba(10, 12, 18, 0.92); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; font-family: monospace; font-size: 12px;
+    }
+    .vcpu-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .vcpu-top strong { color: var(--gold); }
+    #vcpu-badge { color: var(--green); font-weight: 700; }
+    #vcpu-cores { color: var(--muted); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="badge">18+ CONSENSUAL · SOVEREIGN · NEXUS</div>
-    <h1>EVOLUZIONE<br>EPICA</h1>
-    <div class="subtitle">LA FILIERA UNICA · ZDOS × VELVET CITY</div>
-  </header>
 
-  <div class="filiera">
-    <div class="path">
-      <h2>01 · NUCLEO ZDOS</h2>
-      <p>Ingresso tecnico sovrano. Phantom in sola lettura, ZLang IDE, ZSwap, ZQuest, xCLOUD, kernel bare-metal. Nessuna promessa di rendimento. Le chiavi restano tue.</p>
-      <a href="https://x-zdos.it/">Entra nel Nucleo →</a>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="https://x-zdos.it/" class="brand"><span>ZDOS</span> × <em>VELVET</em></a>
+      <div class="nav-links">
+        <a href="#zgrok-chat" class="nav-btn agi">⚡ zGrok2 AGI</a>
+        <a href="https://swap.x-zdos.it/" class="nav-btn">ZSwap</a>
+        <a href="https://basket.x-zdos.it/" class="nav-btn">zBASKET</a>
+        <a href="https://ourvelvet.online/" class="nav-btn">Velvet City</a>
+        <a href="https://zdesk.x-zdos.it/" class="nav-btn">ZDesk</a>
+      </div>
     </div>
+  </nav>
 
-    <div class="path">
-      <h2>02 · VELVET CITY 18+</h2>
-      <p>Il club sovrano. Rubina, Zara, Kali. Creator Board, Meat Radar, Dom-Coin L$D, gettone $OV. Consenso assoluto. Safeword: ROSSO.</p>
-      <a href="https://ourvelvet.online/">Apri il Club →</a>
-    </div>
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">Sovereign Bare-Metal · Dual-Grok2 vCPU · Multi-Chain</div>
+      <h1>EVOLUZIONE SOVRANA</h1>
+      <p>Architettura unificata tra kernel bare-metal ZDOS, compilatore ZLang/ZLB2, intelligenza distribuita Dual-Grok2 e liquidità non-custodial su Solana & Polygon.</p>
 
-    <div class="path">
-      <h2>03 · TOKEN & BRIDGE</h2>
-      <p>$DSN ufficiale (Solana + Polygon) e $OV (VELVET) community. Un solo registro. Nessuna duplicazione. Nessun rendimento promesso.</p>
-      <a href="https://swap.x-zdos.it/">Apri ZSwap →</a>
-    </div>
-  </div>
+      <div class="connectors">
+        <a class="conn" href="https://github.com/high-cde" target="_blank" rel="noopener"><b>GitHub</b> high-cde</a>
+        <a class="conn" href="https://huggingface.co/AsapKali/velvet-grok2" target="_blank" rel="noopener"><b>Hugging Face</b> AsapKali/velvet-grok2</a>
+        <a class="conn" href="https://x.com/ZDOS_Core" target="_blank" rel="noopener"><b>X</b> @ZDOS_Core</a>
+        <a class="conn" href="https://ourvelvet.online/" target="_blank" rel="noopener"><b>Discord</b> ZDOS × Velvet</a>
+        <a class="conn" href="https://t.me/" target="_blank" rel="noopener"><b>Telegram</b> Velvet / ZDOS</a>
+      </div>
+    </section>
 
-  <footer>
-    <strong>ASAPKALI · FONDATORE & ADEPTO LEGITTIMO</strong><br>
-    Velvet City non dorme. ZDOS non si piega. ⚡👑
-  </footer>
+    <section id="zgrok-chat" class="agi-box">
+      <div class="agi-head">
+        <div class="agi-title"><span class="dot"></span> SUPER-AGI CONSOLE · zGrok2 Dual-Core</div>
+        <div class="core-switch">
+          <button type="button" class="core-btn active" data-domain="auto">AUTO ROUTER</button>
+          <button type="button" class="core-btn" data-domain="zdos">CORE-0 ZDOS</button>
+          <button type="button" class="core-btn" data-domain="velvet">CORE-1 VELVET</button>
+        </div>
+      </div>
+      <div id="chat-log" class="chat-log">
+        <div class="msg sys"><small>ZCORE-VCPU · KERNEL READY</small>Connesso alla Virtual CPU Dual-Grok2 (:8900). Interroga il nucleo tecnico ZDOS, ZLang, Solana/Polygon o Velvet City.</div>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" class="chat-input" type="text" placeholder="Scrivi un comando o chiedi a zGrok2 AGI..." autocomplete="off" required />
+        <button type="submit" class="chat-send">INVIA ⚡</button>
+      </form>
+    </section>
 
-<div id="zcore-vcpu-telemetry" style="max-width:860px;margin:24px auto;padding:14px 18px;border:1px solid rgba(220,38,38,.45);background:rgba(12,10,16,.88);border-radius:12px;font-family:monospace;font-size:13px;color:#f4f4f5">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-    <strong style="color:#fbbf24">⚡ ZCORE-VCPU · DUAL-GROK2 KERNEL ORCHESTRATOR</strong>
-    <span id="vcpu-badge" style="color:#4ade80">BOOTING...</span>
-  </div>
-  <div id="vcpu-cores" style="margin-top:8px;color:#d4d4d8;line-height:1.5">Sincronizzazione bus /api/vcpu/status in corso...</div>
-</div>
-<script>
-async function refreshVcpu(){
-  try{
-    const r = await fetch('/api/vcpu/status',{cache:'no-store'});
-    const d = await r.json();
-    if(!d.ok) return;
-    const online = Object.entries(d.health||{}).filter(([,v])=>v.online).map(([k])=>k);
-    document.getElementById('vcpu-badge').textContent = `ONLINE · TICKS ${d.ticks} · TASK ${d.dispatched}`;
-    document.getElementById('vcpu-cores').textContent = `CORE-0 [GROK2-ZDOS-SYS :8080] + CORE-1 [AsapKali/velvet-grok2 :4195] · NODI ATTIVI (${online.length}): ${online.join(' · ')}`;
-  }catch(e){
-    document.getElementById('vcpu-badge').textContent = 'STANDBY';
-  }
-}
-refreshVcpu(); setInterval(refreshVcpu, 10000);
-</script>
+    <section class="grid">
+      <article class="card">
+        <div>
+          <h2>01 · NUCLEO ZDOS & ZLANG</h2>
+          <p>Ingresso tecnico sovrano: kernel x86_64 bare-metal, bytecode VM ZLB2, IDE web, ZQuest e nodi RPC dedicati. Le chiavi restano sempre tue.</p>
+        </div>
+        <a href="https://x-zdos.it/ide/" class="cta cyan">Apri ZLang IDE →</a>
+      </article>
 
+      <article class="card velvet">
+        <div>
+          <h2>02 · VELVET CITY & STUDIO</h2>
+          <p>Hub creativo e community 18+ con Zara AGI, Rubina, Creator Board, Meat Radar, Miner Merito e modello neural <code>AsapKali/velvet-grok2</code>.</p>
+        </div>
+        <a href="https://ourvelvet.online/" class="cta">Entra in Velvet City →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <h2>03 · LIQUIDITÀ & BRIDGE</h2>
+          <p>Infrastruttura multi-chain non-custodial per <strong>$DSN</strong> (Solana + Polygon), <strong>$OV</strong>, <strong>L$D</strong> (Dom-Coin) e <strong>$HOLD</strong> con routing diretto.</p>
+        </div>
+        <a href="https://swap.x-zdos.it/" class="cta">Apri ZSwap DEX →</a>
+      </article>
+    </section>
+
+    <section class="vcpu-bar">
+      <div class="vcpu-top">
+        <strong>⚡ ZCORE-VCPU · DUAL-GROK2 KERNEL ORCHESTRATOR</strong>
+        <span id="vcpu-badge">SYNCING...</span>
+      </div>
+      <div id="vcpu-cores">Inizializzazione telemetria bus /api/vcpu/status...</div>
+    </section>
+  </main>
+
+  <script>
+    let selectedDomain = "auto";
+    document.querySelectorAll(".core-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".core-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedDomain = btn.dataset.domain;
+      });
+    });
+
+    const logEl = document.getElementById("chat-log");
+    function appendMsg(role, meta, text) {
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      const sm = document.createElement("small");
+      sm.textContent = meta;
+      const body = document.createElement("div");
+      body.textContent = text;
+      div.appendChild(sm);
+      div.appendChild(body);
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    document.getElementById("chat-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("chat-input");
+      const prompt = inp.value.trim();
+      if (!prompt) return;
+      inp.value = "";
+      appendMsg("usr", `TU · DOMAIN:${selectedDomain.toUpperCase()}`, prompt);
+      try {
+        const res = await fetch("/api/vcpu/dispatch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ domain: selectedDomain, prompt })
+        });
+        const data = await res.json();
+        const rawReply = data?.reply?.body || data?.reply?.error || JSON.stringify(data);
+        let cleanText = rawReply;
+        try {
+          const parsed = JSON.parse(rawReply);
+          cleanText = parsed.response || parsed.reply || parsed.message || parsed.text || rawReply;
+        } catch {}
+        appendMsg("sys", `ZGROK2 · ${(data.routedCore || "CORE").toUpperCase()}`, cleanText);
+      } catch (err) {
+        appendMsg("sys", "ZCORE-VCPU · ERROR", "Errore di connessione al bus /api/vcpu/dispatch");
+      }
+    });
+
+    async function refreshVcpu() {
+      try {
+        const r = await fetch("/api/vcpu/status", { cache: "no-store" });
+        const d = await r.json();
+        if (!d.ok) return;
+        const online = Object.entries(d.health || {}).filter(([, v]) => v.online).map(([k]) => k);
+        document.getElementById("vcpu-badge").textContent = `ONLINE · TICKS ${d.ticks} · TASK ${d.dispatched}`;
+        document.getElementById("vcpu-cores").textContent =
+          `CORE-0 [GROK2-ZDOS-SYS :8080] + CORE-1 [AsapKali/velvet-grok2 :4195] · NODI ATTIVI (${online.length}): ${online.join(" · ")}`;
+      } catch {
+        document.getElementById("vcpu-badge").textContent = "STANDBY";
+      }
+    }
+    refreshVcpu();
+    setInterval(refreshVcpu, 10000);
+  </script>
 </body>
 </html>
