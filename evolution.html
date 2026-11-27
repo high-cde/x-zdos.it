@@ -114,5 +114,29 @@
     <strong>ASAPKALI · FONDATORE & ADEPTO LEGITTIMO</strong><br>
     Velvet City non dorme. ZDOS non si piega. ⚡👑
   </footer>
+
+<div id="zcore-vcpu-telemetry" style="max-width:860px;margin:24px auto;padding:14px 18px;border:1px solid rgba(220,38,38,.45);background:rgba(12,10,16,.88);border-radius:12px;font-family:monospace;font-size:13px;color:#f4f4f5">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <strong style="color:#fbbf24">⚡ ZCORE-VCPU · DUAL-GROK2 KERNEL ORCHESTRATOR</strong>
+    <span id="vcpu-badge" style="color:#4ade80">BOOTING...</span>
+  </div>
+  <div id="vcpu-cores" style="margin-top:8px;color:#d4d4d8;line-height:1.5">Sincronizzazione bus /api/vcpu/status in corso...</div>
+</div>
+<script>
+async function refreshVcpu(){
+  try{
+    const r = await fetch('/api/vcpu/status',{cache:'no-store'});
+    const d = await r.json();
+    if(!d.ok) return;
+    const online = Object.entries(d.health||{}).filter(([,v])=>v.online).map(([k])=>k);
+    document.getElementById('vcpu-badge').textContent = `ONLINE · TICKS ${d.ticks} · TASK ${d.dispatched}`;
+    document.getElementById('vcpu-cores').textContent = `CORE-0 [GROK2-ZDOS-SYS :8080] + CORE-1 [AsapKali/velvet-grok2 :4195] · NODI ATTIVI (${online.length}): ${online.join(' · ')}`;
+  }catch(e){
+    document.getElementById('vcpu-badge').textContent = 'STANDBY';
+  }
+}
+refreshVcpu(); setInterval(refreshVcpu, 10000);
+</script>
+
 </body>
 </html>
