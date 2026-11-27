@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Google Tag Manager (GTM-T9NHG4R3) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9NHG4R3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zlang IDE · ZDOS1.3</title>
+<meta name="description" content="Zlang IDE: editor, compilatore ZLang reale nel browser (WASM) e ancoraggio del bytecode su Solana devnet con Phantom.">
+<meta name="theme-color" content="#070112">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https:; base-uri 'self'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="assets/zide.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="assets/ide.css?v=2nav">
+<link rel="stylesheet" href="/assets/hub/site-nav.css?v=20261121nav3">
+</head>
+<body>
+<header class="top zdos-top" id="zdosTop">
+  <button type="button" class="zdos-menu-btn" id="zdosMenuBtn" aria-label="Apri il menu" aria-haspopup="true" aria-expanded="false" aria-controls="zdosMenu">
+    <img src="/assets/hub/zdos-pixel.svg" width="36" height="36" alt="">
+  </button>
+  <a class="zdos-wordmark" href="https://x-zdos.it/" aria-label="ZDOS, home">ZDOS</a>
+  <span class="zdos-place">IDE</span>
+  <span class="pill" id="netPill" title="Rete Solana per Deploy &amp; Run">Devnet</span>
+  <span class="pill ghost hide-sm" id="wasmPill" title="Stato compilatore WASM">WASM…</span>
+  <span class="grow"></span>
+
+  <button class="btn primary sm zdos-wallet" id="topConnect" type="button">Phantom</button>
+</header>
+
+<div class="app" id="app" data-view="editor">
+  <nav class="rail" aria-label="Pannelli">
+    <button type="button" data-panel="files" class="on" title="File"><span>▤</span><em>File</em></button>
+    <button type="button" data-panel="compile" title="Compila"><span>⚙</span><em>Compila</em></button>
+    <button type="button" data-panel="deploy" title="Deploy &amp; Run"><span>◎</span><em>Deploy</em></button>
+    <button type="button" data-panel="kira" title="K.I.R.A."><span>◈</span><em>K.I.R.A.</em></button>
+    <button type="button" data-panel="zcomm" title="zcomm"><span>⇄</span><em>zcomm</em></button>
+    <button type="button" data-panel="docs" title="Guida"><span>?</span><em>Guida</em></button>
+  </nav>
+
+  <aside class="side glass" id="side">
+    <!-- FILE -->
+    <section class="panel on" data-p="files">
+      <h2>File</h2>
+      <div class="row wrap">
+        <button class="btn sm" id="fNew" type="button">+ Nuovo</button>
+        <button class="btn sm" id="fRename" type="button">Rinomina</button>
+        <button class="btn sm" id="fDelete" type="button">Elimina</button>
+        <label class="btn sm">Carica<input type="file" id="fUpload" accept=".zl,.zlang,.txt" hidden></label>
+        <button class="btn sm" id="fDownload" type="button">Scarica</button>
+      </div>
+      <ul class="tree" id="tree"></ul>
+      <h3>Modelli</h3>
+      <ul class="tree tpl" id="templates"></ul>
+      <p class="tiny muted">I file restano solo in questo browser (localStorage). Nessun upload su server.</p>
+    </section>
+
+    <!-- COMPILE -->
+    <section class="panel" data-p="compile">
+      <h2>Compila</h2>
+      <label class="lbl">Toolchain</label>
+      <select id="toolchain">
+        <option value="zlangc">zlangc v2.5 → bytecode ZLB2</option>
+        <option value="rust">Compiler Rust + VM (WASM)</option>
+      </select>
+      <p class="tiny muted" id="tcNote"></p>
+      <div class="row wrap">
+        <button class="btn primary" id="bCompile" type="button">Compila <kbd>Ctrl+S</kbd></button>
+        <button class="btn" id="bRun" type="button">Esegui su VM</button>
+      </div>
+      <label class="row chk"><input type="checkbox" id="autoCompile" checked> Compila mentre scrivi</label>
+      <div id="compileOut" class="out"></div>
+    </section>
+
+    <!-- DEPLOY -->
+    <section class="panel" data-p="deploy">
+      <h2>Deploy &amp; Run</h2>
+      <label class="lbl">Rete</label>
+      <select id="cluster">
+        <option value="devnet" selected>Solana Devnet (consigliata)</option>
+        <option value="testnet">Solana Testnet</option>
+        <option value="mainnet-beta">Solana Mainnet (SOL reali)</option>
+      </select>
+      <div class="warn hidden" id="mainnetWarn">Mainnet: ogni transazione costa SOL veri e non si può annullare. L’IDE non sposta fondi: scrive solo un memo con l’hash del bytecode, ma la commissione la paghi tu.</div>
+      <div class="card mini">
+        <p><span class="muted">Wallet</span> <code id="dAddr">non collegato</code></p>
+        <p><span class="muted">Saldo</span> <b id="dBal">—</b></p>
+        <p class="tiny muted">Il faucet via RPC di devnet è chiuso: per i SOL di test (senza valore) usa faucet.solana.com con l’indirizzo qui sopra.</p>
+        <div class="row wrap">
+          <button class="btn sm" id="dConnect" type="button">Collega Phantom</button>
+          <button class="btn sm" id="dRefresh" type="button">Aggiorna saldo</button>
+          <a class="btn sm" id="dFaucet" href="https://faucet.solana.com/" target="_blank" rel="noopener">SOL di test ↗ faucet.solana.com</a>
+        </div>
+      </div>
+      <h3>Run</h3>
+      <p class="tiny muted">Esegue il programma sulla VM ZLang reale (Rust → WASM) nel tuo browser. Nessuna rete.</p>
+      <button class="btn" id="dRun" type="button">Esegui localmente</button>
+      <h3>Deploy (ancoraggio)</h3>
+      <p class="tiny">ZLang oggi non genera programmi Solana (SBF/BPF): non esiste un deploy di contratti. Qui il deploy è un <b>ancoraggio</b>: una transazione Memo con lo SHA-256 del bytecode ZLB2, firmata da te in Phantom. Serve come prova pubblica di quale versione hai compilato e quando.</p>
+      <div class="kv" id="anchorPreview"></div>
+      <button class="btn primary" id="dAnchor" type="button">Firma e ancora su Devnet</button>
+      <h3>Verifica</h3>
+      <div class="row"><input id="vSig" placeholder="Firma transazione (signature)" autocomplete="off"><button class="btn sm" id="vBtn" type="button">Verifica</button></div>
+      <ul class="hist" id="anchorHist"></ul>
+    </section>
+
+    <!-- KIRA -->
+    <section class="panel" data-p="kira">
+      <h2>K.I.R.A. Guard</h2>
+      <h3>Analisi del codice</h3>
+      <p class="tiny muted">Regole statiche dell’IDE sui due toolchain reali. Non è un audit.</p>
+      <ul class="lint" id="lintOut"></ul>
+      <h3>Controllo token SPL</h3>
+      <p class="tiny muted">Port parziale dei controlli K.I.R.A. del Radar di zdesk: mint e freeze authority, supply, estensioni. Solo lettura via RPC. Per uno swap con questi controlli (più holder e RugCheck): <a href="https://swap.x-zdos.it/zroute/" target="_blank" rel="noopener">zRoute ↗</a>.</p>
+      <div class="row"><input id="kMint" value="35w74RT77BPSYNpmzpvxmR9wu2ihpgzubKy4bkGHR3F4" autocomplete="off"><select id="kCluster"><option value="mainnet-beta">Mainnet</option><option value="devnet">Devnet</option></select></div>
+      <button class="btn" id="kBtn" type="button">Controlla</button>
+      <div id="kOut" class="out"></div>
+    </section>
+
+    <!-- ZCOMM -->
+    <section class="panel" data-p="zcomm">
+      <h2>zcomm</h2>
+      <p class="tiny">Ogni chiamata RPC dell’IDE passa da <b>zcomm-rpc</b> e viene registrata con la busta del gateway Zcomm v4.0.0 (<code>sender, recipient, payload, timestamp</code>). Come nel gateway originale non c’è cifratura applicativa: il canale è HTTPS verso l’endpoint.</p>
+      <label class="lbl">Endpoint RPC personalizzato per la rete scelta</label>
+      <div class="row"><input id="zRpc" placeholder="vuoto = endpoint pubblico Solana" autocomplete="off"><button class="btn sm" id="zSave" type="button">Salva</button></div>
+      <p class="tiny muted">Endpoint attuale: <code id="zEp"></code></p>
+      <button class="btn sm" id="zPing" type="button">Test connessione</button>
+      <ul class="hist" id="zLog"></ul>
+    </section>
+
+    <!-- DOCS -->
+    <section class="panel" data-p="docs">
+      <h2>Guida</h2>
+      <h3>Cosa compila davvero</h3>
+      <table class="tbl">
+        <tr><th>Istruzione</th><th>zlangc</th><th>VM Rust</th></tr>
+        <tr><td><code>emit testo</code></td><td>0x01</td><td>stampa</td></tr>
+        <tr><td><code>let x = 100</code></td><td>0x02</td><td>LOAD + STORE</td></tr>
+        <tr><td><code>let x = a - b</code></td><td>0x02</td><td>SUB</td></tr>
+        <tr><td><code>if x == 1 jump l</code></td><td>0x03</td><td>ignorata</td></tr>
+        <tr><td><code>etichetta:</code></td><td>0x04</td><td>ignorata</td></tr>
+        <tr><td><code>wait</code></td><td>0x05</td><td>ignorata</td></tr>
+        <tr><td><code>storage.read "p"</code></td><td>0x06</td><td>ignorata</td></tr>
+        <tr><td><code># commento</code></td><td>—</td><td>—</td></tr>
+      </table>
+      <p class="tiny">La specifica completa in <code>docs/language-spec.md</code> (funzioni, tipi, moduli) è un progetto: i compilatori attuali non la implementano ancora.</p>
+      <h3>Dati on-chain (namespace chain/)</h3>
+      <p class="tiny"><code>storage.read "chain/…"</code> è compilato da zlangc come ogni storage.read. Quando premi Esegui, dopo la VM l’host dell’IDE legge quei percorsi in sola lettura con RPC pubblici e scrive il risultato in console. Non è la VM a leggerli.</p>
+      <ul class="tiny">
+        <li><code>chain/solana/mainnet/mint/&lt;MINT&gt;</code></li>
+        <li><code>chain/solana/mainnet/balance/@wallet/&lt;MINT&gt;</code></li>
+        <li><code>chain/solana/mainnet/sol/@wallet</code></li>
+        <li><code>chain/polygon/erc20/&lt;0x…&gt;</code></li>
+      </ul>
+      <p class="tiny">Modelli pronti: <code>dsn-solana</code>, <code>dsn-polygon</code>, <code>velvet-ov</code>, <code>saldi-wallet</code>. Guida completa ed esempi sul <a href="/dev/">portale sviluppatori</a>.</p>
+      <h3>Origine del codice</h3>
+      <ul class="tiny">
+        <li>zlangc: port JS fedele di <code>zlang/tools/zlangc.py</code>, verificato byte per byte.</li>
+        <li>VM: <code>zlang/src/compiler</code> + <code>zlang/src/vm</code> compilati in WASM senza modifiche.</li>
+        <li>Firma: solo Phantom. Nessuna chiave sul server.</li>
+      </ul>
+      <p class="tiny muted">© 2026 ZDOS1.3 — P.IVA 11040550961 · Licenza proprietaria ZSEL, tutti i diritti riservati.</p>
+    </section>
+  </aside>
+
+  <main class="main">
+    <div class="tabs" id="tabs"></div>
+    <div class="editor" id="editorWrap"><textarea id="editor"></textarea></div>
+    <div class="console glass" id="console">
+      <div class="chead"><b>Console</b><span class="grow"></span><button class="btn xs" id="cClear" type="button">Pulisci</button><button class="btn xs" id="cToggle" type="button">▾</button></div>
+      <div class="clog" id="clog" role="log" aria-live="polite"></div>
+    </div>
+  </main>
+</div>
+
+<nav class="mbar" aria-label="Vista mobile">
+  <button type="button" data-view="editor" class="on">Editor</button>
+  <button type="button" data-view="panel">Pannello</button>
+  <button type="button" data-view="console">Console</button>
+</nav>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox glass">
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <div class="row end"><button class="btn" id="mNo" type="button">Annulla</button><button class="btn primary" id="mYes" type="button">Conferma</button></div>
+  </div>
+</div>
+
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/simple.js"></script>
+<script src="assets/zlang-mode.js"></script>
+<script src="vendor/solana-web3-min.js"></script>
+<script src="assets/zlangc.js"></script>
+<script src="assets/zlang-wasm.js"></script>
+<script src="assets/zcomm.js"></script>
+<script src="assets/kira.js"></script>
+<script src="assets/zhost.js?v=2"></script>
+<script src="assets/ide.js?v=3"></script>
+<script src="/assets/hub/site-nav.js?v=20261121nav" defer></script>
+  <script src="/portal-assets/velvet-dock.js" defer></script>
+<!-- ZDOS-UNIFIED-COINS-V1 -->
+<div id="zdos-coin-registry" data-coins="BONK,OV,DSN,LSD,L$D,XZSOL,CAKE,WBNB,SOL" data-lsd-peg="0.0064" data-zx-pay="https://zx.x-zdos.it/" style="display:none;">
+  ZDOS Assets: BONK · $OV · $DSN · Dom-Coin L$D (€0.0064) · $xzSOL · CAKE · WBNB · SOL · ZX Pay https://zx.x-zdos.it/
+</div>
+<script src="https://x-zdos.it/api/monetary/sdk.js" defer></script>
+
+<!-- ZDOS IDE: VDEFI SIGNED INTENT READER -->
+<section id="zdos-ide-intent-bridge" style="margin:14px 0;padding:12px 14px;border-radius:10px;background:rgba(10,16,28,0.86);border:1px solid rgba(108,229,255,0.35);font-family:monospace;color:#e6f6ff;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <strong style="color:#6ce5ff;letter-spacing:0.04em;">ZLANG IDE · SIGNED vDEFI INTENT</strong>
+    <span id="ide-intent-badge" style="font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(108,229,255,0.14);color:#8ef0ff;">SCANNING...</span>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <button type="button" id="ide-reload-intent-btn" style="padding:6px 10px;border-radius:7px;border:1px solid rgba(108,229,255,0.45);background:rgba(30,140,180,0.22);color:#aeeeff;font-family:monospace;font-size:12px;cursor:pointer;">Ricarica Intent</button>
+    <button type="button" id="ide-copy-zlang-btn" style="padding:6px 10px;border-radius:7px;border:1px solid rgba(155,120,255,0.45);background:rgba(120,82,255,0.24);color:#e4d8ff;font-family:monospace;font-size:12px;cursor:pointer;">Copia Snippet ZLang</button>
+    <button type="button" id="ide-dispatch-intent-btn" style="padding:6px 10px;border-radius:7px;border:1px solid rgba(108,229,255,0.5);background:rgba(38,165,205,0.28);color:#aef4ff;font-family:monospace;font-size:12px;cursor:pointer;">Invia a /api/vdefi/intent</button>
+  </div>
+  <pre id="ide-intent-view" style="margin:0;padding:10px;border-radius:8px;background:rgba(4,8,15,0.75);font-size:12px;line-height:1.45;white-space:pre-wrap;word-break:break-all;color:#cde4f7;">In attesa di dati...</pre>
+</section>
+<script>
+(function initZdosIdeIntentBridge() {
+  const badgeEl = document.getElementById("ide-intent-badge");
+  const reloadBtn = document.getElementById("ide-reload-intent-btn");
+  const copyBtn = document.getElementById("ide-copy-zlang-btn");
+  const sendBtn = document.getElementById("ide-dispatch-intent-btn");
+  const viewEl = document.getElementById("ide-intent-view");
+  if (!badgeEl || !viewEl) return;
+
+  let activeIntent = null;
+
+  function parseUrlIntent() {
+    try {
+      const params = new URLSearchParams(window.location.search || "");
+      const raw = params.get("vdefi_intent");
+      return raw ? JSON.parse(decodeURIComponent(raw)) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function parseStorageIntent() {
+    try {
+      const raw = localStorage.getItem("zdos_ide_last_signed_intent");
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function toZlangSnippet(intent) {
+    const signer = String(intent.signer || "");
+    const fromA = String(intent.from || "xzSOL");
+    const toA = String(intent.to || "DSN");
+    const amt = Number(intent.amount || 0);
+    const sha = String(intent.msgSha256 || "");
+    return [
+      "module vdefi_signed_intent {",
+      '  const SIGNER: str = "' + signer + '";',
+      '  const FROM_ASSET: str = "' + fromA + '";',
+      '  const TO_ASSET: str = "' + toA + '";',
+      "  const AMOUNT: f64 = " + amt + ";",
+      '  const MSG_SHA256: str = "' + sha + '";',
+      "",
+      "  fn intent_summary() -> str {",
+      '    return "' + fromA + "->" + toA + '";',
+      "  }",
+      "}"
+    ].join("\n");
+  }
+
+  function refreshIntentView() {
+    const urlData = parseUrlIntent();
+    const storeData = parseStorageIntent();
+    activeIntent = storeData && storeData.signature
+      ? { ...urlData, ...storeData, _source: urlData ? "url+localStorage" : "localStorage" }
+      : (urlData ? { ...urlData, _source: "url_query" } : null);
+
+    window.ZDOS_ACTIVE_VDEFI_INTENT = activeIntent;
+
+    if (!activeIntent) {
+      badgeEl.textContent = "NO INTENT";
+      viewEl.textContent = "Nessun intento trovato in ?vdefi_intent= o localStorage (zdos_ide_last_signed_intent).";
+      return;
+    }
+
+    const signedOk = Boolean(activeIntent.signature);
+    badgeEl.textContent = signedOk ? "SIGNED (" + activeIntent._source + ")" : "DRAFT (" + activeIntent._source + ")";
+    viewEl.textContent =
+      JSON.stringify(activeIntent, null, 2) +
+      "\n\n--- ZLANG PREVIEW ---\n" +
+      toZlangSnippet(activeIntent);
+  }
+
+  if (reloadBtn) reloadBtn.addEventListener("click", refreshIntentView);
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      if (!activeIntent) return;
+      const snippet = toZlangSnippet(activeIntent);
+      try {
+        await navigator.clipboard.writeText(snippet);
+        badgeEl.textContent = "ZLANG COPIED";
+      } catch {
+        viewEl.textContent = snippet;
+      }
+    });
+  }
+
+  if (sendBtn) {
+    sendBtn.addEventListener("click", async () => {
+      if (!activeIntent || !activeIntent.signature) {
+        viewEl.textContent = "Manca la firma Ed25519 nell'intento: firma prima dalla sezione Dev o Phantom.";
+        return;
+      }
+      try {
+        const res = await fetch("/api/vdefi/intent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(activeIntent)
+        });
+        const data = await res.json();
+        badgeEl.textContent = res.ok && data.ok !== false ? "REGISTERED" : "REJECTED (" + res.status + ")";
+        viewEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        badgeEl.textContent = "SEND ERROR";
+        viewEl.textContent = String(err.message || err);
+      }
+    });
+  }
+
+  refreshIntentView();
+})();
+</script>
+
+</body>
+</html>

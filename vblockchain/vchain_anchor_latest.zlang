@@ -1,0 +1,14 @@
+// Auto-generated ZDOS vBLOCKCHAIN Anchor Receipt (ZLang / ZLB2)
+module vchain_anchor_state {
+  const CHAIN_ID: str = "zdos-vblockchain-xzsol-mainnet";
+  const NATIVE_ASSET: str = "xzSOL";
+  const BLOCK_HEIGHT: u64 = 2;
+  const HEAD_HASH: str = "91b23e6f083fe37dcb9bed61201dfeacbbd4cf6ee1f6ba36364dfe1aabd24c44";
+  const RECEIPT_HASH: str = "1387e11b4c990f442bb2bda6e3f73561b622e286636bafa5060340d50c137e0d";
+  const ANCHORED_AT: str = "2026-11-27T19:33:33.261Z";
+  const SOLANA_TX: str = "ERR:{"code":-32002,"message":"Transaction simulation failed: This account may not be used to pay transaction fees","data":{"accounts":null,"err":"InvalidAccountForFee","fee":null,"innerInstructions":null,"loadedAccountsDataSize":0,"loadedAddresses":null,"logs":[],"postBalances":null,"postTokenBalances":null,"preBalances":null,"preTokenBalances":null,"replacementBlockhash":null,"returnData":null,"unitsConsumed":0}}";
+
+  fn verify_anchor() -> str {
+    return HEAD_HASH;
+  }
+}

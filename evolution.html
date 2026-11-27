@@ -770,5 +770,406 @@
     syncTelemetry();
     setInterval(syncTelemetry, 10000);
   </script>
+
+<!-- ZDOS VCHAIN ANCHOR RECEIPT WIDGET -->
+<section id="zdos-vchain-anchor-box" style="margin:18px 0;padding:14px 16px;border-radius:12px;background:rgba(12,18,28,0.72);backdrop-filter:blur(10px);border:1px solid rgba(120,220,255,0.22);font-family:monospace;color:#e6f4ff;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+    <strong style="color:#6ce5ff;letter-spacing:0.04em;">ZLANG / SOLANA ANCHOR RECEIPT</strong>
+    <span id="vchain-anchor-badge" style="font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(108,229,255,0.14);color:#8ef0ff;">SYNCING...</span>
+  </div>
+  <div id="vchain-anchor-meta" style="font-size:12px;line-height:1.55;word-break:break-all;color:#cde4f7;">
+    Caricamento ultima ricevuta da /api/vchain/anchors...
+  </div>
+</section>
+<script>
+(async function loadZdosAnchorReceipt() {
+  const metaEl = document.getElementById("vchain-anchor-meta");
+  const badgeEl = document.getElementById("vchain-anchor-badge");
+  if (!metaEl || !badgeEl) return;
+  try {
+    const r = await fetch("/api/vchain/anchors", { cache: "no-store" });
+    const data = await r.json();
+    const item = data && data.latest ? data.latest : null;
+    if (!data || !data.ok || !item) {
+      badgeEl.textContent = "NO RECEIPT";
+      metaEl.textContent = "Nessuna ricevuta disponibile su /api/vchain/anchors.";
+      return;
+    }
+    const h = item.height ?? 0;
+    const head = item.headHash || "";
+    const rec = item.receiptHash || "";
+    const ts = item.ts || "";
+    const sol = item.solanaSig || "LOCAL_ZLANG_ONLY";
+    badgeEl.textContent = "HEIGHT #" + h;
+    metaEl.innerHTML =
+      "<div><b>HEAD:</b> " + head + "</div>" +
+      "<div><b>RECEIPT:</b> " + rec + "</div>" +
+      "<div><b>SOLANA:</b> " + sol + " &nbsp;|&nbsp; <b>TS:</b> " + ts + "</div>";
+  } catch (e) {
+    badgeEl.textContent = "OFFLINE";
+    metaEl.textContent = "Errore lettura /api/vchain/anchors: " + e.message;
+  }
+})();
+</script>
+
+
+<!-- ZDOS VDEFI PHANTOM SIGNER -->
+
+<!-- ZDOS DEV SECTION: INTERNAL IDE SIGNER BRIDGE -->
+<section id="zdos-dev-ide-signer-box" data-section="dev" style="margin:18px 0;padding:14px 16px;border-radius:12px;background:rgba(10,16,26,0.82);backdrop-filter:blur(10px);border:1px solid rgba(108,229,255,0.32);font-family:monospace;color:#e8f6ff;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#6ce5ff;letter-spacing:0.04em;">DEV · FIRMA INTERNA ZLANG IDE</strong>
+    <span id="dev-ide-signer-status" style="font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(108,229,255,0.14);color:#8ef0ff;">IDE KEY: READY</span>
+  </div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+    <button type="button" id="dev-ide-genkey-btn" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(108,229,255,0.45);background:rgba(30,140,180,0.22);color:#aeeeff;font-family:monospace;font-size:12px;cursor:pointer;">Nuova Chiave IDE</button>
+    <select id="dev-ide-from" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(120,220,255,0.25);background:#0b121e;color:#e6f4ff;font-family:monospace;font-size:12px;">
+      <option value="xzSOL">xzSOL (min 6.25)</option>
+      <option value="DSN">DSN (min 1)</option>
+      <option value="OV">OV (min 5)</option>
+      <option value="DOM">DOM / L$D (min 2.5)</option>
+      <option value="HOLD">HOLD (min 1)</option>
+    </select>
+    <select id="dev-ide-to" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(120,220,255,0.25);background:#0b121e;color:#e6f4ff;font-family:monospace;font-size:12px;">
+      <option value="DSN">DSN</option>
+      <option value="xzSOL">xzSOL</option>
+      <option value="OV">OV</option>
+      <option value="DOM">DOM / L$D</option>
+      <option value="HOLD">HOLD</option>
+    </select>
+    <input type="number" id="dev-ide-amount" value="6.25" step="0.25" min="0.01" style="width:105px;padding:7px 10px;border-radius:8px;border:1px solid rgba(120,220,255,0.25);background:#0b121e;color:#e6f4ff;font-family:monospace;font-size:12px;" />
+    <button type="button" id="dev-ide-sign-btn" style="padding:7px 14px;border-radius:8px;border:1px solid rgba(155,120,255,0.5);background:rgba(120,82,255,0.28);color:#e4d8ff;font-family:monospace;font-size:12px;cursor:pointer;">Firma Interna IDE</button>
+    <button type="button" id="dev-ide-send-btn" style="padding:7px 14px;border-radius:8px;border:1px solid rgba(108,229,255,0.5);background:rgba(38,165,205,0.28);color:#aef4ff;font-family:monospace;font-size:12px;cursor:pointer;">Invia a /api/vdefi/intent</button>
+    <a id="dev-ide-open-link" href="/ide/" target="_blank" rel="noopener" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(108,229,255,0.35);background:rgba(255,255,255,0.05);color:#6ce5ff;font-family:monospace;font-size:12px;text-decoration:none;">Apri in ZLang IDE &rarr;</a>
+  </div>
+
+  <div id="dev-ide-signer-output" style="font-size:12px;line-height:1.55;word-break:break-all;color:#cde4f7;">
+    Genera o usa la chiave interna IDE per firmare localmente l'intento vDeFi e collegarlo a /ide/.
+  </div>
+</section>
+<script>
+(function initZdosDevIdeSigner() {
+  const statusEl = document.getElementById("dev-ide-signer-status");
+  const genBtn = document.getElementById("dev-ide-genkey-btn");
+  const signBtn = document.getElementById("dev-ide-sign-btn");
+  const sendBtn = document.getElementById("dev-ide-send-btn");
+  const openLink = document.getElementById("dev-ide-open-link");
+  const fromEl = document.getElementById("dev-ide-from");
+  const toEl = document.getElementById("dev-ide-to");
+  const amtEl = document.getElementById("dev-ide-amount");
+  const outEl = document.getElementById("dev-ide-signer-output");
+  if (!statusEl || !genBtn || !signBtn || !sendBtn || !outEl) return;
+
+  const STORAGE_KEY = "zdos_ide_ed25519_jwk_v1";
+  const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  let currentKeyPair = null;
+  let currentSignerB58 = null;
+  let lastSignedEnvelope = null;
+
+  function toB58(bytes) {
+    let d = [0];
+    for (let i = 0; i < bytes.length; i++) {
+      let c = bytes[i];
+      for (let j = 0; j < d.length; j++) { c += d[j] << 8; d[j] = c % 58; c = (c / 58) | 0; }
+      while (c > 0) { d.push(c % 58); c = (c / 58) | 0; }
+    }
+    let s = "";
+    for (let i = 0; bytes[i] === 0 && i < bytes.length - 1; i++) s += "1";
+    for (let i = d.length - 1; i >= 0; i--) s += B58[d[i]];
+    return s;
+  }
+
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function bytesToB64(bytes) {
+    let bin = "";
+    const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+    return btoa(bin);
+  }
+
+  async function sha256Hex(str) {
+    const buf = new TextEncoder().encode(str);
+    const digest = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function loadOrCreateKeyPair(forceNew = false) {
+    if (!forceNew) {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const jwk = JSON.parse(saved);
+          const priv = await crypto.subtle.importKey("jwk", jwk, { name: "Ed25519" }, true, ["sign"]);
+          const pubJwk = { kty: jwk.kty, crv: jwk.crv, x: jwk.x, ext: true };
+          const pub = await crypto.subtle.importKey("jwk", pubJwk, { name: "Ed25519" }, true, ["verify"]);
+          currentKeyPair = { privateKey: priv, publicKey: pub };
+          currentSignerB58 = toB58(b64ToBytes(jwk.x.replace(/-/g, "+").replace(/_/g, "/")));
+          statusEl.textContent = "IDE SIGNER: " + currentSignerB58.slice(0, 6) + "..." + currentSignerB58.slice(-4);
+          return currentKeyPair;
+        }
+      } catch {}
+    }
+
+    const kp = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+    const privJwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(privJwk)); } catch {}
+    currentKeyPair = kp;
+    currentSignerB58 = toB58(b64ToBytes(privJwk.x.replace(/-/g, "+").replace(/_/g, "/")));
+    statusEl.textContent = "IDE SIGNER: " + currentSignerB58.slice(0, 6) + "..." + currentSignerB58.slice(-4);
+    return kp;
+  }
+
+  async function buildAndSignIntent() {
+    const kp = await loadOrCreateKeyPair(false);
+    const payload = {
+      chainId: "zdos-vblockchain-xzsol-mainnet",
+      source: "zdos-zlang-ide-internal",
+      from: fromEl ? fromEl.value : "xzSOL",
+      to: toEl ? toEl.value : "DSN",
+      amount: Number(amtEl ? amtEl.value : 6.25),
+      signer: currentSignerB58,
+      nonce: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+      ts: new Date().toISOString()
+    };
+    const message = "ZDOS_VDEFI_INTENT:" + JSON.stringify(payload);
+    const sigBuf = await crypto.subtle.sign({ name: "Ed25519" }, kp.privateKey, new TextEncoder().encode(message));
+    const signature = bytesToB64(new Uint8Array(sigBuf));
+    const msgHash = await sha256Hex(message);
+
+    lastSignedEnvelope = {
+      ...payload,
+      message,
+      signature,
+      encoding: "base64",
+      msgSha256: msgHash
+    };
+
+    try {
+      localStorage.setItem("zdos_ide_last_signed_intent", JSON.stringify(lastSignedEnvelope));
+    } catch {}
+
+    if (openLink) {
+      const q = encodeURIComponent(JSON.stringify({
+        signer: payload.signer,
+        from: payload.from,
+        to: payload.to,
+        amount: payload.amount,
+        msgSha256: msgHash
+      }));
+      openLink.href = "/ide/?vdefi_intent=" + q;
+    }
+
+    outEl.innerHTML =
+      "<div style='color:#8ef0ff;'><b>FIRMA INTERNA IDE GENERATA</b> (Ed25519)</div>" +
+      "<div><b>IDE SIGNER:</b> " + payload.signer + "</div>" +
+      "<div><b>SHA256:</b> " + msgHash + "</div>" +
+      "<div><b>SIG (b64):</b> " + signature.slice(0, 48) + "...</div>";
+
+    return lastSignedEnvelope;
+  }
+
+  genBtn.addEventListener("click", async () => {
+    await loadOrCreateKeyPair(true);
+    lastSignedEnvelope = null;
+    outEl.textContent = "Nuova chiave Ed25519 IDE generata: " + currentSignerB58;
+  });
+
+  signBtn.addEventListener("click", async () => {
+    try {
+      await buildAndSignIntent();
+    } catch (err) {
+      outEl.innerHTML = "<span style='color:#ff9aa2;'>Errore firma IDE:</span> " + (err.message || err);
+    }
+  });
+
+  sendBtn.addEventListener("click", async () => {
+    try {
+      const env = lastSignedEnvelope || await buildAndSignIntent();
+      const res = await fetch("/api/vdefi/intent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(env)
+      });
+      const data = await res.json();
+      if (!res.ok || data.ok === false) {
+        outEl.innerHTML = "<span style='color:#ff9aa2;'>Intent rifiutato (" + res.status + "):</span> " + JSON.stringify(data);
+        return;
+      }
+      const blk = data.block || data;
+      outEl.innerHTML =
+        "<div style='color:#8ef0ff;'><b>INTENT IDE REGISTRATO SU vBLOCKCHAIN</b> (height: #" + (blk.height ?? "") + ")</div>" +
+        "<div><b>HASH:</b> " + (blk.hash || "") + "</div>" +
+        "<div><b>SIGNER:</b> " + env.signer + "</div>";
+      if (typeof loadZdosAnchorReceipt === "function") loadZdosAnchorReceipt();
+    } catch (err) {
+      outEl.innerHTML = "<span style='color:#ff9aa2;'>Errore invio intent IDE:</span> " + (err.message || err);
+    }
+  });
+
+  loadOrCreateKeyPair(false).catch(() => {
+    statusEl.textContent = "IDE KEY: SUBTLE_UNAVAILABLE";
+  });
+})();
+</script>
+
+<section id="zdos-vdefi-phantom-box" style="margin:18px 0;padding:14px 16px;border-radius:12px;background:rgba(12,18,28,0.78);backdrop-filter:blur(10px);border:1px solid rgba(155,120,255,0.28);font-family:monospace;color:#eef4ff;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <strong style="color:#b89cff;letter-spacing:0.04em;">vDeFi INTENT · PHANTOM SIGNER</strong>
+    <span id="vdefi-phantom-wallet-badge" style="font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(184,156,255,0.14);color:#d7c6ff;">WALLET: DISCONNECTED</span>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+    <button type="button" id="vdefi-connect-phantom-btn" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(184,156,255,0.45);background:rgba(120,82,255,0.24);color:#fff;font-family:monospace;font-size:12px;cursor:pointer;">Connect Phantom</button>
+    <select id="vdefi-from-asset" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(120,220,255,0.25);background:#0c1320;color:#e6f4ff;font-family:monospace;font-size:12px;">
+      <option value="xzSOL">xzSOL (min 6.25)</option>
+      <option value="DSN">DSN (min 1)</option>
+      <option value="OV">OV (min 5)</option>
+      <option value="DOM">DOM / L$D (min 2.5)</option>
+      <option value="HOLD">HOLD (min 1)</option>
+    </select>
+    <select id="vdefi-to-asset" style="padding:7px 10px;border-radius:8px;border:1px solid rgba(120,220,255,0.25);background:#0c1320;color:#e6f4ff;font-family:monospace;font-size:12px;">
+      <option value="DSN">DSN</option>
+      <option value="xzSOL">xzSOL</option>
+      <option value="OV">OV</option>
+      <option value="DOM">DOM / L$D</option>
+      <option value="HOLD">HOLD</option>
+    </select>
+    <input type="number" id="vdefi-intent-amount" value="6.25" step="0.25" min="0.01" style="width:110px;padding:7px 10px;border-radius:8px;border:1px solid rgba(120,220,255,0.25);background:#0c1320;color:#e6f4ff;font-family:monospace;font-size:12px;" />
+    <button type="button" id="vdefi-sign-send-btn" style="padding:7px 14px;border-radius:8px;border:1px solid rgba(108,229,255,0.5);background:rgba(38,165,205,0.28);color:#aef4ff;font-family:monospace;font-size:12px;cursor:pointer;">Sign &amp; Send Intent</button>
+  </div>
+  <div id="vdefi-intent-result" style="font-size:12px;line-height:1.55;word-break:break-all;color:#cde4f7;">
+    Collega Phantom per firmare l'intento transazionale prima dell'invio a /api/vdefi/intent.
+  </div>
+</section>
+<script>
+(function initZdosVdefiPhantomSigner() {
+  const badgeEl = document.getElementById("vdefi-phantom-wallet-badge");
+  const connectBtn = document.getElementById("vdefi-connect-phantom-btn");
+  const signSendBtn = document.getElementById("vdefi-sign-send-btn");
+  const fromEl = document.getElementById("vdefi-from-asset");
+  const toEl = document.getElementById("vdefi-to-asset");
+  const amtEl = document.getElementById("vdefi-intent-amount");
+  const outEl = document.getElementById("vdefi-intent-result");
+  if (!badgeEl || !connectBtn || !signSendBtn || !outEl) return;
+
+  let activePubkey = null;
+
+  function getPhantomProvider() {
+    if (window.phantom && window.phantom.solana && window.phantom.solana.isPhantom) {
+      return window.phantom.solana;
+    }
+    if (window.solana && window.solana.isPhantom) {
+      return window.solana;
+    }
+    return null;
+  }
+
+  function bytesToBase64(bytes) {
+    let bin = "";
+    const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+    return btoa(bin);
+  }
+
+  async function connectWallet(onlyIfTrusted = false) {
+    const provider = getPhantomProvider();
+    if (!provider) {
+      badgeEl.textContent = "PHANTOM NOT FOUND";
+      outEl.textContent = "Estensione Phantom non rilevata nel browser.";
+      return null;
+    }
+    const resp = await provider.connect(onlyIfTrusted ? { onlyIfTrusted: true } : undefined);
+    const pubkey = (resp && resp.publicKey ? resp.publicKey : provider.publicKey)?.toString();
+    if (pubkey) {
+      activePubkey = pubkey;
+      badgeEl.textContent = "WALLET: " + pubkey.slice(0, 6) + "..." + pubkey.slice(-4);
+    }
+    return pubkey;
+  }
+
+  connectBtn.addEventListener("click", async () => {
+    try {
+      await connectWallet(false);
+      outEl.textContent = "Wallet Phantom connesso: " + activePubkey;
+    } catch (err) {
+      outEl.textContent = "Connessione Phantom annullata: " + (err.message || err);
+    }
+  });
+
+  signSendBtn.addEventListener("click", async () => {
+    try {
+      const provider = getPhantomProvider();
+      if (!provider) {
+        outEl.textContent = "Installa o abilita Phantom wallet per firmare l'intento.";
+        return;
+      }
+      if (!activePubkey) {
+        await connectWallet(false);
+      }
+      const signer = activePubkey || (provider.publicKey && provider.publicKey.toString());
+      if (!signer) {
+        outEl.textContent = "Public key Phantom non disponibile.";
+        return;
+      }
+
+      const payload = {
+        chainId: "zdos-vblockchain-xzsol-mainnet",
+        from: fromEl ? fromEl.value : "xzSOL",
+        to: toEl ? toEl.value : "DSN",
+        amount: Number(amtEl ? amtEl.value : 6.25),
+        signer: signer,
+        ts: new Date().toISOString()
+      };
+      const messageStr = "ZDOS_VDEFI_INTENT:" + JSON.stringify(payload);
+      const encodedMessage = new TextEncoder().encode(messageStr);
+
+      outEl.textContent = "In attesa di firma su Phantom wallet...";
+      const signed = await provider.signMessage(encodedMessage, "utf8");
+      const sigBytes = signed && signed.signature ? signed.signature : signed;
+      const signatureBase64 = bytesToBase64(sigBytes);
+
+      const response = await fetch("/api/vdefi/intent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...payload,
+          message: messageStr,
+          signature: signatureBase64,
+          encoding: "base64"
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok || data.ok === false) {
+        outEl.innerHTML = "<span style='color:#ff9aa2;'>Intent rifiutato (" + response.status + "):</span> " + JSON.stringify(data);
+        return;
+      }
+
+      const txHash = data.hash || data.txHash || (data.block && data.block.hash) || "";
+      const newHeight = data.height ?? (data.block && data.block.height) ?? "";
+      outEl.innerHTML =
+        "<div style='color:#8ef0ff;'><b>INTENT FIRMATO E REGISTRATO</b> (height: #" + newHeight + ")</div>" +
+        "<div><b>SIGNER:</b> " + signer + "</div>" +
+        "<div><b>SIG (b64):</b> " + signatureBase64.slice(0, 48) + "...</div>" +
+        (txHash ? "<div><b>BLOCK HASH:</b> " + txHash + "</div>" : "");
+
+      if (typeof loadZdosAnchorReceipt === "function") {
+        loadZdosAnchorReceipt();
+      }
+    } catch (err) {
+      outEl.innerHTML = "<span style='color:#ff9aa2;'>Errore firma o invio intent:</span> " + (err.message || err);
+    }
+  });
+
+  connectWallet(true).catch(() => {});
+})();
+</script>
+
 </body>
 </html>

@@ -1,0 +1,5 @@
+.env*
+*id.json
+*.bak*
+*.tmp
+node_modules/
