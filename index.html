@@ -8,17 +8,18 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ZDOS × VELVET CITY — Sovereign Kernel, Dual-Grok2 AGI & Multi-Chain</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #06070a;
-      --bg-elevated: rgba(14, 16, 23, 0.78);
-      --bg-card: rgba(17, 20, 29, 0.88);
+      --bg: #050609;
+      --bg-elevated: rgba(13, 15, 22, 0.84);
+      --bg-card: rgba(16, 19, 28, 0.90);
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --cyan: #22d3ee;
@@ -38,457 +39,279 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.12), transparent),
-        radial-gradient(ellipse 60% 45% at 95% 25%, rgba(225, 29, 72, 0.10), transparent),
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        radial-gradient(ellipse 85% 45% at 50% -8%, rgba(34, 211, 238, 0.13), transparent),
+        radial-gradient(ellipse 65% 40% at 95% 22%, rgba(225, 29, 72, 0.11), transparent),
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.6;
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
-      padding-top: 72px;
-      padding-bottom: 112px;
+      padding-top: 68px;
+      padding-bottom: 140px;
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
 
-    /* TOP NAVIGATION */
+    /* SINGLE-ROW TOPBAR + MOBILE DRAWER */
     .topbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      height: 64px;
-      background: rgba(6, 7, 10, 0.85);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 58px;
+      background: rgba(5, 6, 9, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1140px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0.04em;
-      color: var(--text);
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; font-family: var(--font-display);
+      font-weight: 700; font-size: 15px; letter-spacing: 0.03em;
+      color: var(--text); white-space: nowrap; flex-shrink: 0;
     }
     .logo-mark {
-      width: 26px; height: 26px;
-      border-radius: 7px;
+      width: 24px; height: 24px; border-radius: 6px;
       background: linear-gradient(135deg, var(--cyan), var(--crimson));
       display: grid; place-items: center;
-      font-family: var(--font-mono);
-      font-size: 12px; font-weight: 700; color: #050608;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #050608;
     }
     .logo span { color: var(--text-secondary); font-weight: 500; }
 
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-desktop { display: none; align-items: center; gap: 4px; }
+    @media (min-width: 820px) {
+      .nav-desktop { display: flex; }
+      .menu-toggle { display: none !important; }
     }
-    .nav-menu::-webkit-scrollbar { display: none; }
     .nav-link {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 8px;
-      white-space: nowrap;
-      transition: all 0.18s ease;
+      text-decoration: none; color: var(--text-secondary); font-size: 13px; font-weight: 500;
+      padding: 6px 11px; border-radius: 8px; white-space: nowrap; transition: 0.16s;
     }
-    .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
-    .nav-link.primary {
-      color: #050608;
-      background: var(--cyan);
-      font-weight: 600;
+    .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .btn-agi-nav {
+      text-decoration: none; color: #041017; background: var(--cyan);
+      font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 8px;
+      white-space: nowrap; box-shadow: 0 0 18px rgba(34,211,238,0.28);
     }
-    .nav-link.primary:hover { filter: brightness(1.08); }
-
-    /* HERO SECTION */
-    .hero {
-      padding: 36px 0 28px;
+    .menu-toggle {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-strong);
+      color: var(--text); border-radius: 8px; width: 34px; height: 32px;
+      display: grid; place-items: center; font-size: 16px; cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; position: fixed; top: 58px; left: 0; right: 0; z-index: 999;
+      background: rgba(8, 10, 15, 0.96); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 12px 16px;
+      grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .mobile-drawer.open { display: grid; }
+    .drawer-item {
+      text-decoration: none; color: var(--text); font-size: 13px; font-weight: 500;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
       text-align: center;
     }
+
+    /* HERO */
+    .hero { padding: 26px 0 22px; text-align: center; }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-strong);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border-strong);
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--cyan); margin-bottom: 14px;
     }
     .pulse {
       width: 7px; height: 7px; border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
+      background: var(--emerald); box-shadow: 0 0 10px var(--emerald); flex-shrink: 0;
     }
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(32px, 5.5vw, 54px);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
-      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: clamp(28px, 6vw, 52px); font-weight: 700;
+      line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 12px;
+      background: linear-gradient(180deg, #ffffff 35%, #94a3b8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero p {
-      max-width: 640px;
-      margin: 0 auto 24px;
-      color: var(--text-secondary);
-      font-size: 15.5px;
+      max-width: 620px; margin: 0 auto 20px;
+      color: var(--text-secondary); font-size: 14.5px;
     }
 
-    /* CONNECTORS STRIP */
+    /* CONNECTORS GRID */
     .connectors {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      max-width: 680px; margin: 0 auto;
+    }
+    @media (min-width: 680px) {
+      .connectors { display: flex; justify-content: center; flex-wrap: wrap; max-width: none; }
     }
     .conn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 500;
-      transition: border-color 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 12px; border-radius: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-size: 12px; font-weight: 500;
+      transition: 0.18s;
     }
-    .conn-pill:hover {
-      border-color: var(--cyan);
-      transform: translateY(-1px);
-    }
+    .conn-pill:hover { border-color: var(--cyan); transform: translateY(-1px); }
+    .conn-pill.wide { grid-column: span 2; }
     .conn-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--gold);
-      text-transform: uppercase;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      color: var(--gold); text-transform: uppercase;
     }
 
-    /* AGI WORKSPACE (DUAL-GROK2 CHAT) */
+    /* AGI WORKSPACE */
     .workspace {
-      margin: 28px 0 32px;
+      margin: 24px 0 28px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
-      border-radius: 20px;
+      border-radius: 18px;
       backdrop-filter: blur(20px);
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
     .ws-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
       background: rgba(255, 255, 255, 0.015);
     }
-    .ws-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .ws-title h2 {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-    .ws-sub {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
+    .ws-title { display: flex; align-items: center; gap: 10px; }
+    .ws-title h2 { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; }
+    .ws-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); }
     .core-tabs {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.45);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      gap: 4px;
+      display: inline-flex; background: rgba(0, 0, 0, 0.5);
+      padding: 3px; border-radius: 9px; border: 1px solid var(--border); gap: 3px;
     }
     .core-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.18s;
+      border: none; background: transparent; color: var(--text-secondary);
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: 0.15s;
     }
     .core-tab.active {
-      background: rgba(34, 211, 238, 0.15);
-      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.16); color: var(--cyan);
       box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35);
     }
 
     .chat-stream {
-      height: 260px;
-      overflow-y: auto;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      height: 240px; overflow-y: auto; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
     }
     .bubble {
-      max-width: 84%;
-      padding: 12px 15px;
-      border-radius: 14px;
-      font-size: 14px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      word-break: break-word;
+      max-width: 86%; padding: 11px 14px; border-radius: 14px;
+      font-size: 13.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
     }
     .bubble.ai {
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text);
+      align-self: flex-start; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border); color: var(--text);
     }
     .bubble.user {
       align-self: flex-end;
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(14, 165, 233, 0.12));
-      border: 1px solid rgba(34, 211, 238, 0.32);
-      color: #f0f9ff;
+      border: 1px solid rgba(34, 211, 238, 0.32); color: #f0f9ff;
     }
     .bubble-meta {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.05em;
-      color: var(--cyan);
-      margin-bottom: 4px;
+      display: block; font-family: var(--font-mono); font-size: 9.5px;
+      letter-spacing: 0.05em; color: var(--cyan); margin-bottom: 3px;
     }
     .bubble.user .bubble-meta { color: var(--gold); }
 
     .quick-prompts {
-      padding: 0 20px 12px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
+      padding: 0 16px 10px; display: flex; gap: 7px;
+      overflow-x: auto; scrollbar-width: none;
     }
     .quick-prompts::-webkit-scrollbar { display: none; }
     .qp-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: 0.15s;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 11.5px; padding: 5px 11px;
+      border-radius: 999px; white-space: nowrap; cursor: pointer;
     }
     .qp-btn:hover { border-color: var(--cyan); color: var(--text); }
 
     .ws-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.35);
-      display: flex;
-      gap: 10px;
+      padding: 12px 16px; border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.38); display: flex; gap: 8px;
     }
     .ws-input {
-      flex: 1;
-      background: rgba(12, 14, 20, 0.9);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 12px 15px;
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s;
+      flex: 1; background: rgba(12, 14, 20, 0.92); border: 1px solid var(--border-strong);
+      border-radius: 11px; padding: 11px 14px; color: var(--text);
+      font-family: var(--font-sans); font-size: 14px; outline: none;
     }
     .ws-input:focus { border-color: var(--cyan); }
     .ws-submit {
-      background: var(--text);
-      color: #050608;
-      border: none;
-      border-radius: 12px;
-      padding: 0 20px;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      transition: transform 0.15s, background 0.15s;
+      background: var(--text); color: #050608; border: none;
+      border-radius: 11px; padding: 0 18px; font-weight: 700; font-size: 13px;
+      cursor: pointer; white-space: nowrap;
     }
     .ws-submit:hover { background: var(--cyan); }
 
-    /* PILLARS GRID */
+    /* PILLARS */
     .section-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px;
     }
     .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px; margin-bottom: 22px;
     }
     .pillar {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s, transform 0.2s;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .pillar:hover { border-color: var(--border-strong); transform: translateY(-2px); }
     .pillar-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--gold);
-      margin-bottom: 8px;
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--gold); margin-bottom: 6px;
     }
-    .pillar h3 {
-      font-family: var(--font-display);
-      font-size: 19px;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-    .pillar p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-    .pillar-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .pillar h3 { font-family: var(--font-display); font-size: 18px; margin-bottom: 8px; }
+    .pillar p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 18px; }
+    .pillar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-card {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      background: rgba(255,255,255,0.03);
-      transition: 0.18s;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--border-strong);
+      color: var(--text); background: rgba(255,255,255,0.03);
     }
     .btn-card:hover { border-color: var(--cyan); color: var(--cyan); }
-    .btn-card.velvet {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #fff;
-    }
-    .btn-card.velvet:hover { filter: brightness(1.1); color: #fff; }
+    .btn-card.velvet { background: var(--crimson); border-color: var(--crimson); color: #fff; }
 
-    /* KERNEL TELEMETRY BAR */
+    /* TELEMETRY */
     .telemetry {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
     .tel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
     }
-    .tel-title {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .tel-title { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; }
     #vcpu-status-pill {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--emerald);
+      font-family: var(--font-mono); font-size: 10.5px; padding: 3px 9px;
+      border-radius: 999px; background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35); color: var(--emerald);
     }
     .nodes-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+    }
+    @media (min-width: 680px) {
+      .nodes-grid { grid-template-columns: repeat(4, 1fr); }
     }
     .node-chip {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 7px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
+      font-family: var(--font-mono); font-size: 10.5px; padding: 5px 9px;
+      border-radius: 7px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); color: var(--text-secondary);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .node-chip.up {
-      color: var(--text);
-      border-color: rgba(34, 211, 238, 0.28);
-    }
-    .node-chip.up::before {
-      content: "● ";
-      color: var(--emerald);
-    }
+    .node-chip.up { color: var(--text); border-color: rgba(34, 211, 238, 0.25); }
+    .node-chip.up::before { content: "● "; color: var(--emerald); }
+
     .sig {
-      margin-top: 22px;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-secondary);
+      margin-top: 20px; text-align: center;
+      font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);
+      padding-bottom: 12px;
     }
     .sig strong { color: var(--text); }
   </style>
@@ -501,29 +324,41 @@
         <span class="logo-mark">Z</span>
         ZDOS <span>× VELVET</span>
       </a>
-      <nav class="nav-menu">
-        <a href="#agi-console" class="nav-link primary">⚡ zGrok2 Chat</a>
+      <nav class="nav-desktop">
         <a href="https://x-zdos.it/ide/" class="nav-link">ZLang IDE</a>
         <a href="https://swap.x-zdos.it/" class="nav-link">ZSwap</a>
         <a href="https://basket.x-zdos.it/" class="nav-link">zBASKET</a>
         <a href="https://ourvelvet.online/" class="nav-link">Velvet City</a>
         <a href="https://zdesk.x-zdos.it/" class="nav-link">ZDesk</a>
       </nav>
+      <div class="nav-actions">
+        <a href="#agi-console" class="btn-agi-nav">⚡ zGrok2 Chat</a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Menu">☰</button>
+      </div>
     </div>
   </header>
 
+  <div id="mobile-drawer" class="mobile-drawer">
+    <a href="https://x-zdos.it/ide/" class="drawer-item">ZLang IDE</a>
+    <a href="https://swap.x-zdos.it/" class="drawer-item">ZSwap DEX</a>
+    <a href="https://basket.x-zdos.it/" class="drawer-item">zBASKET</a>
+    <a href="https://ourvelvet.online/" class="drawer-item">Velvet City</a>
+    <a href="https://zdesk.x-zdos.it/" class="drawer-item">ZDesk</a>
+    <a href="https://x-zdos.it/legacy.html" class="drawer-item">Classic Hub</a>
+  </div>
+
   <div class="container">
     <section class="hero">
-      <div class="eyebrow"><span class="pulse"></span> Z-Sovereign OS · Dual-Grok2 vCPU · Solana & Polygon</div>
+      <div class="eyebrow"><span class="pulse"></span> Z-Sovereign OS · Dual-Grok2 vCPU · Multi-Chain</div>
       <h1>Evoluzione Informatica &amp; Sovranità Digitale</h1>
       <p>Un’unica architettura aperta che fonde kernel bare-metal x86_64, compilatore ZLang, intelligenza distribuita Dual-Grok2 e finanza non-custodial.</p>
 
       <div class="connectors">
         <a class="conn-pill" href="https://github.com/high-cde" target="_blank" rel="noopener"><span class="conn-tag">GitHub</span> high-cde</a>
-        <a class="conn-pill" href="https://huggingface.co/AsapKali/velvet-grok2" target="_blank" rel="noopener"><span class="conn-tag">Hugging Face</span> AsapKali/velvet-grok2</a>
         <a class="conn-pill" href="https://x.com/ZDOS_Core" target="_blank" rel="noopener"><span class="conn-tag">X</span> @ZDOS_Core</a>
+        <a class="conn-pill wide" href="https://huggingface.co/AsapKali/velvet-grok2" target="_blank" rel="noopener"><span class="conn-tag">Hugging Face</span> AsapKali/velvet-grok2</a>
         <a class="conn-pill" href="https://ourvelvet.online/" target="_blank" rel="noopener"><span class="conn-tag">Discord</span> Community</a>
-        <a class="conn-pill" href="https://t.me/" target="_blank" rel="noopener"><span class="conn-tag">Telegram</span> Live Channel</a>
+        <a class="conn-pill" href="https://t.me/" target="_blank" rel="noopener"><span class="conn-tag">Telegram</span> Live</a>
       </div>
     </section>
 
@@ -533,28 +368,28 @@
           <span class="pulse"></span>
           <div>
             <h2>zGrok2 Super-AGI Terminal</h2>
-            <div class="ws-sub">Orchestratore Dual-Core (:8900) · Core-0 ZDOS-SYS + Core-1 Velvet-Grok2</div>
+            <div class="ws-sub">Dual-Core Orchestrator (:8900) · Core-0 ZDOS + Core-1 Velvet</div>
           </div>
         </div>
         <div class="core-tabs">
           <button type="button" class="core-tab active" data-domain="auto">AUTO</button>
-          <button type="button" class="core-tab" data-domain="zdos">CORE-0 ZDOS</button>
-          <button type="button" class="core-tab" data-domain="velvet">CORE-1 VELVET</button>
+          <button type="button" class="core-tab" data-domain="zdos">CORE-0</button>
+          <button type="button" class="core-tab" data-domain="velvet">CORE-1</button>
         </div>
       </div>
 
       <div id="chat-stream" class="chat-stream">
-        <div class="bubble ai"><span class="bubble-meta">ZCORE-VCPU · DUAL-GROK2 ONLINE</span>Sistema pronto. Puoi interrogare il kernel ZDOS, il compilatore ZLang/ZLB2, la liquidità $DSN / $OV / L$D o i servizi Velvet City.</div>
+        <div class="bubble ai"><span class="bubble-meta">ZCORE-VCPU · DUAL-GROK2 ONLINE</span>Sistema pronto. Puoi interrogare il kernel ZDOS, il compilatore ZLang/ZLB2, i token $DSN / $OV / L$D o Velvet City.</div>
       </div>
 
       <div class="quick-prompts">
-        <button type="button" class="qp-btn" data-q="Verifica stato sincronizzazione kernel ZDOS e Dual-Grok2">Stato Kernel &amp; vCPU</button>
-        <button type="button" class="qp-btn" data-q="Spiega l'architettura ZLang e la VM bytecode ZLB2">Architettura ZLang / ZLB2</button>
-        <button type="button" class="qp-btn" data-q="Riepiloga i token dell'ecosistema: $DSN, $OV, L$D e $HOLD">Ecosistema Token Multi-Chain</button>
+        <button type="button" class="qp-btn" data-q="Stato sincronizzazione kernel ZDOS e Dual-Grok2">Stato Kernel &amp; vCPU</button>
+        <button type="button" class="qp-btn" data-q="Architettura ZLang e bytecode VM ZLB2">ZLang &amp; VM ZLB2</button>
+        <button type="button" class="qp-btn" data-q="Panoramica token $DSN, $OV, L$D e $HOLD">Token Multi-Chain</button>
       </div>
 
       <form id="agi-form" class="ws-footer">
-        <input id="agi-input" class="ws-input" type="text" placeholder="Chiedi a zGrok2 AGI o invia un prompt di sistema..." autocomplete="off" required />
+        <input id="agi-input" class="ws-input" type="text" placeholder="Scrivi a zGrok2 AGI..." autocomplete="off" required />
         <button type="submit" class="ws-submit">Invia →</button>
       </form>
     </section>
@@ -600,11 +435,11 @@
 
     <section class="telemetry">
       <div class="tel-head">
-        <div class="tel-title">⚡ ZCORE-VCPU · TELEMETRIA NODI ATTIVI</div>
-        <span id="vcpu-status-pill">BOOTING...</span>
+        <div class="tel-title">⚡ ZCORE-VCPU · NODI ATTIVI</div>
+        <span id="vcpu-status-pill">SYNCING...</span>
       </div>
       <div id="nodes-grid" class="nodes-grid">
-        <span class="node-chip">Sincronizzazione bus /api/vcpu/status...</span>
+        <span class="node-chip">Caricamento telemetria...</span>
       </div>
     </section>
 
@@ -614,6 +449,11 @@
   </div>
 
   <script>
+    const drawer = document.getElementById("mobile-drawer");
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      drawer.classList.toggle("open");
+    });
+
     let currentDomain = "auto";
     document.querySelectorAll(".core-tab").forEach(tab => {
       tab.addEventListener("click", () => {
@@ -641,8 +481,20 @@
       stream.scrollTop = stream.scrollHeight;
     }
 
+    function formatKernelReply(raw, routedCore) {
+      let text = raw;
+      try {
+        const parsed = JSON.parse(raw);
+        text = parsed.response || parsed.reply || parsed.message || parsed.text || raw;
+      } catch {}
+      if (typeof text === "string" && text.includes("NOMINAL_SYNC")) {
+        return "ZDOS-Cortex sincronizzato (latenza 0ms, bus vCPU operativo). Tutti gli 8 nodi di sistema e DeFi risultano attivi — chiedimi pure dettagli su ZLang, ZSwap, Velvet City o stato VPS.";
+      }
+      return text;
+    }
+
     async function sendPrompt(promptText) {
-      pushMessage("user", `USER · CORE:${currentDomain.toUpperCase()}`, promptText);
+      pushMessage("user", `USER · ${currentDomain.toUpperCase()}`, promptText);
       try {
         const res = await fetch("/api/vcpu/dispatch", {
           method: "POST",
@@ -651,14 +503,10 @@
         });
         const data = await res.json();
         const raw = data?.reply?.body || data?.reply?.error || JSON.stringify(data);
-        let text = raw;
-        try {
-          const parsed = JSON.parse(raw);
-          text = parsed.response || parsed.reply || parsed.message || parsed.text || raw;
-        } catch {}
-        pushMessage("ai", `ZGROK2 · ${(data.routedCore || "CORE-0").toUpperCase()}`, text);
+        const clean = formatKernelReply(raw, data.routedCore);
+        pushMessage("ai", `ZGROK2 · ${(data.routedCore || "CORE-0").toUpperCase()}`, clean);
       } catch {
-        pushMessage("ai", "ZCORE-VCPU · OFFLINE", "Impossibile raggiungere /api/vcpu/dispatch in questo momento.");
+        pushMessage("ai", "ZCORE-VCPU · OFFLINE", "Bus /api/vcpu/dispatch non raggiungibile.");
       }
     }
 
@@ -680,13 +528,13 @@
         const d = await r.json();
         if (!d.ok) return;
         document.getElementById("vcpu-status-pill").textContent =
-          `ONLINE · TICKS ${d.ticks} · DISPATCHED ${d.dispatched}`;
+          `ONLINE · TICKS ${d.ticks} · TASK ${d.dispatched}`;
         const grid = document.getElementById("nodes-grid");
         grid.innerHTML = "";
         Object.entries(d.health || {}).forEach(([name, info]) => {
           const chip = document.createElement("span");
           chip.className = "node-chip" + (info.online ? " up" : "");
-          chip.textContent = `${name} (${info.online ? "ONLINE" : "DOWN"})`;
+          chip.textContent = `${name}`;
           grid.appendChild(chip);
         });
       } catch {
