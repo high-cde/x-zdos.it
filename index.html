@@ -314,9 +314,127 @@
       padding-bottom: 12px;
     }
     .sig strong { color: var(--text); }
+
+    /* ANIMATED BOT SPLASH INTRO */
+    #zdos-bot-splash {
+      position: fixed; inset: 0; z-index: 99999;
+      background: radial-gradient(circle at 50% 38%, rgba(34,211,238,0.16), rgba(5,6,9,0.98) 65%), #050609;
+      backdrop-filter: blur(22px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
+    }
+    #zdos-bot-splash.hidden {
+      opacity: 0; visibility: hidden; transform: scale(1.03); pointer-events: none;
+    }
+    .bot-stage {
+      position: relative; width: 156px; height: 156px;
+      display: grid; place-items: center; margin-bottom: 20px;
+    }
+    .bot-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 1.5px dashed rgba(34,211,238,0.38);
+      animation: spinSlow 9s linear infinite;
+    }
+    .bot-ring-2 {
+      position: absolute; inset: 14px; border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: #e11d48; border-bottom-color: #22d3ee;
+      animation: spinRev 4.5s linear infinite;
+    }
+    .bot-avatar {
+      width: 96px; height: 96px;
+      animation: botFloat 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 22px rgba(34,211,238,0.45));
+    }
+    .bot-eye { animation: botBlink 3.4s infinite; transform-origin: center; }
+    .bot-antenna-tip { animation: pulseTip 1.2s ease-in-out infinite alternate; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinRev { to { transform: rotate(-360deg); } }
+    @keyframes botFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes botBlink {
+      0%, 46%, 50%, 94%, 98%, 100% { transform: scaleY(1); }
+      48%, 96% { transform: scaleY(0.12); }
+    }
+    @keyframes pulseTip {
+      from { fill: #22d3ee; r: 4; }
+      to { fill: #e11d48; r: 6; }
+    }
+    .splash-tag {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--cyan); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .splash-title {
+      font-family: var(--font-display); font-size: clamp(24px, 5vw, 34px);
+      font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px;
+      background: linear-gradient(90deg, #fff, #22d3ee, #fda4af);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .splash-log {
+      font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary);
+      min-height: 20px; margin-bottom: 16px;
+    }
+    .splash-bar {
+      width: min(280px, 80vw); height: 5px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 20px;
+    }
+    .splash-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #22d3ee, #e11d48);
+      transition: width 0.25s ease;
+    }
+    .splash-actions { display: flex; gap: 10px; align-items: center; }
+    .splash-enter {
+      background: linear-gradient(135deg, #22d3ee, #0284c7);
+      color: #041017; border: none; border-radius: 11px;
+      padding: 10px 20px; font-weight: 700; font-size: 13px; cursor: pointer;
+      box-shadow: 0 0 24px rgba(34,211,238,0.35);
+    }
+    .splash-skip {
+      background: rgba(255,255,255,0.04); color: var(--text-secondary);
+      border: 1px solid var(--border-strong); border-radius: 11px;
+      padding: 10px 14px; font-size: 12px; cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
+
+  <div id="zdos-bot-splash" role="dialog" aria-label="zGrok2 Boot Sequence">
+    <div class="bot-stage">
+      <div class="bot-ring"></div>
+      <div class="bot-ring-2"></div>
+      <svg class="bot-avatar" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="12" x2="60" y2="28" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+        <circle class="bot-antenna-tip" cx="60" cy="10" r="4.5" fill="#22d3ee"/>
+        <rect x="24" y="28" width="72" height="58" rx="18" fill="#0f172a" stroke="url(#botGrad)" stroke-width="3"/>
+        <rect x="14" y="46" width="8" height="22" rx="4" fill="#e11d48"/>
+        <rect x="98" y="46" width="8" height="22" rx="4" fill="#22d3ee"/>
+        <rect x="33" y="40" width="54" height="28" rx="10" fill="#050811" stroke="rgba(34,211,238,0.4)" stroke-width="1.5"/>
+        <circle class="bot-eye" cx="47" cy="54" r="5.5" fill="#22d3ee"/>
+        <circle class="bot-eye" cx="73" cy="54" r="5.5" fill="#22d3ee"/>
+        <path d="M47 76C51 80 69 80 73 76" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="botGrad" x1="24" y1="28" x2="96" y2="86" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#22d3ee"/>
+            <stop offset="1" stop-color="#e11d48"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="splash-tag">ZCORE-VCPU · DUAL-GROK2 AGI</div>
+    <div class="splash-title">Benvenuto in ZDOS × Velvet</div>
+    <div id="splash-log" class="splash-log">Inizializzazione kernel bare-metal...</div>
+    <div class="splash-bar"><div id="splash-fill" class="splash-fill"></div></div>
+    <div class="splash-actions">
+      <button type="button" id="splash-enter" class="splash-enter">ENTRA NEL PORTALE →</button>
+      <button type="button" id="splash-skip" class="splash-skip">Salta</button>
+    </div>
+  </div>
+
 
   <header class="topbar">
     <div class="topbar-inner">
@@ -449,6 +567,35 @@
   </div>
 
   <script>
+
+    // BOT SPLASH SEQUENCE
+    (function() {
+      const splash = document.getElementById("zdos-bot-splash");
+      const logEl = document.getElementById("splash-log");
+      const fillEl = document.getElementById("splash-fill");
+      if (!splash) return;
+      const closeSplash = () => splash.classList.add("hidden");
+      document.getElementById("splash-enter").addEventListener("click", closeSplash);
+      document.getElementById("splash-skip").addEventListener("click", closeSplash);
+
+      const steps = [
+        [28, "Booting Z-Sovereign OS & ZLang VM..."],
+        [64, "Sync Dual-Grok2 vCPU (:8900) + K.I.R.A..."],
+        [100, "Sovereign Hub Ready · Multi-Chain Online"]
+      ];
+      let i = 0;
+      const timer = setInterval(() => {
+        if (i < steps.length) {
+          fillEl.style.width = steps[i][0] + "%";
+          logEl.textContent = steps[i][1];
+          i++;
+        } else {
+          clearInterval(timer);
+          setTimeout(closeSplash, 550);
+        }
+      }, 480);
+    })();
+
     const drawer = document.getElementById("mobile-drawer");
     document.getElementById("menu-toggle").addEventListener("click", () => {
       drawer.classList.toggle("open");
