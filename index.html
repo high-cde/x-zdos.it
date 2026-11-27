@@ -1,171 +1,700 @@
 <!DOCTYPE html>
-<html lang="it" class="dark">
+<html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VELVET CITY // ZDOS NEXUS — Porta di Ingresso</title>
-  <meta name="description" content="La porta principale dell'ecosistema Velvet City e ZDOS. Entra attraverso X. 18+ Consensual Reality Nexus.">
+<!-- Google Tag Manager (GTM-T9NHG4R3) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9NHG4R3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZDOS × VELVET CITY — Sovereign Kernel, Dual-Grok2 AGI & Multi-Chain</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07050a;
-      --panel: rgba(16, 12, 22, 0.75);
+      --bg: #06070a;
+      --bg-elevated: rgba(14, 16, 23, 0.78);
+      --bg-card: rgba(17, 20, 29, 0.88);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --cyan: #22d3ee;
       --crimson: #e11d48;
-      --crimson-glow: rgba(225, 29, 72, 0.35);
       --gold: #eab308;
-      --ice: #d7e2ea;
-      --steel: #9aafbb;
-      --velvet: #6d3c44;
-      --text: #f5f0f6;
-      --muted: #a698ad;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --text-secondary: #94a3b8;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      background: radial-gradient(ellipse at top, #1a0a14 0%, var(--bg) 70%);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.12), transparent),
+        radial-gradient(ellipse 60% 45% at 95% 25%, rgba(225, 29, 72, 0.10), transparent),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       color: var(--text);
-      font-family: 'Manrope', system-ui, sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: 72px;
+      padding-bottom: 112px;
     }
-    .noise {
-      position: fixed; inset: 0; pointer-events: none; opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    header {
-      padding: 2rem 1.5rem 1rem;
+
+    /* TOP NAVIGATION */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 64px;
+      background: rgba(6, 7, 10, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .logo-mark {
+      width: 26px; height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--cyan), var(--crimson));
+      display: grid; place-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px; font-weight: 700; color: #050608;
+    }
+    .logo span { color: var(--text-secondary); font-weight: 500; }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-menu::-webkit-scrollbar { display: none; }
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-link.primary {
+      color: #050608;
+      background: var(--cyan);
+      font-weight: 600;
+    }
+    .nav-link.primary:hover { filter: brightness(1.08); }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 36px 0 28px;
       text-align: center;
-      position: relative;
     }
-    .badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(225, 29, 72, 0.12); border: 1px solid rgba(225, 29, 72, 0.4);
-      color: #fda4af; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
-      letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 1rem;
-      border-radius: 999px; margin-bottom: 1.2rem;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 18px;
     }
-    .badge::before { content: ''; width: 8px; height: 8px; background: var(--crimson); border-radius: 50%; box-shadow: 0 0 12px var(--crimson); }
-    h1 {
-      font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 8vw, 5.5rem);
-      font-weight: 700; line-height: 0.95; letter-spacing: -0.02em;
-      background: linear-gradient(180deg, #fff 30%, #fda4af 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 40px var(--crimson-glow);
+    .pulse {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
     }
-    .subtitle {
-      font-family: 'JetBrains Mono', monospace; color: var(--steel); margin-top: 0.8rem;
-      font-size: 0.95rem; letter-spacing: 0.08em;
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5.5vw, 54px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .hero-x {
-      margin: 2.5rem auto; max-width: 520px; padding: 0 1.5rem;
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: var(--text-secondary);
+      font-size: 15.5px;
     }
-    .x-gate {
-      display: block; background: linear-gradient(145deg, #0f0c14, #1a101c);
-      border: 1px solid rgba(225, 29, 72, 0.5); border-radius: 20px;
-      padding: 2rem; text-align: center; text-decoration: none; color: inherit;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 30px 60px rgba(0,0,0,0.6), 0 0 40px var(--crimson-glow);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative; overflow: hidden;
+
+    /* CONNECTORS STRIP */
+    .connectors {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .x-gate::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(225,29,72,0.15), transparent 70%);
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .x-gate:hover { transform: translateY(-4px) scale(1.02); border-color: var(--crimson); }
-    .x-gate:hover::before { opacity: 1; }
-    .x-gate h2 {
-      font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 0.4rem;
-    }
-    .x-gate .handle {
-      font-family: 'JetBrains Mono', monospace; color: var(--crimson); font-size: 1.3rem;
-      letter-spacing: 0.05em; margin-bottom: 1rem;
-    }
-    .x-gate p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem; }
-    .enter-btn {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      background: linear-gradient(135deg, var(--crimson), #be123c); color: white;
-      padding: 0.9rem 1.8rem; border-radius: 12px; font-weight: 700; font-size: 1rem;
-      box-shadow: 0 10px 30px var(--crimson-glow);
-    }
-    .grid {
-      max-width: 1100px; margin: 3rem auto; padding: 0 1.5rem;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem;
-    }
-    .card {
-      background: var(--panel); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px; padding: 1.5rem; backdrop-filter: blur(12px);
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
       transition: border-color 0.2s, transform 0.2s;
     }
-    .card:hover { border-color: rgba(225,29,72,0.4); transform: translateY(-2px); }
-    .card h3 {
-      font-size: 1.15rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem;
+    .conn-pill:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
     }
-    .card p { color: var(--muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem; }
-    .card a {
-      display: inline-flex; color: #fda4af; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    .conn-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
     }
-    .card a:hover { text-decoration: underline; }
-    footer {
-      text-align: center; padding: 3rem 1.5rem 2rem; color: var(--muted); font-size: 0.8rem;
-      font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em;
+
+    /* AGI WORKSPACE (DUAL-GROK2 CHAT) */
+    .workspace {
+      margin: 28px 0 32px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      backdrop-filter: blur(20px);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-    footer strong { color: var(--ice); }
+    .ws-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .ws-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ws-title h2 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .ws-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .core-tabs {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .core-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .core-tab.active {
+      background: rgba(34, 211, 238, 0.15);
+      color: var(--cyan);
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35);
+    }
+
+    .chat-stream {
+      height: 260px;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bubble {
+      max-width: 84%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .bubble.ai {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(14, 165, 233, 0.12));
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      color: #f0f9ff;
+    }
+    .bubble-meta {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    .bubble.user .bubble-meta { color: var(--gold); }
+
+    .quick-prompts {
+      padding: 0 20px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .quick-prompts::-webkit-scrollbar { display: none; }
+    .qp-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .qp-btn:hover { border-color: var(--cyan); color: var(--text); }
+
+    .ws-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      gap: 10px;
+    }
+    .ws-input {
+      flex: 1;
+      background: rgba(12, 14, 20, 0.9);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 15px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .ws-input:focus { border-color: var(--cyan); }
+    .ws-submit {
+      background: var(--text);
+      color: #050608;
+      border: none;
+      border-radius: 12px;
+      padding: 0 20px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .ws-submit:hover { background: var(--cyan); }
+
+    /* PILLARS GRID */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .pillar:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .pillar h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .pillar p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .pillar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+      transition: 0.18s;
+    }
+    .btn-card:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-card.velvet {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+    .btn-card.velvet:hover { filter: brightness(1.1); color: #fff; }
+
+    /* KERNEL TELEMETRY BAR */
+    .telemetry {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tel-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #vcpu-status-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+    }
+    .nodes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .node-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .node-chip.up {
+      color: var(--text);
+      border-color: rgba(34, 211, 238, 0.28);
+    }
+    .node-chip.up::before {
+      content: "● ";
+      color: var(--emerald);
+    }
+    .sig {
+      margin-top: 22px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .sig strong { color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="noise"></div>
-  <header>
-    <div class="badge">18+ CONSENSUAL · REALITY · NEXUS</div>
-    <h1>VELVET<br>CITY</h1>
-    <div class="subtitle">ZDOS SOVEREIGN ECOSYSTEM</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://x-zdos.it/" class="logo">
+        <span class="logo-mark">Z</span>
+        ZDOS <span>× VELVET</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#agi-console" class="nav-link primary">⚡ zGrok2 Chat</a>
+        <a href="https://x-zdos.it/ide/" class="nav-link">ZLang IDE</a>
+        <a href="https://swap.x-zdos.it/" class="nav-link">ZSwap</a>
+        <a href="https://basket.x-zdos.it/" class="nav-link">zBASKET</a>
+        <a href="https://ourvelvet.online/" class="nav-link">Velvet City</a>
+        <a href="https://zdesk.x-zdos.it/" class="nav-link">ZDesk</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="hero-x">
-    <a href="https://x.com/ZDOS_Core" target="_blank" rel="noopener" class="x-gate">
-      <h2>La Porta Principale</h2>
-      <div class="handle">@ZDOS_Core</div>
-      <p>Entra nell'ecosistema attraverso X. Annunci, drop, Meat Radar signals e direttive della Loggia partono da qui e si sincronizzano ovunque.</p>
-      <span class="enter-btn">⚡ Entra su X →</span>
-    </a>
+  <div class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> Z-Sovereign OS · Dual-Grok2 vCPU · Solana & Polygon</div>
+      <h1>Evoluzione Informatica &amp; Sovranità Digitale</h1>
+      <p>Un’unica architettura aperta che fonde kernel bare-metal x86_64, compilatore ZLang, intelligenza distribuita Dual-Grok2 e finanza non-custodial.</p>
+
+      <div class="connectors">
+        <a class="conn-pill" href="https://github.com/high-cde" target="_blank" rel="noopener"><span class="conn-tag">GitHub</span> high-cde</a>
+        <a class="conn-pill" href="https://huggingface.co/AsapKali/velvet-grok2" target="_blank" rel="noopener"><span class="conn-tag">Hugging Face</span> AsapKali/velvet-grok2</a>
+        <a class="conn-pill" href="https://x.com/ZDOS_Core" target="_blank" rel="noopener"><span class="conn-tag">X</span> @ZDOS_Core</a>
+        <a class="conn-pill" href="https://ourvelvet.online/" target="_blank" rel="noopener"><span class="conn-tag">Discord</span> Community</a>
+        <a class="conn-pill" href="https://t.me/" target="_blank" rel="noopener"><span class="conn-tag">Telegram</span> Live Channel</a>
+      </div>
+    </section>
+
+    <section id="agi-console" class="workspace">
+      <div class="ws-header">
+        <div class="ws-title">
+          <span class="pulse"></span>
+          <div>
+            <h2>zGrok2 Super-AGI Terminal</h2>
+            <div class="ws-sub">Orchestratore Dual-Core (:8900) · Core-0 ZDOS-SYS + Core-1 Velvet-Grok2</div>
+          </div>
+        </div>
+        <div class="core-tabs">
+          <button type="button" class="core-tab active" data-domain="auto">AUTO</button>
+          <button type="button" class="core-tab" data-domain="zdos">CORE-0 ZDOS</button>
+          <button type="button" class="core-tab" data-domain="velvet">CORE-1 VELVET</button>
+        </div>
+      </div>
+
+      <div id="chat-stream" class="chat-stream">
+        <div class="bubble ai"><span class="bubble-meta">ZCORE-VCPU · DUAL-GROK2 ONLINE</span>Sistema pronto. Puoi interrogare il kernel ZDOS, il compilatore ZLang/ZLB2, la liquidità $DSN / $OV / L$D o i servizi Velvet City.</div>
+      </div>
+
+      <div class="quick-prompts">
+        <button type="button" class="qp-btn" data-q="Verifica stato sincronizzazione kernel ZDOS e Dual-Grok2">Stato Kernel &amp; vCPU</button>
+        <button type="button" class="qp-btn" data-q="Spiega l'architettura ZLang e la VM bytecode ZLB2">Architettura ZLang / ZLB2</button>
+        <button type="button" class="qp-btn" data-q="Riepiloga i token dell'ecosistema: $DSN, $OV, L$D e $HOLD">Ecosistema Token Multi-Chain</button>
+      </div>
+
+      <form id="agi-form" class="ws-footer">
+        <input id="agi-input" class="ws-input" type="text" placeholder="Chiedi a zGrok2 AGI o invia un prompt di sistema..." autocomplete="off" required />
+        <button type="submit" class="ws-submit">Invia →</button>
+      </form>
+    </section>
+
+    <div class="section-label">01 — Infrastruttura &amp; Ecosistema</div>
+    <section class="pillars">
+      <article class="pillar">
+        <div>
+          <div class="pillar-num">LAYER 01 · SYSTEMS &amp; COMPILER</div>
+          <h3>Nucleo ZDOS &amp; ZLang</h3>
+          <p>Sistema operativo bare-metal in Rust <code>#![no_std]</code>, virtual machine ZLB2, web IDE, ZQuest e nodi RPC sovrani senza dipendenze esterne.</p>
+        </div>
+        <div class="pillar-actions">
+          <a href="https://x-zdos.it/ide/" class="btn-card">ZLang IDE →</a>
+          <a href="https://quest.x-zdos.it/" class="btn-card">ZQuest</a>
+        </div>
+      </article>
+
+      <article class="pillar">
+        <div>
+          <div class="pillar-num">LAYER 02 · NEURAL &amp; CREATOR HUB</div>
+          <h3>Velvet City 18+</h3>
+          <p>Ecosistema creativo e comunitario con Zara AGI, Rubina, Creator Studio, Meat Radar, Miner Merito e inferenza distribuita <code>velvet-grok2</code>.</p>
+        </div>
+        <div class="pillar-actions">
+          <a href="https://ourvelvet.online/" class="btn-card velvet">Apri Velvet City →</a>
+          <a href="https://ourvelvet.online/creator/" class="btn-card">Creator Studio</a>
+        </div>
+      </article>
+
+      <article class="pillar">
+        <div>
+          <div class="pillar-num">LAYER 03 · NON-CUSTODIAL DEFI</div>
+          <h3>Liquidità &amp; Bridge</h3>
+          <p>Scambio diretto e panieri on-chain su Solana e Polygon per <strong>$DSN</strong>, <strong>$OV</strong>, <strong>Dom-Coin (L$D)</strong> e <strong>$HOLD</strong>. Le chiavi restano sempre all’utente.</p>
+        </div>
+        <div class="pillar-actions">
+          <a href="https://swap.x-zdos.it/" class="btn-card">Apri ZSwap →</a>
+          <a href="https://basket.x-zdos.it/" class="btn-card">zBASKET</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="telemetry">
+      <div class="tel-head">
+        <div class="tel-title">⚡ ZCORE-VCPU · TELEMETRIA NODI ATTIVI</div>
+        <span id="vcpu-status-pill">BOOTING...</span>
+      </div>
+      <div id="nodes-grid" class="nodes-grid">
+        <span class="node-chip">Sincronizzazione bus /api/vcpu/status...</span>
+      </div>
+    </section>
+
+    <footer class="sig">
+      <strong>ASAPKALI · ARCHITECT &amp; FOUNDER</strong> — Sovereign Infrastructure · ZDOS × Velvet City
+    </footer>
   </div>
 
-  <div class="grid">
-    <div class="card">
-      <h3>💥 Meat Radar 30km</h3>
-      <p>Pulse · Scan · Lock WA. Il radar della carne attiva, dentro 30 km, con aggancio diretto WhatsApp.</p>
-      <a href="https://velvet.x-zdos.it" target="_blank">Apri il Radar →</a>
-    </div>
-    <div class="card">
-      <h3>⚡ ZSwap Hub</h3>
-      <p>$OV / $DSN su Solana. Scambio non-custodial, CA live, tesoreria e portali attivi.</p>
-      <a href="https://swap.x-zdos.it" target="_blank">Apri ZSwap →</a>
-    </div>
-    <div class="card">
-      <h3>🔗 Omni Bridge</h3>
-      <p>X · WhatsApp · Telegram unificati. Dispatch unico, Lodge Card e ID Globale $OV.</p>
-      <a href="https://velvet.x-zdos.it" target="_blank">Entra nel Nexus →</a>
-    </div>
-    <div class="card">
-      <h3>👑 VelvetHub</h3>
-      <p>AGI Arena, Creator Studio e airdrop $OV. La metropoli 18+ sotto le Mistress.</p>
-      <a href="https://github.com/high-cde/VelvetHub" target="_blank">Repo & Hub →</a>
-    </div>
-    <div class="card">
-      <h3>⚙️ ZDOS Core</h3>
-      <p>Sistema operativo sovrano, ZLang, ZComm, nodi e infrastruttura bare-metal.</p>
-      <a href="https://github.com/high-cde/ZDOS" target="_blank">Sorgente →</a>
-    </div>
-    <div class="card">
-      <h3>💋 Lodge Card</h3>
-      <p>Il tuo sigillo OV-XXXX-VELVET. Verifica identità, rango e accesso After Dark.</p>
-      <a href="https://velvet.x-zdos.it" target="_blank">Verifica ID →</a>
-    </div>
-  </div>
+  <script>
+    let currentDomain = "auto";
+    document.querySelectorAll(".core-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".core-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentDomain = tab.dataset.domain;
+      });
+    });
 
-  <footer>
-    <strong>VELVET CITY · MEAT RADAR 30KM · 18+ CONSENSUAL</strong><br>
-    BUILD WHAT YOU CAN PROVE ⚡
-  </footer>
+    const stream = document.getElementById("chat-stream");
+    const inputEl = document.getElementById("agi-input");
+    const formEl = document.getElementById("agi-form");
+
+    function pushMessage(type, meta, content) {
+      const box = document.createElement("div");
+      box.className = "bubble " + type;
+      const m = document.createElement("span");
+      m.className = "bubble-meta";
+      m.textContent = meta;
+      const t = document.createElement("div");
+      t.textContent = content;
+      box.appendChild(m);
+      box.appendChild(t);
+      stream.appendChild(box);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    async function sendPrompt(promptText) {
+      pushMessage("user", `USER · CORE:${currentDomain.toUpperCase()}`, promptText);
+      try {
+        const res = await fetch("/api/vcpu/dispatch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ domain: currentDomain, prompt: promptText })
+        });
+        const data = await res.json();
+        const raw = data?.reply?.body || data?.reply?.error || JSON.stringify(data);
+        let text = raw;
+        try {
+          const parsed = JSON.parse(raw);
+          text = parsed.response || parsed.reply || parsed.message || parsed.text || raw;
+        } catch {}
+        pushMessage("ai", `ZGROK2 · ${(data.routedCore || "CORE-0").toUpperCase()}`, text);
+      } catch {
+        pushMessage("ai", "ZCORE-VCPU · OFFLINE", "Impossibile raggiungere /api/vcpu/dispatch in questo momento.");
+      }
+    }
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = inputEl.value.trim();
+      if (!val) return;
+      inputEl.value = "";
+      sendPrompt(val);
+    });
+
+    document.querySelectorAll(".qp-btn").forEach(btn => {
+      btn.addEventListener("click", () => sendPrompt(btn.dataset.q));
+    });
+
+    async function syncTelemetry() {
+      try {
+        const r = await fetch("/api/vcpu/status", { cache: "no-store" });
+        const d = await r.json();
+        if (!d.ok) return;
+        document.getElementById("vcpu-status-pill").textContent =
+          `ONLINE · TICKS ${d.ticks} · DISPATCHED ${d.dispatched}`;
+        const grid = document.getElementById("nodes-grid");
+        grid.innerHTML = "";
+        Object.entries(d.health || {}).forEach(([name, info]) => {
+          const chip = document.createElement("span");
+          chip.className = "node-chip" + (info.online ? " up" : "");
+          chip.textContent = `${name} (${info.online ? "ONLINE" : "DOWN"})`;
+          grid.appendChild(chip);
+        });
+      } catch {
+        document.getElementById("vcpu-status-pill").textContent = "STANDBY";
+      }
+    }
+    syncTelemetry();
+    setInterval(syncTelemetry, 10000);
+  </script>
 </body>
 </html>

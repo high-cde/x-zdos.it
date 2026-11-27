@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="it">
+<head>
+<!-- Google Tag Manager (GTM-T9NHG4R3) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T9NHG4R3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ZDOS — Ecosistema su Solana</title>
+  <meta name="description" content="Hub ZDOS su Solana: ZLang IDE, xCLOUD, ZQuest, zSWAP, Pinguino RPG. Accedi con Phantom. Codice su GitHub. Nessuna promessa di rendimento.">
+  <meta name="theme-color" content="#0a0118">
+  <link rel="canonical" href="https://x-zdos.it/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZDOS">
+  <meta property="og:title" content="ZDOS — Ecosistema su Solana">
+  <meta property="og:description" content="Un solo indirizzo per i progetti ZDOS. Accesso solo con wallet Solana o Phantom.">
+  <meta property="og:url" content="https://x-zdos.it/">
+  <meta property="og:image" content="https://x-zdos.it/assets/hub/og-zdos.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://x-zdos.it/assets/hub/og-zdos.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ZDOS_Core">
+  <link rel="icon" type="image/svg+xml" href="assets/hub/zdos-pixel.svg">
+  <link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="apple-touch-icon" href="/assets/hub/apple-touch-icon.png">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:title" content="ZDOS — Ecosistema su Solana">
+  <meta name="twitter:description" content="Un solo indirizzo per i progetti ZDOS: ZLang IDE, zSWAP, xCLOUD, ZQuest, ISO ZDOS Linux.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZDOS1.3","url":"https://x-zdos.it/","logo":"https://x-zdos.it/assets/hub/apple-touch-icon.png","vatID":"IT11040550961","sameAs":["https://x.com/ZDOS_Core","https://github.com/high-cde/ZDOS","https://github.com/high-cde","https://discord.gg/4CGZrAAxaq"]}</script>
+  <style>@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(/assets/fonts/SpaceGrotesk-var.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/IBMPlexMono-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/IBMPlexMono-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+ :root{ --bg:#070112; --bg-2:rgba(18,8,36,.72); --ink:#f4f0ff; --muted:#b4a8cc; --line:rgba(168,130,255,.28); --purple:#9945FF; --green:#14F195; --cyan:#66e3ff; --pink:#ff4ecd; --gold:#ffd56a; --phantom:#AB9FF2; --ink-dark:#0a0114; --radius:20px; --font:"Space Grotesk","Segoe UI","Helvetica Neue",sans-serif; --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; } *{box-sizing:border-box} html{scroll-behavior:smooth} body{ margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); line-height:1.55; min-height:100vh; isolation:isolate; } img{display:block;max-width:100%} a{color:var(--green);text-underline-offset:3px} a:hover{color:#b6ffdc} code,code.break{font-family:var(--mono);font-size:.86em;word-break:break-all} .skip{ position:absolute;left:-999px;top:0; background:var(--green);color:var(--ink-dark);padding:.5rem 1rem; } .skip:focus{left:1rem;top:1rem;z-index:30} .fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none} .orb{ position:absolute;border-radius:50%; filter:blur(90px); animation:drift 22s ease-in-out infinite alternate; will-change:transform; } .orb-a{ width:56vw;height:56vw;max-width:680px;max-height:680px; background:radial-gradient(circle,#9945FF 0%,transparent 70%); top:-12%;left:-10%;opacity:.7; } .orb-b{ width:48vw;height:48vw;max-width:560px;max-height:560px; background:radial-gradient(circle,#14F195 0%,transparent 70%); top:8%;right:-12%;opacity:.45; animation-delay:-8s; } .orb-c{ width:42vw;height:42vw;max-width:480px;max-height:480px; background:radial-gradient(circle,#00c2ff 0%,#ff4ecd 80%,transparent 70%); bottom:-8%;left:28%;opacity:.35; animation-delay:-14s; } .grid-fx{ position:absolute;inset:0; background-image: linear-gradient(rgba(153,69,255,.11) 1px,transparent 1px), linear-gradient(90deg,rgba(20,241,149,.08) 1px,transparent 1px); background-size:56px 56px; mask-image:radial-gradient(ellipse at 50% -10%,#000 20%,transparent 72%); -webkit-mask-image:radial-gradient(ellipse at 50% -10%,#000 20%,transparent 72%); } @keyframes drift{ from{transform:translate(0,0) scale(1)} to{transform:translate(4%,6%) scale(1.08)} } .top{ position:sticky;top:0;z-index:10; display:flex;align-items:center;gap:1.25rem; padding:.75rem 1.35rem; background:rgba(7,1,18,.72); border-bottom:1px solid var(--line); backdrop-filter:blur(16px) saturate(1.4); -webkit-backdrop-filter:blur(16px) saturate(1.4); } .brand{ display:flex;align-items:center;gap:.65rem; color:var(--ink);text-decoration:none; font-weight:700;letter-spacing:.04em;font-size:1.05rem; } .logo-glow{ display:grid;place-items:center; border-radius:12px; box-shadow:0 0 22px rgba(153,69,255,.55),0 0 8px rgba(20,241,149,.35); background:linear-gradient(135deg,rgba(153,69,255,.35),rgba(20,241,149,.2)); padding:2px; } .brand img{width:36px;height:36px;image-rendering:pixelated} .top nav{display:flex;gap:1.05rem;flex-wrap:wrap;margin-left:.4rem} .top nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500} .top nav a:hover{color:var(--ink)} .session{margin-left:auto} .btn{ display:inline-flex;align-items:center;justify-content:center; gap:.4rem; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink); padding:.5rem 1rem; border-radius:999px; text-decoration:none; cursor:pointer; font:inherit; font-size:.95rem; font-weight:600; transition:transform .15s ease,box-shadow .15s ease,filter .15s ease,border-color .15s ease; } .btn:hover{border-color:var(--green);color:var(--green);transform:translateY(-1px)} .btn.primary{ background:linear-gradient(100deg,#9945FF 0%,#7b3ff0 40%,#14F195 100%); color:var(--ink-dark); border-color:transparent; font-weight:700; box-shadow:0 0 28px rgba(153,69,255,.45),0 0 14px rgba(20,241,149,.28); } .btn.primary:hover{color:var(--ink-dark);filter:brightness(1.08);border-color:transparent} .btn.lg{padding:.7rem 1.25rem;font-size:1.02rem} .btn.ghost{ border-radius:10px;padding:.28rem .6rem;font-size:.8rem; font-weight:500; } .btn.gh{border-color:rgba(255,255,255,.22)} .btn.gh:hover{border-color:var(--ink);color:var(--ink)} main{width:min(1100px,calc(100% - 2rem));margin:0 auto;padding:2.4rem 0 4.5rem} .hero{padding:2.2rem 0 2.6rem;position:relative} .eyebrow{ display:inline-flex;align-items:center;gap:.55rem; text-transform:uppercase;letter-spacing:.16em; font-size:.72rem;font-weight:600; color:var(--green); margin:0 0 1rem; padding:.35rem .7rem .35rem .5rem; border:1px solid rgba(20,241,149,.35); border-radius:999px; background:rgba(20,241,149,.08); } .pulse{ width:.55rem;height:.55rem;border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(20,241,149,.7); animation:ping 1.8s ease-out infinite; } @keyframes ping{ 0%{box-shadow:0 0 0 0 rgba(20,241,149,.65)} 70%{box-shadow:0 0 0 8px rgba(20,241,149,0)} 100%{box-shadow:0 0 0 0 rgba(20,241,149,0)} } h1{ font-size:clamp(2.35rem,7vw,4.35rem); line-height:1.05; font-weight:700; margin:0 0 1.15rem; letter-spacing:-.04em; background:linear-gradient(115deg,#ffffff 8%,#d5c4ff 38%,#14F195 72%,#66e3ff 100%); background-size:160% 160%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 14s ease-in-out infinite alternate; } h1 em{font-style:normal;display:inline} @keyframes shine{ from{background-position:0% 50%} to{background-position:100% 50%} } h2{font-size:1.55rem;margin:0 0 .7rem;letter-spacing:-.02em} h3{margin:.15rem 0 .45rem;font-size:1.28rem;letter-spacing:-.02em} .lead{font-size:1.12rem;max-width:38rem;color:#ddd4f5} .muted{color:var(--muted)} .tiny{font-size:.85rem} .legal{margin-top:1.15rem;color:var(--muted)} .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem} .card,.glass{ background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius); padding:1.25rem 1.3rem 1.35rem; margin:0 0 1.15rem; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:0 10px 40px rgba(0,0,0,.28); } .section-head{margin:2.4rem 0 1.15rem} .section-head p{margin:.35rem 0 0;color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.05rem} .grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))} .grid .card{margin:0} .tag{ margin:0; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--muted); } .tag.sol{color:var(--green)} .tag.terzi{color:var(--cyan)} .project{ text-decoration:none; color:inherit; display:flex;flex-direction:column; min-height:100%; position:relative; overflow:hidden; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; } .project p{color:#d8ceee;flex:1} .project:hover{ transform:translateY(-4px); color:inherit; } .go{ margin-top:1rem; font-weight:650; font-size:.95rem; } .c-kira{border-color:rgba(153,69,255,.45);box-shadow:0 0 32px rgba(153,69,255,.12)} .c-kira .tag,.c-kira .go{color:#c9a8ff} .c-kira:hover{border-color:#9945FF;box-shadow:0 0 40px rgba(153,69,255,.35)} .c-zdos{border-color:rgba(255,78,205,.45);box-shadow:0 0 32px rgba(255,78,205,.12)} .c-zdos .tag,.c-zdos .go{color:#ff9ae4} .c-zdos:hover{border-color:#ff4ecd;box-shadow:0 0 40px rgba(255,78,205,.35)} .c-quest{border-color:rgba(102,227,255,.45);box-shadow:0 0 32px rgba(102,227,255,.1)} .c-quest .tag,.c-quest .go{color:#8aedff} .c-quest:hover{border-color:#66e3ff;box-shadow:0 0 40px rgba(102,227,255,.32)} .c-swap{border-color:rgba(20,241,149,.45);box-shadow:0 0 32px rgba(20,241,149,.12)} .c-swap .tag,.c-swap .go{color:#14F195} .c-swap:hover{border-color:#14F195;box-shadow:0 0 40px rgba(20,241,149,.32)} .c-rpg{border-color:rgba(255,213,106,.45);box-shadow:0 0 32px rgba(255,213,106,.12)} .c-rpg .tag,.c-rpg .go{color:#ffd56a} .c-rpg:hover{border-color:#ffd56a;box-shadow:0 0 40px rgba(255,213,106,.32)} .c-git{border-color:rgba(255,255,255,.28)} .c-git .tag,.c-git .go{color:#f0eaff} .c-git:hover{border-color:#fff;box-shadow:0 0 36px rgba(255,255,255,.16)} .c-x{border-color:rgba(153,69,255,.35)} .c-x .tag,.c-x .go{color:#d5c4ff} .c-x:hover{border-color:#9945FF} .c-discord{border-color:rgba(88,101,242,.5)} .c-discord .tag,.c-discord .go{color:#9aa3ff} .c-discord:hover{border-color:#5865F2;box-shadow:0 0 36px rgba(88,101,242,.3)} .token{overflow:hidden} .token-top{margin-bottom:.85rem} .token h3{ font-size:2.1rem;margin:.35rem 0 0; letter-spacing:-.04em; } .token-name{margin:.1rem 0 0;color:var(--muted);font-weight:500} .chain{ display:inline-block; font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700; padding:.22rem .55rem;border-radius:999px; } .chain.solana{background:rgba(20,241,149,.15);color:var(--green);border:1px solid rgba(20,241,149,.35)} .chain.polygon{background:rgba(123,63,228,.2);color:#c9b3ff;border:1px solid rgba(153,69,255,.4)} .t-dsn{border-color:rgba(20,241,149,.4);box-shadow:0 0 36px rgba(20,241,149,.12)} .t-dsn h3{ background:linear-gradient(90deg,#14F195,#66e3ff); -webkit-background-clip:text;background-clip:text;color:transparent; } .t-dsn{border-color:rgba(153,69,255,.4);box-shadow:0 0 36px rgba(153,69,255,.12)} .t-dsn h3{ background:linear-gradient(90deg,#c9a8ff,#9945FF); -webkit-background-clip:text;background-clip:text;color:transparent; } .addr-row{ display:flex;align-items:flex-start;gap:.6rem; background:rgba(0,0,0,.28); border:1px solid var(--line); border-radius:12px; padding:.7rem .8rem; margin:.4rem 0 1rem; } .addr-row code{flex:1} .links{display:flex;flex-wrap:wrap;gap:.75rem 1.1rem;margin:.3rem 0 0} .links a{font-weight:600;text-decoration:none} .links a:hover{text-decoration:underline} .wallet-card{border-color:rgba(171,159,242,.4);box-shadow:0 0 40px rgba(153,69,255,.16)} .wallet-head{margin-bottom:.6rem} .wallet-row{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin:1.05rem 0} .status{margin:0;color:var(--muted)} .hidden{display:none} .ok{color:var(--green)} .warn{color:var(--gold)} .solsmint{border-color:rgba(102,227,255,.3)} .solsmint p{color:#ddd4f5} .github-portal{ margin:2.6rem 0 1.2rem; padding:2.1rem 1.6rem; border-radius:28px; text-align:center; background: linear-gradient(135deg,rgba(153,69,255,.28),rgba(20,241,149,.12) 55%,rgba(7,1,18,.4)), rgba(18,8,36,.65); border:1px solid rgba(20,241,149,.35); box-shadow:0 0 60px rgba(153,69,255,.22),0 0 30px rgba(20,241,149,.12); backdrop-filter:blur(18px); } .github-portal h2{ font-size:clamp(1.7rem,4vw,2.5rem); margin:.4rem 0 .7rem; background:linear-gradient(90deg,#fff,#14F195); -webkit-background-clip:text;background-clip:text;color:transparent; } .github-portal p{max-width:34rem;margin:0 auto 1.35rem;color:#ddd4f5} .gh-cta{min-width:min(100%,20rem)} .plain{margin:0;padding-left:1.15rem} .plain li{margin:.4rem 0} .disc{border-color:rgba(255,213,106,.22);background:rgba(18,8,36,.5)} .disc h2{font-size:1.15rem} .disc li{color:var(--muted);font-size:.92rem} footer{ border-top:1px solid var(--line); padding:1.35rem; text-align:center; color:var(--muted); font-size:.9rem; background:rgba(7,1,18,.6); } footer p{margin:0} footer a{color:var(--phantom);text-decoration:none} footer a:hover{color:var(--green)} @media (max-width:800px){ .top{flex-wrap:wrap} .session{margin-left:0;width:100%} .session .btn{width:100%} .top nav{margin-left:0} .hero{padding-top:1.2rem} h1{font-size:clamp(2.05rem,11vw,3rem)} } @media (prefers-reduced-motion:reduce){ .orb,.pulse,h1{animation:none} .project,.btn{transition:none} } .sessions { margin: 2.5rem 0 1rem; } .sessions .section-head h2 { margin: 0.2rem 0 0.8rem; } .session-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; } @media (min-width: 900px) { .session-grid { grid-template-columns: 1fr 1fr 1fr; } } .session-col { padding: 1.1rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; } .session-col h3 { margin: 0; font-size: 1.05rem; } .session-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; } .session-col li { margin: 0; } .session-col a, .session-col .dead { display: block; text-decoration: none; color: inherit; } .session-col .dead { opacity: 0.85; cursor: default; } .iso-note, .aff-note { font-size: 0.78rem; line-height: 1.4; opacity: 0.85; margin: 0.15rem 0 0; } .collab-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 0.8rem; } @media (min-width: 800px) { .collab-grid { grid-template-columns: 1fr 1fr 1fr; } } .collab-card { padding: 1rem 1.1rem; } .age-gate-box { display: none; margin-top: 0.7rem; padding: 0.7rem 0.8rem; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; } .age-gate-box.open { display: block; } .age-gate-box label { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.85rem; } .wa-hidden { display: none; margin-top: 0.5rem; } .wa-hidden.show { display: block; } .iso-verify { margin: 0.35rem 0 0; padding: 0.45rem 0.6rem; overflow-x: auto; font-size: 0.8rem; background: rgba(0,0,0,0.35); border-radius: 6px; } 
+footer a{text-decoration:underline;text-underline-offset:2px} .badge-priv{font-size:.72rem;opacity:.8;border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-left:4px}</style>
+  <link rel="stylesheet" href="/assets/hub/site-nav.css?v=20261121nav3">
+</head>
+<body>
+  <div class="fx" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-fx"></div>
+  </div>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="top zdos-top" id="zdosTop">
+    <button type="button" class="zdos-menu-btn" id="zdosMenuBtn" aria-label="Apri il menu" aria-haspopup="true" aria-expanded="false" aria-controls="zdosMenu">
+      <img src="/assets/hub/zdos-pixel.svg" width="36" height="36" alt="">
+    </button>
+    <a class="zdos-wordmark" href="https://x-zdos.it/" aria-label="ZDOS, home">ZDOS</a>
+    <div class="session" id="sessionbox">
+      <button type="button" class="btn primary sm zdos-wallet" id="connectBtn">Phantom</button>
+    </div>
+    <noscript><nav aria-label="Menu del sito" class="zdos-panel" style="position:static;display:block"><section class="zdos-group"><h2>Sito</h2><ul><li><a href="https://x-zdos.it/">Home</a></li><li><a href="https://x-zdos.it/ide/">IDE</a></li><li><a href="https://x-zdos.it/dev/">Dev</a></li><li><a href="https://x-zdos.it/rete/">Rete zDOS</a></li><li><a href="https://x-zdos.it/xcloud/">xCLOUD</a></li><li><a href="https://swap.x-zdos.it/zroute/">zRoute</a></li><li><a href="https://github.com/high-cde/ZDOS">Telegram</a></li><li><a href="https://discord.gg/4CGZrAAxaq">Discord</a></li><li><a href="https://x.com/ZDOS_Core">X @ZDOS_Core</a></li></ul></section></nav></noscript>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inizio">
+      <p class="eyebrow"><span class="pulse"></span> Solana · Phantom · ZDOS1.3</p>
+      <h1>L’ecosistema ZDOS,<br> <em>acceso su Solana.</em></h1>
+      <p class="lead">Un solo indirizzo per ZLang IDE, xCLOUD, ZQuest, zSWAP e Pinguino RPG. Colleghi Phantom in sola lettura. Nessuna promessa di rendimento.</p>
+      <div class="actions">
+        <a class="btn primary lg" href="#accedi">Collega Phantom</a>
+        <a class="btn lg" href="#progetti">Esplora i progetti</a>
+        <a class="btn gh lg" href="https://github.com/high-cde" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <p class="tiny legal">ZDOS1.3 · P.IVA 11040550961 · le chiavi restano nel tuo wallet</p>
+    </section>
+
+    <section class="card glass wallet-card" id="accedi" aria-labelledby="accedi-title">
+      <div class="wallet-head">
+        <p class="tag sol">Wallet Solana</p>
+        <h2 id="accedi-title">Accedi con Phantom</h2>
+      </div>
+      <p>Collega Phantom, o un altro wallet Solana presente nel browser. Registriamo solo l’indirizzo pubblico in questo browser, per riconoscere la sessione. Non firmiamo transazioni in automatico, non chiediamo la seed phrase e il login con X non è attivo.</p>
+      <div class="wallet-row">
+        <button type="button" class="btn primary" id="connectBtn2">Collega Phantom</button>
+        <p class="status" id="walletStatus" role="status">Nessun wallet collegato.</p>
+      </div>
+      <div class="wallet-detail hidden" id="walletDetail">
+        <p><span class="muted">Indirizzo</span> <code id="waddr"></code>
+          <button type="button" class="btn ghost" id="wcopy">Copia</button>
+          <a class="btn ghost" id="wsol" target="_blank" rel="noopener">Solscan ↗</a>
+          <button type="button" class="btn ghost" id="wdisc">Disconnetti</button>
+        </p>
+        <p class="tiny muted" id="wnote"></p>
+      </div>
+      <p class="tiny muted">Su telefono apri questa pagina nel browser di Phantom. Se compare una schermata che chiede la seed phrase, chiudi e segnala: non è questo sito.</p>
+    </section>
+
+    
+    <section class="sessions" id="sessioni" aria-labelledby="sessioni-title">
+      <div class="section-head">
+        <p class="tag">Ecosistema</p>
+        <h2 id="sessioni-title">Tre sessioni</h2>
+      </div>
+      <p>Qui raggruppiamo i servizi già online. L’ISO ufficiale si scarica dalla release GitHub, non da questo server.</p>
+      <div class="session-grid">
+        <article class="card glass session-col" id="sessione-defi">
+          <p class="tag sol">Sessione 1</p>
+          <h3>Web3 e DeFi</h3>
+          <ul>
+            <li><a href="https://swap.x-zdos.it/" target="_blank" rel="noopener">ZSwap ↗</a></li>
+            <li><a href="https://swap.x-zdos.it/zroute/" target="_blank" rel="noopener">zRoute ↗</a></li>
+            <li><a href="#token">$DSN (xZDOS)</a></li>
+            <li><a href="https://zdesk.x-zdos.it/" target="_blank" rel="noopener">zdesk ↗</a> <span class="badge-priv">riservato</span></li>
+          </ul>
+          <p class="iso-note">$DSN (xZDOS) è il token nativo dell’ecosistema ZDOS su Solana. zdesk è un pannello riservato allo staff, protetto da password.</p>
+        </article>
+        <article class="card glass session-col" id="sessione-zdos">
+          <p class="tag">Sessione 2</p>
+          <h3>ZDOS e moduli</h3>
+          <ul>
+            <li data-eco="iso">
+              <strong>ISO ufficiale ZDOS</strong> · zdos-v0.3.0 · 22,9 MB
+              <p class="iso-note">File <code>zdos-linux-x86_64.iso</code>, pubblicato il 19 ottobre 2026 sul repo <a href="https://github.com/high-cde/ZDOS" target="_blank" rel="noopener">high-cde/ZDOS</a>. Distro sperimentale: provala in QEMU o da live USB. Non la ospitiamo su questo server.</p>
+              <p class="links" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.4rem 0 0;">
+                <a class="btn primary" href="https://github.com/high-cde/ZDOS/releases/download/zdos-v0.3.0/zdos-linux-x86_64.iso" rel="noopener">Scarica l’ISO ↗</a>
+                <a class="btn lg" href="https://github.com/high-cde/ZDOS/releases/download/zdos-v0.3.0/SHA256SUMS" rel="noopener">SHA256SUMS ↗</a>
+                <a class="btn lg" href="https://github.com/high-cde/ZDOS/releases/tag/zdos-v0.3.0" target="_blank" rel="noopener">Pagina della release ↗</a>
+              </p>
+              <p class="iso-note">Verifica, nella stessa cartella dell’ISO e di SHA256SUMS:</p>
+              <pre class="iso-verify">sha256sum -c SHA256SUMS</pre>
+              <p class="iso-note">L’hash atteso di <code>zdos-linux-x86_64.iso</code> è <code>9f569ca0fc88a199fc2c023812aef701bdfbd4297ca3de8d7843a8e67141fbe1</code>.</p>
+            </li>
+            <li><a href="/xcloud/">xCLOUD by ZDOS (demo)</a></li>
+            <li><a href="https://x-zdos.it/" target="_blank" rel="noopener">ZDOS Sovereign Core ↗</a> <span class="iso-note">Kernel bare-metal Rust/C & ZLang.</span></li>
+            <li><a href="https://ourvelvet.online/magazine/" target="_blank" rel="noopener">ZQuest ↗</a></li>
+          </ul>
+        </article>
+        <article class="card glass session-col" id="sessione-zlang">
+          <p class="tag">Sessione 3</p>
+          <h3>ZLang</h3>
+          <ul>
+            <li><a href="/ide/">Zlang IDE</a></li>
+            <li><a href="/dev/">Portale sviluppatori Zlang</a></li>
+            <li><a href="https://x-zdos.it/forge/" rel="noopener">ZDOS Artifact Registry</a> <span class="iso-note">Regole e bytecode verificati in ZLang.</span></li>
+            <li><a href="/rete/">Rete zDOS</a> <span class="iso-note">cosa esiste e cosa manca per una chain propria.</span></li>
+          </ul>
+          <p class="iso-note">Editor e compilatore nel browser, VM in WASM, ancoraggio su devnet. Non è un runtime bare-metal completo da questa pagina.</p>
+        </article>
+      </div>
+    </section>
+
+<section id="progetti" aria-labelledby="progetti-title">
+      <div class="section-head">
+        <p class="tag">Ecosistema</p>
+        <h2 id="progetti-title">Progetti</h2>
+        <p>Moduli e servizi ufficiali dell’ecosistema ZDOS.</p>
+      </div>
+      <div class="grid projects">
+        <a class="card project c-kira" href="https://swap.x-zdos.it/zroute/">
+          <p class="tag">Solana · Jupiter · K.I.R.A.</p>
+          <h3>zRoute</h3>
+          <p>Swap via Jupiter con controlli K.I.R.A. sul token prima della quotazione, percorso spiegato in italiano, opzione bundle Jito. Firmi solo tu con Phantom, nessuna commissione zRoute.</p>
+          <span class="go">Apri zRoute →</span>
+        </a>
+        <a class="card project c-kira" href="/ide/">
+          <p class="tag">ZLang · Solana devnet</p>
+          <h3>Zlang IDE</h3>
+          <p>Editor e compilatore ZLang nel browser, VM reale in WASM, controlli K.I.R.A. e ancoraggio del bytecode su devnet firmato con Phantom.</p>
+          <span class="go">Apri l’IDE →</span>
+        </a>
+        <a class="card project c-zdos" href="https://x-zdos.it/forge/" rel="noopener">
+          <p class="tag">18+ · Solana DEVNET · test</p>
+          <h3>ZDOS Artifact Registry</h3>
+          <p>Certificati di autenticità e verifica hash SHA-256 per moduli e build ZDOS su Solana: autore, firma crittografica, provenienza e regole compilate in ZLang.</p>
+          <span class="go">Apri la galleria ↗</span>
+        </a>
+        <a class="card project c-zdos" href="https://x-zdos.it/our-vault/" rel="noopener">
+          <p class="tag">ZDOS · $DSN · ZComm</p>
+          <h3>ZDOS Vault & Node Staking</h3>
+          <p>Verifica nodi, contributi open-source e registro trasparente dei moduli ZDOS tramite eventi firmati ZComm.</p>
+          <p class="iso-note" id="merito-live">Dati in tempo reale…</p>
+          <span class="go">Apri il miner ↗</span>
+        </a>
+        <a class="card project c-kira" href="/rete/">
+          <p class="tag">Roadmap · onesta</p>
+          <h3>Rete zDOS</h3>
+          <p>Cosa esiste oggi (ZLang, ZLB2, ZComm, eNET e moduli Solana SPL) e cosa servirebbe per una chain propria. Oggi una blockchain zDOS non esiste.</p>
+          <span class="go">Leggi lo stato →</span>
+        </a>
+        <a class="card project c-kira" href="/dev/">
+          <p class="tag">ZLang · sviluppatori</p>
+          <h3>Portale sviluppatori Zlang</h3>
+          <p>Guida rapida, documentazione del linguaggio, esempi che si aprono nell’IDE, API pubbliche e schede on-chain di $$DSN (xZDOS) in sola lettura.</p>
+          <span class="go">Apri il portale →</span>
+        </a>
+        <a class="card project c-kira" href="/xcloud/">
+          <p class="tag">Gestionale · demo</p>
+          <h3>xCLOUD by ZDOS</h3>
+          <p>Demo del gestionale multi-settore: aziende, dipendenti, timbrature, annunci di lavoro con filtro km, galleria cantiere, bozze fattura FatturaPA di prova (non inviate a SDI). Dati solo nel tuo browser.</p>
+          <span class="go">Apri xCLOUD →</span>
+        </a>
+        <a class="card project c-zdos" href="https://x-zdos.it/" target="_blank" rel="noopener">
+          <p class="tag">18+ · Telegram</p>
+          <h3>ZDOS K.I.R.A. Gateway</h3>
+          <p>Orchestratore autonomo AI e gateway multi-agente per i nodi e i repository ZDOS.</p>
+          <span class="go">Apri ZDOS Core ↗</span>
+        </a>
+        <a class="card project c-quest" href="https://ourvelvet.online/magazine/" target="_blank" rel="noopener">
+          <p class="tag">Quest</p>
+          <h3>ZQuest</h3>
+          <p>Quest e attività di gioco. I premi restano disattivati. Nel browser si può collegare Phantom. Nessun valore reale.</p>
+          <span class="go">Apri ZQuest ↗</span>
+        </a>
+        <a class="card project c-swap" href="https://swap.x-zdos.it/#/" target="_blank" rel="noopener">
+          <p class="tag">Solana · Swap</p>
+          <h3>ZSwap</h3>
+          <p>Esplorazione, controllo rischi, swap via Jupiter, wallet Phantom già presente. Dati di terzi: verifica sempre da solo.</p>
+          <span class="go">Apri ZSwap ↗</span>
+        </a>
+        <a class="card project c-rpg" href="https://swap.x-zdos.it/rpg.html?v=20261110d" target="_blank" rel="noopener">
+          <p class="tag">Gioco browser</p>
+          <h3>Pinguino RPG</h3>
+          <p>Gioco pixel nel browser, senza download. È una simulazione: nessun token e nessun premio reale.</p>
+          <span class="go">Gioca ↗</span>
+        </a>
+        <a class="card project c-git" href="https://github.com/high-cde" target="_blank" rel="noopener">
+          <p class="tag">Codice</p>
+          <h3>GitHub</h3>
+          <p>Account GitHub high-cde. I repository di ZDOS, ZLang, ZLB2, zSWAP e K.I.R.A. sono privati.</p>
+          <span class="go">Apri github.com/high-cde ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="token" aria-labelledby="token-title">
+      <div class="section-head">
+        <p class="tag">On-chain</p>
+        <h2 id="token-title">Token</h2>
+        <p>Solo indirizzi e collegamenti di consultazione. Non è un invito all’acquisto e non c’è un rendimento atteso. xZDOS (EnxZ…pump) è un token legacy, non è il $DSN ufficiale.</p>
+      </div>
+      <div class="grid two">
+        <article class="card token t-dsn">
+          <div class="token-top">
+            <span class="chain solana">Solana</span>
+            <h3>$DSN</h3>
+            <p class="token-name">NETkali · Token-2022 · 6 decimali</p>
+          </div>
+          <p class="addr-row">
+            <code class="break" id="addr-dsn-sol">35w74RT77BPSYNpmzpvxmR9wu2ihpgzubKy4bkGHR3F4</code>
+            <button type="button" class="btn ghost" data-copy="35w74RT77BPSYNpmzpvxmR9wu2ihpgzubKy4bkGHR3F4">Copia</button>
+          </p>
+          <p class="links">
+            <a href="https://solscan.io/token/35w74RT77BPSYNpmzpvxmR9wu2ihpgzubKy4bkGHR3F4" target="_blank" rel="noopener">Solscan ↗</a>
+          </p>
+          <div class="token-top">
+            <span class="chain polygon">Polygon</span>
+          </div>
+          <p class="addr-row">
+            <code class="break" id="addr-dsn">0xfc90516a1f736FaC557e09D8853dB80dA192c296</code>
+            <button type="button" class="btn ghost" data-copy="0xfc90516a1f736FaC557e09D8853dB80dA192c296">Copia</button>
+          </p>
+          <p class="links">
+            <a href="https://polygonscan.com/token/0xfc90516a1f736FaC557e09D8853dB80dA192c296" target="_blank" rel="noopener">Polygonscan ↗</a>
+          </p>
+        </article>
+        <article class="card token t-dsn">
+          <div class="token-top">
+            <span class="chain solana">Solana</span>
+            <h3>$DSN (xZDOS)</h3>
+            <p class="token-name">xZDOS · #DSNT</p>
+          </div>
+          <p class="addr-row">
+            <code class="break" id="addr-ov">2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump</code>
+            <button type="button" class="btn ghost" data-copy="2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump">Copia</button>
+          </p>
+          <p class="links">
+            <a href="https://solscan.io/token/2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump" target="_blank" rel="noopener">Solscan ↗</a>
+            <a href="https://dexscreener.com/solana/2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump" target="_blank" rel="noopener">DexScreener ↗</a>
+            <a href="https://www.solsmint.com/token/2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump" target="_blank" rel="noopener">Scheda Solsmint ↗</a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="solsmint" class="card glass solsmint" aria-labelledby="solsmint-title">
+      <p class="tag terzi">Terzi · Solana</p>
+      <h2 id="solsmint-title">Solsmint</h2>
+      <p><a href="https://www.solsmint.com/" target="_blank" rel="noopener">www.solsmint.com</a> è un sito di terzi, non custodial, per creare e gestire token su Solana. Include un flusso Token-2022, mint e burn, airdrop, liquidità Raydium, NFT Metaplex, swap via Jupiter e report di rischio. Il wallet si collega con Phantom, Solflare o Wallet Standard. Non chiede seed phrase né chiavi private.</p>
+      <p>Dalle pagine ufficiali consultate il 12 novembre 2026 non risulta un’affiliazione tra Solsmint e ZDOS o $DSN. Le schede token pubbliche sono generate dagli utenti e non sono una garanzia di sicurezza.</p>
+      <p>Le commissioni sono visibili prima della firma e possono cambiare. Il 12 novembre 2026, alle 17:45 (Europe/Rome), l’API pubblica indicava 0,039 SOL per la creazione di un token; la home parlava di una stima complessiva di 0,056 SOL. Swap: 10 punti base (0,1%) quando applicabile. Usa sempre la pagina live come fonte.</p>
+      <p class="links">
+        <a href="https://www.solsmint.com/create" target="_blank" rel="noopener">Crea token ↗</a>
+        <a href="https://www.solsmint.com/rug-check" target="_blank" rel="noopener">Rug-check ↗</a>
+        <a href="https://www.solsmint.com/swap" target="_blank" rel="noopener">Swap ↗</a>
+        <a href="https://www.solsmint.com/faq" target="_blank" rel="noopener">FAQ ↗</a>
+        <a href="https://x.com/solsmint" target="_blank" rel="noopener">X @solsmint ↗</a>
+      </p>
+    </section>
+
+    <section id="codice" class="github-portal" aria-labelledby="codice-title">
+      <p class="tag">Codice</p>
+      <h2 id="codice-title">Il codice è su GitHub</h2>
+      <p>I repository di ZDOS, ZLang, ZLB2, zSWAP, K.I.R.A. e degli altri progetti sono privati. Licenza proprietaria ZSEL, tutti i diritti riservati.</p>
+      <a class="btn primary lg gh-cta" href="https://github.com/high-cde" target="_blank" rel="noopener">Apri github.com/high-cde ↗</a>
+    </section>
+
+    
+    <section id="collaborazioni" aria-labelledby="collab-title">
+      <div class="section-head">
+        <p class="tag">WhatsApp</p>
+        <h2 id="collab-title">Collaborazioni</h2>
+      </div>
+      <p>Tre gruppi e canali già comunicati. Il canale 18+ si apre solo dopo la conferma di età. LaNova AVON è un canale di terzi: nessuna affiliazione con ZDOS.</p>
+      <div class="collab-grid">
+        <article class="card glass collab-card">
+          <p class="tag">Community</p>
+          <h3>Kali Asap</h3>
+          <p class="iso-note">Chat WhatsApp della community.</p>
+          <p class="links"><a class="btn lg" href="https://chat.whatsapp.com/CvdIbtU721g7iupPXb2lQt" target="_blank" rel="noopener">Apri la chat ↗</a></p>
+        </article>
+        <article class="card glass collab-card">
+          <p class="tag">18+</p>
+          <h3>ZDOS SOVEREIGN</h3>
+          <p class="iso-note">Canale WhatsApp per adulti. Il link compare solo se dichiari di avere almeno 18 anni. Non registriamo la data di nascita.</p>
+          <button type="button" class="btn primary" id="wa18btn">Ho 18 anni o più · mostra il canale</button>
+          <div class="age-gate-box" id="wa18box" hidden>
+            <label><input type="checkbox" id="wa18chk"> Confermo di avere almeno 18 anni e di voler aprire un canale per adulti.</label>
+            <p class="links wa-hidden" id="wa18link"><a class="btn lg" href="https://whatsapp.com/channel/0029Vb9Rbee89inrYLhdem1n" target="_blank" rel="noopener">Apri il canale 18+ ↗</a></p>
+          </div>
+        </article>
+        <article class="card glass collab-card">
+          <p class="tag">Terzi</p>
+          <h3>LaNova AVON</h3>
+          <p class="aff-note">Canale WhatsApp di terzi. Dalle pagine che abbiamo non risulta un’affiliazione con ZDOS o l’ecosistema x-zdos.it.</p>
+          <p class="links"><a class="btn lg" href="https://whatsapp.com/channel/0029Vb7akVkKAwEp2NjB0U0x" target="_blank" rel="noopener">Apri il canale ↗</a></p>
+        </article>
+      </div>
+    </section>
+
+<section id="community" aria-labelledby="community-title">
+      <div class="section-head">
+        <p class="tag">Social</p>
+        <h2 id="community-title">Community</h2>
+      </div>
+      <div class="grid community">
+        <a class="card project c-x" href="https://x.com/ZDOS_Core" target="_blank" rel="noopener">
+          <p class="tag">X</p>
+          <h3>@ZDOS_Core</h3>
+          <span class="go">Apri su X ↗</span>
+        </a>
+        <a class="card project c-discord" href="https://discord.gg/4CGZrAAxaq" target="_blank" rel="noopener">
+          <p class="tag">Discord</p>
+          <h3>Server ufficiale</h3>
+          <span class="go">Entra su Discord ↗</span>
+        </a>
+        <a class="card project c-git" href="https://github.com/high-cde" target="_blank" rel="noopener">
+          <p class="tag">GitHub</p>
+          <h3>high-cde</h3>
+          <span class="go">Apri i repository ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card disc" id="disclaimer" aria-labelledby="disc-title">
+      <h2 id="disc-title">Avvertenze</h2>
+      <ul class="plain">
+        <li>ZDOS1.3 — P.IVA 11040550961. Tutti i diritti riservati.</li>
+        <li>Nessuna promessa di profitto, rendimento o valore dei token. I contenuti di gioco sono simulazioni.</li>
+        <li>Nessun wallet custodial. Non condividere seed phrase o chiavi private.</li>
+        <li>Phantom, Jupiter, Solsmint, Telegram, GitHub e gli altri servizi citati sono di terzi. Nessuna affiliazione con Musk o SpaceX.</li>
+        <li>I report di rischio e i dati di mercato sono informativi, non una consulenza finanziaria e non una garanzia di sicurezza.</li>
+        <li>REWARDS_LIVE resta disattivato: ZQuest non eroga premi di valore reale da questa pagina.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 ZDOS1.3 — P.IVA 11040550961 · <a href="https://x-zdos.it/">x-zdos.it</a> · <a href="https://x.com/ZDOS_Core" target="_blank" rel="noopener">@ZDOS_Core</a> · <a href="https://github.com/high-cde/ZDOS" target="_blank" rel="noopener">Telegram</a> · <a href="https://discord.gg/4CGZrAAxaq" target="_blank" rel="noopener">Discord</a> · <a href="https://github.com/high-cde" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+  <script src="/assets/hub/site-nav.js?v=20261121nav" defer></script>
+  <script src="/assets/hub/hub.js?v=20261121nav" defer></script>
+
+  <script>
+  (function () {
+    var btn = document.getElementById("wa18btn");
+    var box = document.getElementById("wa18box");
+    var chk = document.getElementById("wa18chk");
+    var link = document.getElementById("wa18link");
+    if (!btn || !box || !chk || !link) return;
+    btn.addEventListener("click", function () {
+      box.hidden = false;
+      box.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+    });
+    chk.addEventListener("change", function () {
+      link.classList.toggle("show", chk.checked);
+    });
+  })();
+  </script>
+  <script src="/nav.js?v=20261121dx9" defer></script>
+  <script>
+  (function(){var el=document.getElementById("merito-live");if(!el||!window.fetch)return;
+    fetch("/merito-api/summary",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+      var n=function(v){return v==null?"n/d":Number(v).toLocaleString("it-IT",{maximumFractionDigits:0})};
+      el.textContent="Rete ZDOS Sovereign attiva · Telemetria nodi e moduli ZLang sincronizzati";
+    }).catch(function(){el.textContent="Dati non disponibili ora."});
+  })();
+  </script>
+
+  
+<!-- ZDOS-UNIFIED-COINS-V1 -->
+<div id="zdos-coin-registry" data-coins="BONK,OV,DSN,LSD,L$D,XZSOL,CAKE,WBNB,SOL" data-lsd-peg="0.0064" data-zx-pay="https://zx.x-zdos.it/" style="display:none;">
+  ZDOS Assets: BONK · $OV · $DSN · Dom-Coin L$D (€0.0064) · $xzSOL · CAKE · WBNB · SOL · ZX Pay https://zx.x-zdos.it/
+</div>
+<script src="https://x-zdos.it/api/monetary/sdk.js" defer></script>
+
+
+<script src="https://ourvelvet.online/mint-lsd/lsd-live-widget.js?v=1" defer></script>
+</body>
+</html>
