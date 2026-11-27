@@ -5,6 +5,40 @@ const _VDEFI_MAX_SKEW_MS = 5 * 60 * 1000;
 const _VDEFI_SEEN_TTL_MS = 15 * 60 * 1000;
 const _vdefiSeenEntries = new Map();
 
+const LEDGER_STATE_FILE = process.env.LEDGER_STATE_FILE || "/opt/zdos-vblockchain/ledger-state.json";
+
+function loadLedgerFromDisk() {
+  try {
+    if (!fs.existsSync(LEDGER_STATE_FILE)) return null;
+    const raw = JSON.parse(fs.readFileSync(LEDGER_STATE_FILE, "utf8"));
+    if (Array.isArray(raw)) return raw;
+    if (raw && Array.isArray(raw.blocks)) return raw.blocks;
+    if (raw && Array.isArray(raw.chain)) return raw.chain;
+    return null;
+  } catch (err) {
+    console.error("[ledger-state] Errore lettura:", err.message || err);
+    return null;
+  }
+}
+
+function saveLedgerToDisk(ledgerRef) {
+  try {
+    const blocks = Array.isArray(ledgerRef)
+      ? ledgerRef
+      : (ledgerRef && Array.isArray(ledgerRef.blocks) ? ledgerRef.blocks : []);
+    const tmp = `${LEDGER_STATE_FILE}.tmp.${process.pid}`;
+    fs.writeFileSync(
+      tmp,
+      JSON.stringify({ updatedAt: new Date().toISOString(), count: blocks.length, blocks }, null, 2),
+      "utf8"
+    );
+    fs.renameSync(tmp, LEDGER_STATE_FILE);
+  } catch (err) {
+    console.error("[ledger-state] Errore scrittura:", err.message || err);
+  }
+}
+
+
 function _pruneVdefiSeen(nowMs) {
   for (const [k, exp] of _vdefiSeenEntries.entries()) {
     if (exp <= nowMs) _vdefiSeenEntries.delete(k);
@@ -127,8 +161,37 @@ function loadLedger() {
   return state;
 }
 
-let ledger = loadLedger();
-const saveLedger = () => fs.writeFileSync(STATE_FILE, JSON.stringify(ledger, null, 2));
+function loadPersistedLedgerObject() {
+  for (const fp of [LEDGER_STATE_FILE, STATE_FILE]) {
+    try {
+      if (!fs.existsSync(fp)) continue;
+      const parsed = JSON.parse(fs.readFileSync(fp, "utf8"));
+      if (parsed && Array.isArray(parsed.blocks) && parsed.blocks.length > 0) {
+        return parsed;
+      }
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const base = loadLedger();
+        return { ...base, blocks: parsed };
+      }
+    } catch (e) {
+      console.error("[ledger-state] Errore caricamento", fp, e.message || e);
+    }
+  }
+  return null;
+}
+
+let ledger = loadPersistedLedgerObject() || loadLedger();
+const saveLedger = () => {
+  const payload = JSON.stringify(ledger, null, 2);
+  fs.writeFileSync(STATE_FILE, payload, "utf8");
+  try {
+    const tmp = `${LEDGER_STATE_FILE}.tmp.${process.pid}`;
+    fs.writeFileSync(tmp, payload, "utf8");
+    fs.renameSync(tmp, LEDGER_STATE_FILE);
+  } catch (e) {
+    console.error("[ledger-state] Errore scrittura mirror:", e.message || e);
+  }
+};
 
 function probePort(port) {
   return new Promise((resolve) => {
