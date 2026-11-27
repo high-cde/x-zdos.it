@@ -550,8 +550,7 @@
         </div>
       </article>
     </section>
-
-    <section class="telemetry">
+<section class="telemetry">
       <div class="tel-head">
         <div class="tel-title">⚡ ZCORE-VCPU · NODI ATTIVI</div>
         <span id="vcpu-status-pill">SYNCING...</span>
@@ -688,6 +687,86 @@
         document.getElementById("vcpu-status-pill").textContent = "STANDBY";
       }
     }
+
+
+
+    async function refreshQuote() {
+      const amtEl = document.getElementById("vdefi-amt");
+      const toEl = document.getElementById("vdefi-to");
+      const qLine = document.getElementById("vdefi-quote-line");
+      if (!amtEl || !toEl || !qLine) return;
+      const amount = Number(amtEl.value || 6.25);
+      const to = toEl.value || "DSN";
+      try {
+        const r = await fetch("/api/vdefi/quote", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ from: "xzSOL", to, amount })
+        });
+        const q = await r.json();
+        if (q.ok) {
+          const st = q.validMin ? "OK" : `MIN ${q.minRequired}`;
+          qLine.textContent = `Quote [${st}]: ${q.grossAmount} xzSOL · Fee 0.25%: ${q.fee} · Netto: ${q.netAmount} ${q.to.symbol}`;
+        }
+      } catch {}
+    }
+
+    async function syncVChain() {
+      try {
+        const [sr, br] = await Promise.all([
+          fetch("/api/vchain/status", { cache: "no-store" }),
+          fetch("/api/vchain/blocks?limit=4", { cache: "no-store" })
+        ]);
+        const s = await sr.json();
+        const b = await br.json();
+        if (s.ok) {
+          document.getElementById("vchain-head-pill").textContent =
+            `HEIGHT #${s.height} · ${s.native.symbol} (${s.headHash.slice(0,10)}…)`;
+        }
+        const feed = document.getElementById("vchain-blocks-feed");
+        if (b.ok && Array.isArray(b.blocks) && feed) {
+          feed.innerHTML = "";
+          b.blocks.slice(0, 4).forEach(blk => {
+            const row = document.createElement("div");
+            row.className = "node-chip";
+            const tx = blk.tx || {};
+            row.textContent = `#${blk.height} · ${tx.from || "xzSOL"}→${tx.to || "SYS"} (${tx.amount ?? "-"}) · ${blk.hash.slice(0,14)}…`;
+            feed.appendChild(row);
+          });
+        }
+      } catch {}
+    }
+
+    document.getElementById("vdefi-amt")?.addEventListener("input", refreshQuote);
+    document.getElementById("vdefi-to")?.addEventListener("change", refreshQuote);
+    document.getElementById("mint-vblock-btn")?.addEventListener("click", async () => {
+      const out = document.getElementById("vchain-tx-out");
+      const amount = Number(document.getElementById("vdefi-amt")?.value || 6.25);
+      const to = document.getElementById("vdefi-to")?.value || "DSN";
+      out.textContent = "Esecuzione transazione ZLang + Solana SPL...";
+      try {
+        const r = await fetch("/api/vdefi/intent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ from: "xzSOL", to, amount, rail: "swap" })
+        });
+        const d = await r.json();
+        if (d.ok) {
+          out.textContent = `Blocco #${d.block.height} confermato · Netto ${d.block.tx.netAmount} ${to} · Hash ${d.block.hash.slice(0,14)}…`;
+          syncVChain();
+          refreshQuote();
+        } else {
+          out.textContent = d.error || "Importo sotto soglia minima";
+        }
+      } catch {
+        out.textContent = "Errore su /api/vdefi/intent";
+      }
+    });
+
+    syncVChain();
+    refreshQuote();
+    setInterval(syncVChain, 10000);
+
     syncTelemetry();
     setInterval(syncTelemetry, 10000);
   </script>
