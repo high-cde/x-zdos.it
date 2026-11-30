@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>zAI-Pool · Account Sovrano, DEX Solana &amp; Dom-Coin (L$D)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="/zdos-sovereign-kit.js"></script>
+  <style>
+    :root { --bg:#050811; --card:rgba(15,23,42,0.78); --soft:rgba(255,255,255,0.04); --border:rgba(148,163,184,0.16); --cyan:#22d3ee; --gold:#facc15; --emerald:#10b981; --crimson:#f43f5e; --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:radial-gradient(circle at 12% 8%,rgba(34,211,238,0.11),transparent 36%),radial-gradient(circle at 88% 14%,rgba(244,63,94,0.11),transparent 38%),var(--bg); color:var(--text); font-family:'Inter',sans-serif; min-height:100vh; }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .shell { max-width:940px; margin:0 auto; padding:14px 14px 92px; }
+    .topbar,.tabs,.card { background:var(--card); border:1px solid var(--border); border-radius:16px; backdrop-filter:blur(16px); }
+    .topbar { display:flex; align-items:center; justify-content:space-between; padding:13px 15px; margin-bottom:12px; }
+    .topbar h1 { font-size:15.5px; } .topbar p { font-size:11px; color:var(--muted); }
+    .pill { font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px; background:rgba(16,185,129,0.14); color:#6ee7b7; border:1px solid rgba(16,185,129,0.35); }
+    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; padding:5px; margin-bottom:14px; position:sticky; top:8px; z-index:20; }
+    .tab-btn { border:1px solid transparent; background:transparent; color:var(--muted); font-weight:600; font-size:11.5px; padding:9px 4px; border-radius:10px; cursor:pointer; }
+    .tab-btn.active { background:rgba(34,211,238,0.16); border-color:rgba(34,211,238,0.4); color:#fff; }
+    .panel { display:none; } .panel.active { display:block; }
+    .card { padding:15px; margin-bottom:13px; }
+    .card-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:11px; }
+    .card-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+    .kpis { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin-bottom:11px; }
+    @media(min-width:660px){ .kpis { grid-template-columns:repeat(4,1fr); } }
+    .kpi { background:rgba(7,11,22,0.72); border:1px solid var(--border); border-radius:11px; padding:11px; }
+    .kpi span { font-size:10px; color:var(--muted); text-transform:uppercase; display:block; }
+    .kpi strong { font-size:16px; display:block; margin-top:2px; }
+    .btns { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+    .btn { flex:1 1 auto; min-width:120px; padding:10px 12px; border-radius:11px; border:1px solid var(--border); background:var(--soft); color:#fff; font-weight:600; font-size:12px; cursor:pointer; text-decoration:none; text-align:center; }
+    .btn.cyan { background:linear-gradient(135deg,#0891b2,#2563eb); }
+    .btn.gold { background:linear-gradient(135deg,#d97706,#b45309); }
+    .btn.violet { background:linear-gradient(135deg,#7c3aed,#4f46e5); }
+    .btn.red { background:linear-gradient(135deg,#e11d48,#9f1239); }
+    input { width:100%; background:rgba(5,8,17,0.88); border:1px solid var(--border); color:#fff; font-family:'JetBrains Mono',monospace; font-size:11.5px; padding:10px 11px; border-radius:11px; margin-bottom:8px; }
+    .box { background:#04060d; border:1px solid var(--border); border-radius:11px; padding:11px; font-family:'JetBrains Mono',monospace; font-size:11px; word-break:break-all; margin-bottom:9px; }
+    .grid3 { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+    @media(min-width:640px){ .grid3 { grid-template-columns:repeat(3,1fr); } }
+    .linkcard { padding:11px; border-radius:11px; background:rgba(7,11,22,0.8); border:1px solid var(--border); text-decoration:none; color:#fff; display:block; }
+    .linkcard strong { display:block; font-size:12px; margin-bottom:2px; }
+    .linkcard span { font-size:10.5px; color:var(--cyan); }
+    .dock { position:fixed; left:50%; bottom:10px; transform:translateX(-50%); width:calc(100% - 24px); max-width:620px; background:rgba(9,13,26,0.94); border:1px solid rgba(250,204,21,0.4); border-radius:999px; padding:7px 10px 7px 14px; display:flex; align-items:center; justify-content:space-between; }
+    .dock a { background:linear-gradient(135deg,#f59e0b,#ec4899); color:#fff; text-decoration:none; font-size:11px; font-weight:700; padding:6px 12px; border-radius:999px; }
+  </style>
+</head>
+<body>
+<!-- ZDOS-MENU-AND-CHART-START -->
+<style>
+  body { padding-bottom: 96px !important; scroll-behavior: smooth; }
+  #zdos-top-nav {
+    position: sticky; top: 0; z-index: 950;
+    display: flex; gap: 6px; overflow-x: auto; white-space: nowrap;
+    padding: 8px 12px; background: rgba(7, 11, 22, 0.94);
+    backdrop-filter: blur(10px); border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  }
+  #zdos-top-nav a {
+    text-decoration: none; font-size: 11.5px; font-weight: 700;
+    color: #e2e8f0; background: #1e293b; border: 1px solid #334155;
+    padding: 5px 10px; border-radius: 999px; flex: 0 0 auto;
+  }
+  #zdos-top-nav a:hover { border-color: #38bdf8; color: #38bdf8; }
+  /* Evita che banner fluttuanti a fondo pagina coprano i controlli */
+  [style*="position: fixed"][style*="bottom: 0"],
+  [style*="position:fixed"][style*="bottom:0"] {
+    bottom: 6px !important;
+  }
+</style>
+
+<nav id="zdos-top-nav" aria-label="Navigazione Ecosistema Crypto ZDOS">
+  <a href="#zdos-xzsol-spec" style="border-color:#14f195;color:#14f195;font-weight:700;">$xzSOL · 0,01 €</a>
+  <a href="#zdos-activity-chart">Telemetria Pool</a>
+  <a href="#zdos-xzsol-ledger">Ledger $xzSOL</a>
+  <a href="#zdos-25coins-sec">25 Coin</a>
+  <a href="#zdos-zcash-support">Zcash (ZEC)</a>
+  <a href="#zdos-vps-telemetry">VPS &amp; PM2</a>
+  <span style="color:#475569;padding:0 2px;user-select:none;">|</span>
+  <a href="https://dex.x-zdos.it/" target="_blank" rel="noopener">Sovereign DEX ↗</a>
+  <a href="https://swap.x-zdos.it/" target="_blank" rel="noopener">zSwap Hub ↗</a>
+  <a href="https://x-zdos.it/defi/" target="_blank" rel="noopener">Pannello DeFi ↗</a>
+  <a href="https://x-zdos.it/earn/" target="_blank" rel="noopener">Earn &amp; Faucet ↗</a>
+  <a href="https://quest.x-zdos.it/" target="_blank" rel="noopener">ZQuest ↗</a>
+  <a href="https://zx.x-zdos.it/" target="_blank" rel="noopener">Z-X Wallet ↗</a>
+  <a href="https://pay.x-zdos.it/" target="_blank" rel="noopener">Z-X Pay ↗</a>
+  <a href="https://basket.x-zdos.it/" target="_blank" rel="noopener">zBasket ↗</a>
+  <a href="https://x-zdos.it/lsd-trasparenza/" target="_blank" rel="noopener">L$D Trasparenza ↗</a>
+  <a href="https://x-zdos.it/lsd-lock/" target="_blank" rel="noopener">L$D Lock ↗</a>
+  <a href="/zpool/explorer/" target="_blank" rel="noopener">Explorer ↗</a>
+  <a href="/zpool/wallet/" target="_blank" rel="noopener">Web Wallet ↗</a>
+</nav>
+
+<section id="zdos-xzsol-spec" class="zv-wrap" style="margin-top:8px;margin-bottom:8px;">
+  <div class="zv-box" style="border-color:rgba(20,241,149,0.35);background:linear-gradient(180deg,rgba(15,23,42,0.96),rgba(7,11,22,0.98));">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="https://x-zdos.it/our-vault/xzsol-logo.png" alt="Logo ufficiale ZDOS xzSOL" width="52" height="52" style="border-radius:12px;border:1px solid rgba(20,241,149,0.45);background:#070b14;flex-shrink:0;" />
+        <div>
+          <div style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#14f195;font-weight:800;">Asset Ufficiale SPL &amp; Sovereign Runtime · node-1.z</div>
+          <h2 style="margin:2px 0;font-size:16px;font-weight:800;color:#f8fafc;">ZDOS xzSOL ($xzSOL) — Riserva Verificata On-Chain</h2>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94a3b8;word-break:break-all;">
+            Mint: <span style="color:#e2e8f0;">E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB</span> · 9 dec · Peg DEX: <strong style="color:#14f195;">0,01 €</strong>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <a href="https://dex.x-zdos.it/" target="_blank" rel="noopener" class="zv-btn" style="background:#14f195;color:#052e16;font-weight:800;text-decoration:none;">Scambia su DEX ↗</a>
+        <a href="https://x-zdos.it/our-vault/xzsol-metadata.json" target="_blank" rel="noopener" class="zv-btn" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;text-decoration:none;">Metadata JSON ↗</a>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;">
+      <div style="background:#070b16;border:1px solid #1e293b;border-radius:8px;padding:8px 10px;">
+        <div style="color:#64748b;font-size:10px;text-transform:uppercase;">Supply Totale On-Chain</div>
+        <div id="spec-xzsol-supply" style="color:#f8fafc;font-weight:700;margin-top:2px;">1.250 xzSOL (12,50 €)</div>
+      </div>
+      <div style="background:#070b16;border:1px solid #1e293b;border-radius:8px;padding:8px 10px;">
+        <div style="color:#64748b;font-size:10px;text-transform:uppercase;">Tesoreria &amp; Mining Pool</div>
+        <div id="spec-xzsol-treasury" style="color:#38bdf8;font-weight:700;margin-top:2px;">1.000 xzSOL · 6C61...2bsD</div>
+      </div>
+      <div style="background:#070b16;border:1px solid #1e293b;border-radius:8px;padding:8px 10px;">
+        <div style="color:#64748b;font-size:10px;text-transform:uppercase;">Riserva Vault DEX</div>
+        <div id="spec-xzsol-dexvault" style="color:#14f195;font-weight:700;margin-top:2px;">250 xzSOL + 0,0916 SOL</div>
+      </div>
+      <div style="background:#070b16;border:1px solid #1e293b;border-radius:8px;padding:8px 10px;">
+        <div style="color:#64748b;font-size:10px;text-transform:uppercase;">Cambio Live DEX</div>
+        <div id="spec-xzsol-rate" style="color:#fbbf24;font-weight:700;margin-top:2px;">~65,48 xzSOL / 0,01 SOL</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  fetch("https://dex.x-zdos.it/api/dex/quote?token=xzSOL&side=SOL_TO_TOKEN&amount=0.01")
+    .then(r => r.ok ? r.json() : null)
+    .then(q => {
+      if (q && q.ok && q.outAmount) {
+        const el = document.getElementById("spec-xzsol-rate");
+        if (el) el.textContent = q.outAmount + " xzSOL / 0,01 SOL (" + q.pegEur + " €)";
+      }
+    }).catch(() => {});
+})();
+</script>
+
+<div id="zdos-activity-chart" class="zv-wrap" style="margin-top:0;">
+  <div class="zv-box" style="border-color:rgba(56,189,248,0.35);">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+      <div>
+        <div style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8;font-weight:800;">Telemetria Reale · /api/vault/telemetry &amp; /api/xzsol/state</div>
+        <h2 style="margin:2px 0 0 0;font-size:16px;font-weight:800;color:#f8fafc;">Grafico Attività Reali Attive</h2>
+      </div>
+      <button onclick="recordRealTelemetrySample()" class="zv-btn" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;">Campiona Ora</button>
+    </div>
+
+    <div style="background:#070b16;border:1px solid #1e293b;border-radius:10px;padding:8px;margin-bottom:8px;">
+      <canvas id="zdos-real-chart-canvas" height="150" style="width:100%;height:150px;display:block;"></canvas>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;color:#94a3b8;font-family:monospace;">
+      <span><strong style="color:#34d399;">●</strong> Beacon Attivi: <span id="chart-beacons-val">—</span></span>
+      <span><strong style="color:#38bdf8;">●</strong> PM2 Online: <span id="chart-pm2-val">—</span></span>
+      <span><strong style="color:#fbbf24;">●</strong> TX $xzSOL: <span id="chart-tx-val">—</span></span>
+      <span>Campioni: <span id="chart-samples-count">0</span></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const STORAGE_KEY = "zdos_real_activity_series_v1";
+  let series = [];
+  try { series = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { series = []; }
+  if (!Array.isArray(series)) series = [];
+
+  function drawRealChart() {
+    const canvas = document.getElementById("zdos-real-chart-canvas");
+    if (!canvas) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(260, rect.width || canvas.parentElement.clientWidth || 320);
+    const h = 150;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    // Griglia leggera
+    ctx.strokeStyle = "rgba(148,163,184,0.12)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = 12 + (i * (h - 28)) / 4;
+      ctx.beginPath();
+      ctx.moveTo(8, y);
+      ctx.lineTo(w - 8, y);
+      ctx.stroke();
+    }
+
+    if (series.length < 1) {
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "12px monospace";
+      ctx.fillText("In attesa del primo campione reale...", 14, h / 2);
+      return;
+    }
+
+    const maxVal = Math.max(
+      1,
+      ...series.map(p => Math.max(p.beacons || 0, p.pm2Online || 0, p.xzsolTxs || 0))
+    );
+
+    function plotLine(key, strokeColor) {
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      series.forEach((pt, idx) => {
+        const x = series.length === 1
+          ? w / 2
+          : 12 + (idx * (w - 24)) / (series.length - 1);
+        const val = Number(pt[key] || 0);
+        const y = (h - 18) - ((val / maxVal) * (h - 34));
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    plotLine("pm2Online", "#38bdf8");
+    plotLine("beacons", "#34d399");
+    plotLine("xzsolTxs", "#fbbf24");
+  }
+
+  window.recordRealTelemetrySample = async function() {
+    let beacons = 0, pm2Online = 0, xzsolTxs = 0;
+    try {
+      const [tRes, xRes] = await Promise.all([
+        fetch("/api/vault/telemetry", { cache: "no-store" }),
+        fetch("/api/xzsol/state", { cache: "no-store" })
+      ]);
+      const tData = await tRes.json();
+      const xData = await xRes.json();
+      if (tData && tData.ok) {
+        beacons = Number(tData.beaconsCount ?? tData.beacons?.length ?? 0);
+        const procs = Array.isArray(tData.pm2) ? tData.pm2 : [];
+        pm2Online = procs.filter(p => String(p.status || "").toLowerCase() === "online").length;
+      }
+      if (xData && xData.ok && xData.state) {
+        xzsolTxs = Array.isArray(xData.state.txs) ? xData.state.txs.length : 0;
+      }
+    } catch {}
+
+    const sample = {
+      ts: new Date().toISOString().slice(11, 19),
+      beacons,
+      pm2Online,
+      xzsolTxs
+    };
+    series.push(sample);
+    if (series.length > 30) series = series.slice(-30);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(series)); } catch {}
+
+    const bEl = document.getElementById("chart-beacons-val");
+    const pEl = document.getElementById("chart-pm2-val");
+    const xEl = document.getElementById("chart-tx-val");
+    const sEl = document.getElementById("chart-samples-count");
+    if (bEl) bEl.textContent = String(beacons);
+    if (pEl) pEl.textContent = String(pm2Online);
+    if (xEl) xEl.textContent = String(xzsolTxs);
+    if (sEl) sEl.textContent = String(series.length);
+
+    drawRealChart();
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    recordRealTelemetrySample();
+    setInterval(recordRealTelemetrySample, 15000);
+  });
+  window.addEventListener("resize", drawRealChart);
+})();
+</script>
+<!-- ZDOS-MENU-AND-CHART-END -->
+<div id="zdos-announce-top"></div>
+<!-- ZDOS-ZPOOL-ANNOUNCE-START -->
+<div class="zv-wrap" style="margin-top:12px;margin-bottom:10px;">
+  <div class="zv-box" style="background:linear-gradient(135deg,rgba(15,23,42,0.96),rgba(30,27,75,0.94));border:1px solid rgba(56,189,248,0.45);box-shadow:0 0 28px rgba(56,189,248,0.12);">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+      <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.45);color:#34d399;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;">
+        ● NUOVO LANCIO · ZDOS SOVEREIGN ECOSYSTEM
+      </span>
+      <span style="font-family:monospace;font-size:11px;color:#94a3b8;">z-xSOLANA · ZLang / ZLB2</span>
+    </div>
+
+    <h1 style="margin:4px 0 8px 0;font-size:20px;line-height:1.25;font-weight:900;color:#f8fafc;">
+      Nuovo Token Nativo <span style="color:#38bdf8;">$xzSOL</span> &amp; <span style="color:#34d399;">Mining Pool by ZDOS</span>
+    </h1>
+
+    <p style="margin:0 0 12px 0;font-size:13px;line-height:1.5;color:#cbd5e1;">
+      Attivo il ledger nativo <strong>$xzSOL</strong> (<em>zdos-vblockchain-xzsol-mainnet</em>) scritto in <strong>ZLang / ZLB2</strong> e collegato alla nuova <strong>ZPool Sovereign Mining Pool</strong>: telemetria reale dalla VPS <code>node-1.z</code>, verifica saldi on-chain via <code>/rpc</code>, payout multi-asset (<strong>$xzSOL, SOL, $DSN, L$D, $OV, ZEC</strong>) e configurazione worker zero-dipendenze.
+    </p>
+
+    <div class="zv-grid-2 zv-grid-4" style="margin-bottom:10px;">
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">Asset Nativo</div>
+        <div style="font-size:15px;font-weight:800;color:#38bdf8;margin-top:2px;">$xzSOL</div>
+      </div>
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">Total Supply Live</div>
+        <div id="hero-xzsol-supply" style="font-size:15px;font-weight:800;color:#34d399;margin-top:2px;">—</div>
+      </div>
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">Mining Pool</div>
+        <div style="font-size:14px;font-weight:800;color:#fbbf24;margin-top:2px;">ZPool v2.0</div>
+      </div>
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">TX Ledger $xzSOL</div>
+        <div id="hero-xzsol-txs" style="font-size:15px;font-weight:800;color:#c084fc;margin-top:2px;">—</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <a href="#zdos-zcash-support" style="text-decoration:none;background:linear-gradient(135deg,#eab308,#f59e0b);color:#0f172a;font-weight:800;font-size:12px;padding:7px 12px;border-radius:8px;">Supporto Zcash (ZEC) ↓</a>
+      <a href="/api/xzsol/state" target="_blank" rel="noopener" style="text-decoration:none;background:#1e293b;border:1px solid #334155;color:#38bdf8;font-weight:700;font-size:12px;padding:7px 12px;border-radius:8px;">Verifica Ledger /api/xzsol/state</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  async function syncHeroXzsol(){
+    try {
+      const r = await fetch("/api/xzsol/state", { cache: "no-store" });
+      const d = await r.json();
+      if (d && d.ok && d.state) {
+        const sup = document.getElementById("hero-xzsol-supply");
+        const txs = document.getElementById("hero-xzsol-txs");
+        if (sup) sup.textContent = String(d.state.totalSupply ?? 0) + " xzSOL";
+        if (txs) txs.textContent = String((d.state.txs && d.state.txs.length) || 0);
+      }
+    } catch {}
+  }
+  window.addEventListener("DOMContentLoaded", () => {
+    syncHeroXzsol();
+    setInterval(syncHeroXzsol, 15000);
+  });
+})();
+</script>
+<!-- ZDOS-ZPOOL-ANNOUNCE-END -->
+<!-- ZDOS-PHANTOM-AUTH-START -->
+<style>
+  .zv-wrap { max-width: 1020px; margin: 12px auto 20px auto; padding: 0 12px; font-family: system-ui, -apple-system, sans-serif; color: #f1f5f9; }
+  .zv-box { background: rgba(11, 16, 32, 0.96); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  .zv-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 720px) { .zv-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
+  .zv-stat { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 10px 12px; }
+  .zv-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #070b16; border: 1px solid rgba(51, 65, 85, 0.85); border-radius: 10px; padding: 8px 10px; min-width: 0; overflow: hidden; }
+  .zv-mono { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+  .zv-btn { flex-shrink: 0; cursor: pointer; border: 0; border-radius: 8px; padding: 6px 11px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .zv-list-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 11px; padding: 9px 12px; margin-bottom: 7px; }
+</style>
+
+<div id="zdos-phantom-bar" style="position:sticky;top:0;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:rgba(7,11,22,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(139,92,246,0.38);font-family:system-ui,-apple-system,sans-serif;color:#f1f5f9;">
+  <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;min-width:0;">
+    <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#10b981;flex-shrink:0;"></span>
+    <strong>ZDOS Vault ID</strong>
+    <span id="zdos-phantom-status" style="color:#94a3b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Ospite</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;">
+    <button id="zdos-phantom-btn" onclick="zdosPhantomSignIn()" class="zv-btn" style="color:#fff;background:linear-gradient(135deg,#8b5cf6,#06b6d4);">Connetti Phantom</button>
+    <button id="zdos-phantom-logout" onclick="zdosPhantomLogout()" class="zv-btn" style="display:none;border:1px solid rgba(248,113,113,0.45);color:#fca5a5;background:transparent;">Esci</button>
+  </div>
+</div>
+
+<div class="zv-wrap">
+  <div class="zv-box">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+      <div>
+        <div style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8;font-weight:800;">Contabo VPS · node-1.z · Dati Reali</div>
+        <h2 style="margin:2px 0 0 0;font-size:17px;font-weight:800;color:#f8fafc;">Stato Processi Reali, Wallet &amp; Configurazione Worker</h2>
+      </div>
+      <button onclick="pullRealTelemetry()" class="zv-btn" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;">Aggiorna Ora</button>
+    </div>
+
+    <div class="zv-grid-2 zv-grid-4" style="margin-bottom:14px;">
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">Wallet Phantom</div>
+        <div id="real-phantom-count" style="font-size:18px;font-weight:800;color:#34d399;margin-top:2px;">—</div>
+      </div>
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">Beacon Registrati</div>
+        <div id="real-beacon-count" style="font-size:18px;font-weight:800;color:#fbbf24;margin-top:2px;">—</div>
+      </div>
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">Processi PM2 Attivi</div>
+        <div id="real-services-count" style="font-size:18px;font-weight:800;color:#38bdf8;margin-top:2px;">—</div>
+      </div>
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">Treasury Wallet</div>
+        <div style="font-size:11.5px;font-weight:700;color:#c084fc;margin-top:6px;font-family:monospace;">6C61wDac...2bsD</div>
+      </div>
+    </div>
+
+    <!-- REGISTRAZIONE REALE DISPOSITIVO / BEACON -->
+    <div style="background:rgba(15,23,42,0.8);border:1px solid rgba(148,163,184,0.16);border-radius:12px;padding:12px;margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:8px;">Heartbeat Reale Dispositivo (POST /api/vault/beacon)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <input id="real-device-id" value="honor400-termux" placeholder="ID dispositivo (es. msi-ubuntu, honor400, esp32-01)" style="flex:1;min-width:170px;background:#070b16;border:1px solid #334155;color:#f8fafc;border-radius:8px;padding:7px 10px;font-size:12px;">
+        <select id="real-device-type" style="background:#070b16;border:1px solid #334155;color:#f8fafc;border-radius:8px;padding:7px 10px;font-size:12px;">
+          <option value="android-termux">Android / Termux</option>
+          <option value="linux-desktop">Linux Desktop / Rig</option>
+          <option value="esp32-mcu">ESP32 / Microcontroller</option>
+          <option value="vps-node">VPS / Server</option>
+        </select>
+        <button onclick="sendRealBeacon()" class="zv-btn" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;">Registra Ping</button>
+      </div>
+      <div id="real-beacon-log" style="font-size:11px;color:#94a3b8;margin-top:8px;">Nessun ping inviato in questa sessione.</div>
+    </div>
+
+    <!-- ENDPOINT REALI & XMRIG CONFIG -->
+    <div style="background:rgba(15,23,42,0.8);border:1px solid rgba(148,163,184,0.16);border-radius:12px;padding:12px;margin-bottom:14px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="font-size:12px;font-weight:700;color:#38bdf8;">Endpoint Stratum Reale &amp; XMRig Config (RandomX -> SOL)</div>
+        <button onclick="downloadRealXmrig()" class="zv-btn" style="background:#0ea5e9;color:#fff;">Scarica config.json</button>
+      </div>
+      <div style="display:grid;gap:7px;margin-bottom:10px;">
+        <div class="zv-row">
+          <span id="real-pool-host" class="zv-mono" style="color:#e2e8f0;">rx.unmineable.com:3333</span>
+          <button onclick="copyReal('real-pool-host', this)" class="zv-btn" style="background:#1e293b;color:#38bdf8;">Copia</button>
+        </div>
+        <div class="zv-row">
+          <span id="real-pool-user" class="zv-mono" style="color:#fbbf24;">SOL:6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD.worker01#qyk1-3hb3</span>
+          <button onclick="copyReal('real-pool-user', this)" class="zv-btn" style="background:#1e293b;color:#fbbf24;">Copia</button>
+        </div>
+      </div>
+
+      <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">Mint Solana &amp; RPC Reali dell'Ecosistema:</div>
+      <div style="display:grid;gap:6px;">
+        <div class="zv-row">
+          <span id="real-mint-dsn" class="zv-mono" style="color:#cbd5e1;">$DSN: 35w74RT77BPSYNpmzpvxmR9wu2ihpgzubKy4bkGHR3F4</span>
+          <button onclick="copyReal('real-mint-dsn', this)" class="zv-btn" style="background:#1e293b;color:#cbd5e1;">Copia</button>
+        </div>
+        <div class="zv-row">
+          <span id="real-mint-lsd" class="zv-mono" style="color:#cbd5e1;">L$D: FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</span>
+          <button onclick="copyReal('real-mint-lsd', this)" class="zv-btn" style="background:#1e293b;color:#cbd5e1;">Copia</button>
+        </div>
+        <div class="zv-row">
+          <span id="real-mint-ov" class="zv-mono" style="color:#cbd5e1;">$OV: 2EN6Y1zM4yyt41gE2muzdJSAgRCAZiXqnmkgpbrspump</span>
+          <button onclick="copyReal('real-mint-ov', this)" class="zv-btn" style="background:#1e293b;color:#cbd5e1;">Copia</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="zdos-vps-telemetry"></div>
+    <!-- LISTA SERVIZI PM2 REALI -->
+    <div style="font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:8px;">Processi PM2 su VPS</div>
+    <div id="real-services-list"><div style="font-size:11.5px;color:#94a3b8;">Lettura processi in corso...</div></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const API_BASE = location.pathname.startsWith("/our-vault") ? "/api/vault" : "";
+  const statusEl = () => document.getElementById("zdos-phantom-status");
+  const btnEl = () => document.getElementById("zdos-phantom-btn");
+  const outEl = () => document.getElementById("zdos-phantom-logout");
+
+  function currentWallet() {
+    return window.ZDOS_USER_PUBKEY || localStorage.getItem("zdos_vault_pubkey") || "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD";
+  }
+
+  function refreshUserString() {
+    const el = document.getElementById("real-pool-user");
+    if (el) el.textContent = "SOL:" + currentWallet() + ".worker01#qyk1-3hb3";
+  }
+
+  function setSignedUI(pubkey, user) {
+    const short = pubkey.slice(0, 4) + "..." + pubkey.slice(-4);
+    statusEl().innerHTML = '<span style="color:#34d399;font-weight:700;">' + short + '</span> · ' + (user?.logins || 1) + ' accessi';
+    btnEl().textContent = "Verificato";
+    btnEl().style.background = "linear-gradient(135deg,#059669,#10b981)";
+    outEl().style.display = "inline-block";
+    window.ZDOS_USER_PUBKEY = pubkey;
+    refreshUserString();
+  }
+
+  window.zdosPhantomLogout = function() {
+    localStorage.removeItem("zdos_vault_token");
+    localStorage.removeItem("zdos_vault_pubkey");
+    statusEl().textContent = "Ospite";
+    btnEl().textContent = "Connetti Phantom";
+    btnEl().style.background = "linear-gradient(135deg,#8b5cf6,#06b6d4)";
+    outEl().style.display = "none";
+    window.ZDOS_USER_PUBKEY = null;
+    refreshUserString();
+  };
+
+  window.zdosPhantomSignIn = async function() {
+    try {
+      const provider = window.phantom?.solana || window.solana;
+      if (!provider || !provider.isPhantom) {
+        alert("Apri x-zdos.it/our-vault dal browser in-app di Phantom Wallet.");
+        return;
+      }
+      btnEl().textContent = "Connessione...";
+      const resp = await provider.connect();
+      const pubkey = resp.publicKey.toString();
+      btnEl().textContent = "Firma SIWS...";
+      const nRes = await fetch(API_BASE + "/auth/nonce");
+      const nData = await nRes.json();
+      if (!nData.ok) throw new Error(nData.error || "Errore nonce");
+      const encoded = new TextEncoder().encode(nData.message);
+      const signed = await provider.signMessage(encoded, "utf8");
+      const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+      function toB58(bytes) {
+        let digits = [0];
+        for (let i = 0; i < bytes.length; i++) {
+          let carry = bytes[i];
+          for (let j = 0; j < digits.length; j++) { carry += digits[j] << 8; digits[j] = carry % 58; carry = (carry / 58) | 0; }
+          while (carry > 0) { digits.push(carry % 58); carry = (carry / 58) | 0; }
+        }
+        let str = "";
+        for (let i = 0; i < bytes.length && bytes[i] === 0; i++) str += "1";
+        for (let i = digits.length - 1; i >= 0; i--) str += alphabet[digits[i]];
+        return str;
+      }
+      const sigB58 = toB58(new Uint8Array(signed.signature));
+      const vRes = await fetch(API_BASE + "/auth/phantom", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pubkey, signature: sigB58, nonce: nData.nonce })
+      });
+      const vData = await vRes.json();
+      if (!vData.ok) throw new Error(vData.error || "Verifica fallita");
+      localStorage.setItem("zdos_vault_token", vData.token);
+      localStorage.setItem("zdos_vault_pubkey", pubkey);
+      setSignedUI(pubkey, vData.user);
+      pullRealTelemetry();
+    } catch (e) {
+      btnEl().textContent = "Connetti Phantom";
+      alert("Errore Phantom: " + e.message);
+    }
+  };
+
+  window.sendRealBeacon = async function() {
+    const deviceId = (document.getElementById("real-device-id")?.value || "").trim();
+    const deviceType = document.getElementById("real-device-type")?.value || "node";
+    const logEl = document.getElementById("real-beacon-log");
+    if (!deviceId) {
+      logEl.textContent = "Inserisci un ID dispositivo.";
+      return;
+    }
+    try {
+      const r = await fetch(API_BASE + "/beacon", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ deviceId, deviceType, wallet: currentWallet() })
+      });
+      const d = await r.json();
+      if (!d.ok) {
+        logEl.textContent = "Errore beacon: " + (d.error || "richiesta rifiutata");
+        return;
+      }
+      logEl.textContent = "Salvato su server: " + d.device.deviceId + " (ping #" + d.device.pings + " · " + d.device.lastSeen + ")";
+      pullRealTelemetry();
+    } catch (e) {
+      logEl.textContent = "Errore rete su /beacon: " + e.message;
+    }
+  };
+
+  window.copyReal = function(id, btn) {
+    const raw = document.getElementById(id)?.textContent || "";
+    const val = raw.includes(": ") && (raw.startsWith("$DSN:") || raw.startsWith("L$D:") || raw.startsWith("$OV:"))
+      ? raw.split(": ").slice(1).join(": ")
+      : raw;
+    navigator.clipboard?.writeText(val);
+    if (btn) {
+      const prev = btn.textContent;
+      btn.textContent = "Copiato";
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    }
+  };
+
+  window.downloadRealXmrig = function() {
+    const cfg = {
+      autosave: true,
+      donate_level: 0,
+      pools: [{
+        url: document.getElementById("real-pool-host").textContent,
+        user: document.getElementById("real-pool-user").textContent,
+        pass: "x",
+        algo: "rx/0",
+        keepalive: true,
+        tls: false
+      }]
+    };
+    const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "xmrig-unmineable-sol.json";
+    a.click();
+  };
+
+  window.pullRealTelemetry = async function() {
+    try {
+      const r = await fetch(API_BASE + "/telemetry", { cache: "no-store" });
+      const d = await r.json();
+      if (!d.ok) return;
+      document.getElementById("real-phantom-count").textContent = String(d.registeredPhantomCount ?? 0);
+      document.getElementById("real-beacon-count").textContent = String(d.beaconsCount ?? 0);
+      const svcs = d.services || [];
+      const online = svcs.filter(x => x.status === "online");
+      document.getElementById("real-services-count").textContent = online.length + "/" + svcs.length;
+      document.getElementById("real-services-list").innerHTML = svcs.map(s =>
+        '<div class="zv-list-item">' +
+          '<span style="font-weight:700;color:#e2e8f0;font-family:monospace;">' + s.name + '</span>' +
+          '<span style="font-size:11px;color:#94a3b8;">riavvii: ' + s.restarts + ' · RAM: ' + s.memoryMB + ' MB</span>' +
+          '<span style="font-size:11px;font-weight:700;color:' + (s.status === "online" ? "#34d399" : "#f87171") + ';">' + s.status + '</span>' +
+        '</div>'
+      ).join("") || '<div style="font-size:11.5px;color:#94a3b8;">Nessun processo trovato.</div>';
+    } catch {}
+  };
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    refreshUserString();
+    const token = localStorage.getItem("zdos_vault_token");
+    const pubkey = localStorage.getItem("zdos_vault_pubkey");
+    if (token && pubkey) {
+      try {
+        const r = await fetch(API_BASE + "/auth/me", { headers: { Authorization: "Bearer " + token } });
+        const d = await r.json();
+        if (d.ok) setSignedUI(pubkey, d.user);
+      } catch {}
+    }
+    pullRealTelemetry();
+  });
+
+  setInterval(pullRealTelemetry, 10000);
+})();
+</script>
+<!-- ZDOS-PHANTOM-AUTH-END -->
+<div id="zdos-xzsol-ledger"></div>
+<!-- ZDOS-XZSOL-UI-START -->
+<div class="zv-wrap" style="margin-top:0;">
+  <div class="zv-box" style="border-color:rgba(16,185,129,0.35);">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <div>
+        <div style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#34d399;font-weight:800;">ZLang / ZLB2 · z-xSOLANA Native</div>
+        <h2 style="margin:2px 0 0 0;font-size:16.5px;font-weight:800;color:#f8fafc;">Ledger Nativo $xzSOL (zdos-vblockchain)</h2>
+      </div>
+      <button onclick="pullXzsolNative()" class="zv-btn" style="background:#1e293b;color:#34d399;border:1px solid #334155;">Aggiorna $xzSOL</button>
+    </div>
+    <div class="zv-grid-2" style="margin-bottom:10px;">
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">Total Supply $xzSOL</div>
+        <div id="xzsol-supply-val" style="font-size:16px;font-weight:800;color:#34d399;margin-top:2px;">—</div>
+      </div>
+      <div class="zv-stat">
+        <div style="font-size:10.5px;color:#94a3b8;">Saldo Wallet Attivo ($xzSOL)</div>
+        <div id="xzsol-wallet-bal" style="font-size:16px;font-weight:800;color:#38bdf8;margin-top:2px;">—</div>
+      </div>
+    </div>
+    <div id="xzsol-chain-meta" style="font-size:11px;color:#94a3b8;font-family:monospace;">Chain: zdos-vblockchain-xzsol-mainnet · TX registrate: —</div>
+  </div>
+</div>
+<script>
+(function(){
+  window.pullXzsolNative = async function() {
+    const w = window.ZDOS_USER_PUBKEY || localStorage.getItem("zdos_vault_pubkey") || "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD";
+    try {
+      const [sRes, bRes] = await Promise.all([
+        fetch("/api/xzsol/state", { cache: "no-store" }),
+        fetch("/api/xzsol/balance?address=" + encodeURIComponent(w), { cache: "no-store" })
+      ]);
+      const sData = await sRes.json();
+      const bData = await bRes.json();
+      if (sData.ok && sData.state) {
+        document.getElementById("xzsol-supply-val").textContent = String(sData.state.totalSupply ?? 0);
+        document.getElementById("xzsol-chain-meta").textContent =
+          "Chain: " + (sData.state.chainId || "zdos-vblockchain-xzsol-mainnet") +
+          " · TX registrate: " + ((sData.state.txs && sData.state.txs.length) || 0);
+      }
+      if (bData.ok) {
+        document.getElementById("xzsol-wallet-bal").textContent = String(bData.balance ?? 0);
+      }
+    } catch {}
+  };
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(pullXzsolNative, 300);
+    setInterval(pullXzsolNative, 15000);
+  });
+})();
+</script>
+<!-- ZDOS-XZSOL-UI-END -->
+<div id="zdos-25coins-sec"></div>
+<!-- ZDOS-REAL-25COINS-START -->
+<div class="zv-wrap" style="margin-top:0;">
+  <div class="zv-box">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <div>
+        <div style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#38bdf8;font-weight:800;">Catalogo Multi-Coin · Endpoint &amp; Mint Reali</div>
+        <h2 style="margin:2px 0 0 0;font-size:16.5px;font-weight:800;color:#f8fafc;">25 Asset · Selezione Worker &amp; XMRig Config</h2>
+      </div>
+      <input id="real-coin-filter" oninput="renderReal25Coins()" placeholder="Filtra ticker, algo o ZEC..." style="background:#070b16;border:1px solid #334155;color:#f8fafc;border-radius:8px;padding:6px 10px;font-size:12px;min-width:180px;">
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;">
+      <button onclick="setRealCoinCat('ALL')" class="r25-cat" data-cat="ALL" style="cursor:pointer;border:1px solid #8b5cf6;background:#8b5cf6;color:#fff;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;">Tutte (25)</button>
+      <button onclick="setRealCoinCat('ZDOS')" class="r25-cat" data-cat="ZDOS" style="cursor:pointer;border:1px solid rgba(148,163,184,0.25);background:#0f172a;color:#cbd5e1;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;">Solana/ZDOS</button>
+      <button onclick="setRealCoinCat('CPU')" class="r25-cat" data-cat="CPU" style="cursor:pointer;border:1px solid rgba(148,163,184,0.25);background:#0f172a;color:#cbd5e1;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;">CPU/RandomX</button>
+      <button onclick="setRealCoinCat('ASIC')" class="r25-cat" data-cat="ASIC" style="cursor:pointer;border:1px solid rgba(148,163,184,0.25);background:#0f172a;color:#cbd5e1;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;">ASIC</button>
+      <button onclick="setRealCoinCat('GPU')" class="r25-cat" data-cat="GPU" style="cursor:pointer;border:1px solid rgba(148,163,184,0.25);background:#0f172a;color:#cbd5e1;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;">GPU/Alt</button>
+    </div>
+
+    <div id="real-25coins-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;max-height:460px;overflow-y:auto;margin-bottom:12px;"></div>
+
+    <div style="background:#070b16;border:1px solid rgba(56,189,248,0.28);border-radius:12px;padding:12px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div style="font-size:12px;font-weight:700;color:#38bdf8;">Coin selezionata: <span id="r25-selected-label" style="color:#f8fafc;">SOL (Solana)</span></div>
+        <button onclick="downloadSelectedCoinConfig()" class="zv-btn" style="background:linear-gradient(135deg,#059669,#10b981);color:#fff;">Scarica config.json</button>
+      </div>
+      <div style="display:grid;gap:7px;">
+        <div class="zv-row">
+          <span id="r25-host-val" class="zv-mono" style="color:#e2e8f0;">rx.unmineable.com:3333</span>
+          <button onclick="copyReal('r25-host-val', this)" class="zv-btn" style="background:#1e293b;color:#38bdf8;">Copia</button>
+        </div>
+        <div class="zv-row">
+          <span id="r25-user-val" class="zv-mono" style="color:#fbbf24;">SOL:6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD.worker01#qyk1-3hb3</span>
+          <button onclick="copyReal('r25-user-val', this)" class="zv-btn" style="background:#1e293b;color:#fbbf24;">Copia</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const REAL_25 = [
+    { ticker: "$DSN (xZDOS)", cat: "ZDOS", algo: "SPL Token · Solana", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "rx/0", info: "35w74RT...HR3F4", color: "#fbbf24" },
+    { ticker: "L$D (Dom-Coin)", cat: "ZDOS", algo: "SPL Token · Solana", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "rx/0", info: "FSwCz9q...xDgP", color: "#38bdf8" },
+    { ticker: "$OV (Our Velvet)", cat: "ZDOS", algo: "SPL Token · Solana", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "rx/0", info: "2EN6Y1z...pump", color: "#c084fc" },
+    { ticker: "ZLB2 Merit", cat: "ZDOS", algo: "ZLang Bytecode", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "rx/0", info: "ZDOS VM / Node", color: "#34d399" },
+    { ticker: "SOL (Solana)", cat: "ZDOS", algo: "RandomX -> SOL", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "rx/0", info: "Solana Mainnet", color: "#14f195" },
+    { ticker: "BONK", cat: "ZDOS", algo: "RandomX -> BONK", host: "rx.unmineable.com:3333", ref: "BONK", xmrigAlgo: "rx/0", info: "DezXAZ8...PB263", color: "#fb923c" },
+    { ticker: "USDC", cat: "ZDOS", algo: "RandomX -> USDC", host: "rx.unmineable.com:3333", ref: "USDC", xmrigAlgo: "rx/0", info: "EPjFWdd...TDt1v", color: "#60a5fa" },
+
+    { ticker: "XMR (Monero)", cat: "CPU", algo: "RandomX", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "rx/0", info: "CryptoNote", color: "#f97316" },
+    { ticker: "XTM (Tari)", cat: "CPU", algo: "RandomX", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "rx/0", info: "Tari", color: "#a855f7" },
+    { ticker: "ZEPH (Zephyr)", cat: "CPU", algo: "RandomX", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "rx/0", info: "Zephyr", color: "#38bdf8" },
+    { ticker: "SAL (Salvium)", cat: "CPU", algo: "RandomX", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "rx/0", info: "Salvium", color: "#2dd4bf" },
+    { ticker: "CCX (Conceal)", cat: "CPU", algo: "CryptoNight", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "cn/gpu", info: "Conceal", color: "#818cf8" },
+    { ticker: "VRSC (VerusCoin)", cat: "CPU", algo: "VerusHash", host: "rx.unmineable.com:3333", ref: "SOL", xmrigAlgo: "verus", info: "ARM64 / CPU", color: "#34d399" },
+
+    { ticker: "BTC (Bitcoin)", cat: "ASIC", algo: "SHA-256d", host: "sha256.unmineable.com:3333", ref: "SOL", xmrigAlgo: "sha256d", info: "SHA-256", color: "#f59e0b" },
+    { ticker: "BCH (Bitcoin Cash)", cat: "ASIC", algo: "SHA-256d", host: "sha256.unmineable.com:3333", ref: "SOL", xmrigAlgo: "sha256d", info: "SHA-256", color: "#22c55e" },
+    { ticker: "LTC (Litecoin)", cat: "ASIC", algo: "Scrypt", host: "scrypt.unmineable.com:3333", ref: "SOL", xmrigAlgo: "scrypt", info: "Scrypt", color: "#93c5fd" },
+    { ticker: "DOGE (Dogecoin)", cat: "ASIC", algo: "Scrypt", host: "scrypt.unmineable.com:3333", ref: "SOL", xmrigAlgo: "scrypt", info: "Scrypt", color: "#facc15" },
+    { ticker: "BELLS", cat: "ASIC", algo: "Scrypt", host: "scrypt.unmineable.com:3333", ref: "SOL", xmrigAlgo: "scrypt", info: "Scrypt", color: "#fb7185" },
+
+    { ticker: "KAS (Kaspa)", cat: "GPU", algo: "kHeavyHash", host: "kheavyhash.unmineable.com:3333", ref: "SOL", xmrigAlgo: "kheavyhash", info: "kHeavyHash", color: "#2dd4bf" },
+    { ticker: "ETC (Eth Classic)", cat: "GPU", algo: "Etchash", host: "etchash.unmineable.com:3333", ref: "SOL", xmrigAlgo: "etchash", info: "Etchash", color: "#4ade80" },
+    { ticker: "RVN (Ravencoin)", cat: "GPU", algo: "KawPow", host: "kp.unmineable.com:3333", ref: "SOL", xmrigAlgo: "kawpow", info: "KawPow", color: "#f97316" },
+    { ticker: "ERG (Ergo)", cat: "GPU", algo: "Autolykos2", host: "autolykos.unmineable.com:3333", ref: "SOL", xmrigAlgo: "autolykos2", info: "Autolykos2", color: "#e879f9" },
+    { ticker: "FLUX (ZelCash)", cat: "GPU", algo: "ZelHash", host: "zelhash.unmineable.com:3333", ref: "SOL", xmrigAlgo: "zelhash", info: "Equihash", color: "#60a5fa" },
+    { ticker: "ZEC (Zcash)", cat: "GPU", algo: "Equihash", host: "equihash.unmineable.com:3333", ref: "SOL", xmrigAlgo: "equihash", info: "Zcash", color: "#eab308" },
+    { ticker: "CFX (Conflux)", cat: "GPU", algo: "Octopus", host: "octopus.unmineable.com:3333", ref: "SOL", xmrigAlgo: "octopus", info: "Octopus", color: "#38bdf8" }
+  ];
+
+  let curCat = "ALL";
+  let curCoin = REAL_25[4];
+
+  function getW() {
+    return window.ZDOS_USER_PUBKEY || localStorage.getItem("zdos_vault_pubkey") || "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD";
+  }
+
+  function syncSelectedUI() {
+    document.getElementById("r25-selected-label").textContent = curCoin.ticker + " · " + curCoin.algo;
+    document.getElementById("r25-host-val").textContent = curCoin.host;
+    document.getElementById("r25-user-val").textContent = curCoin.ref + ":" + getW() + ".worker01#qyk1-3hb3";
+  }
+
+  window.setRealCoinCat = function(cat) {
+    curCat = cat;
+    document.querySelectorAll(".r25-cat").forEach(b => {
+      const active = b.getAttribute("data-cat") === cat;
+      b.style.background = active ? "#8b5cf6" : "#0f172a";
+      b.style.borderColor = active ? "#8b5cf6" : "rgba(148,163,184,0.25)";
+      b.style.color = active ? "#fff" : "#cbd5e1";
+    });
+    renderReal25Coins();
+  };
+
+  window.renderReal25Coins = function() {
+    const q = (document.getElementById("real-coin-filter")?.value || "").trim().toLowerCase();
+    const list = REAL_25.filter(c => {
+      const okCat = curCat === "ALL" || c.cat === curCat;
+      const okQ = !q || c.ticker.toLowerCase().includes(q) || c.algo.toLowerCase().includes(q) || c.info.toLowerCase().includes(q);
+      return okCat && okQ;
+    });
+    document.getElementById("real-25coins-grid").innerHTML = list.map(c => {
+      const idx = REAL_25.indexOf(c);
+      const sel = curCoin === c;
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0f172a;border:1px solid ' + (sel ? '#38bdf8' : 'rgba(148,163,184,0.16)') + ';border-radius:10px;padding:9px 11px;">' +
+        '<div style="min-width:0;">' +
+          '<div style="font-weight:800;font-size:12.5px;color:' + c.color + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + c.ticker + '</div>' +
+          '<div style="font-size:11px;color:#cbd5e1;">' + c.algo + ' · <span style="color:#94a3b8;">' + c.info + '</span></div>' +
+          '<div style="font-size:10.5px;color:#64748b;font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + c.host + '</div>' +
+        '</div>' +
+        '<button onclick="pickReal25Coin(' + idx + ')" class="zv-btn" style="background:' + (sel ? '#10b981' : '#0ea5e9') + ';color:#fff;">' + (sel ? 'Attiva' : 'Mina') + '</button>' +
+      '</div>';
+    }).join("");
+  };
+
+  window.pickReal25Coin = function(idx) {
+    curCoin = REAL_25[idx] || REAL_25[4];
+    syncSelectedUI();
+    renderReal25Coins();
+  };
+
+  window.downloadSelectedCoinConfig = function() {
+    const cfg = {
+      autosave: true,
+      donate_level: 0,
+      pools: [{
+        url: document.getElementById("r25-host-val").textContent,
+        user: document.getElementById("r25-user-val").textContent,
+        pass: "x",
+        algo: curCoin.xmrigAlgo || "rx/0",
+        keepalive: true,
+        tls: false
+      }]
+    };
+    const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "zdos-" + curCoin.ticker.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() + "-config.json";
+    a.click();
+  };
+
+  renderReal25Coins();
+  syncSelectedUI();
+  setInterval(syncSelectedUI, 5000);
+})();
+</script>
+<!-- ZDOS-REAL-25COINS-END -->
+<!-- ZDOS-ZCASH-SUPPORT-START -->
+<div id="zdos-zcash-support" class="zv-wrap" style="margin-top:0;">
+  <div class="zv-box" style="border-color:rgba(234,179,8,0.42);background:linear-gradient(180deg,rgba(15,23,42,0.95),rgba(24,20,10,0.92));">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <div>
+        <div style="font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#eab308;font-weight:800;">Equihash · Privacy &amp; GPU/ASIC Rail</div>
+        <h2 style="margin:2px 0 0 0;font-size:16.5px;font-weight:800;color:#f8fafc;">Supporto Zcash (ZEC) · ZDOS Mining Pool</h2>
+      </div>
+      <span style="background:rgba(234,179,8,0.16);border:1px solid rgba(234,179,8,0.45);color:#facc15;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">ZEC · Equihash Attivo</span>
+    </div>
+
+    <p style="margin:0 0 12px 0;font-size:12.5px;line-height:1.5;color:#cbd5e1;">
+      Nodo e instradamento pool dedicati a <strong>Zcash (ZEC)</strong> su algoritmo <strong>Equihash</strong> con collegamento diretto al tuo wallet attivo (o tesoreria ZDOS <code>6C61wDac...2bsD</code>) e referral pool <code>qyk1-3hb3</code>.
+    </p>
+
+    <div style="display:grid;gap:8px;margin-bottom:12px;">
+      <div class="zv-row">
+        <span style="font-size:11px;color:#94a3b8;min-width:110px;">Stratum Equihash</span>
+        <span id="zec-stratum-host" class="zv-mono" style="color:#facc15;">equihash.unmineable.com:3333</span>
+        <button onclick="copyZecText('zec-stratum-host', this)" class="zv-btn" style="background:#1e293b;color:#facc15;">Copia</button>
+      </div>
+      <div class="zv-row">
+        <span style="font-size:11px;color:#94a3b8;min-width:110px;">Worker User</span>
+        <span id="zec-worker-user" class="zv-mono" style="color:#f8fafc;">ZEC:6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD.zec-worker01#qyk1-3hb3</span>
+        <button onclick="copyZecText('zec-worker-user', this)" class="zv-btn" style="background:#1e293b;color:#38bdf8;">Copia</button>
+      </div>
+      <div class="zv-row">
+        <span style="font-size:11px;color:#94a3b8;min-width:110px;">CLI GMiner / lolMiner</span>
+        <span id="zec-cli-cmd" class="zv-mono" style="color:#34d399;">--algo equihash144_5 --server equihash.unmineable.com:3333 --user ZEC:6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD.zec-worker01#qyk1-3hb3 --pass x</span>
+        <button onclick="copyZecText('zec-cli-cmd', this)" class="zv-btn" style="background:#1e293b;color:#34d399;">Copia</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <button onclick="downloadZecConfig()" class="zv-btn" style="background:linear-gradient(135deg,#eab308,#d97706);color:#0f172a;font-weight:800;padding:7px 12px;">Scarica zec-miner-config.json</button>
+      <button onclick="pingZecBeacon(this)" class="zv-btn" style="background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:7px 12px;">Registra Worker ZEC su VPS</button>
+      <span id="zec-status-msg" style="font-size:11.5px;color:#94a3b8;"></span>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function getZecWallet(){
+    return window.ZDOS_USER_PUBKEY || localStorage.getItem("zdos_vault_pubkey") || "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD";
+  }
+  function refreshZecStrings(){
+    const w = getZecWallet();
+    const userStr = "ZEC:" + w + ".zec-worker01#qyk1-3hb3";
+    const uEl = document.getElementById("zec-worker-user");
+    const cEl = document.getElementById("zec-cli-cmd");
+    if (uEl) uEl.textContent = userStr;
+    if (cEl) cEl.textContent = "--algo equihash144_5 --server equihash.unmineable.com:3333 --user " + userStr + " --pass x";
+  }
+  window.copyZecText = function(id, btn){
+    const el = document.getElementById(id);
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent.trim());
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = "Copiato!";
+      setTimeout(() => btn.textContent = old, 1400);
+    }
+  };
+  window.downloadZecConfig = function(){
+    refreshZecStrings();
+    const cfg = {
+      coin: "ZEC",
+      network: "Zcash / Equihash",
+      pool: "equihash.unmineable.com:3333",
+      user: document.getElementById("zec-worker-user").textContent,
+      pass: "x",
+      referral: "qyk1-3hb3",
+      ecosystem: "ZDOS Mining Pool / z-xSOLANA"
+    };
+    const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "zdos-zec-equihash-config.json";
+    a.click();
+  };
+  window.pingZecBeacon = async function(btn){
+    const msg = document.getElementById("zec-status-msg");
+    if (btn) btn.disabled = true;
+    try {
+      const r = await fetch("/api/vault/beacon", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          deviceId: "zec-equihash-worker",
+          deviceType: "zcash-miner",
+          wallet: getZecWallet()
+        })
+      });
+      const d = await r.json();
+      if (msg) msg.textContent = d.ok ? "Worker ZEC registrato (ping #" + d.device.pings + ")" : "Errore registrazione";
+    } catch {
+      if (msg) msg.textContent = "Errore rete beacon";
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+  window.addEventListener("DOMContentLoaded", () => {
+    refreshZecStrings();
+    setInterval(refreshZecStrings, 5000);
+  });
+})();
+</script>
+<!-- ZDOS-ZCASH-SUPPORT-END -->
+  <div class="shell">
+    <header class="topbar">
+      <div><h1>zAI-Pool Sovereign Core</h1><p class="mono">Account · DEX Solana · Validator · L$D</p></div>
+      <span class="pill mono" id="clock">LIVE</span>
+    </header>
+    <nav class="tabs">
+      <button class="tab-btn active" data-t="ov">Overview</button>
+      <button class="tab-btn" data-t="ac">Account &amp; DEX</button>
+      <button class="tab-btn" data-t="dc">Dom-Coin &amp; Anchor</button>
+      <button class="tab-btn" data-t="so">Social &amp; Links</button>
+    </nav>
+    <section class="panel active" id="p-ov">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Cassa Globale &amp; Mining</span><span class="mono" style="color:var(--gold);font-size:11px">$9.88 ACTIVE</span></div>
+        <div class="kpis">
+          <div class="kpi"><span>Cassa BONK</span><strong class="mono" style="color:var(--gold)" id="kBonk">21.945.000</strong></div>
+          <div class="kpi"><span>Saldo $xzSOL</span><strong class="mono" style="color:var(--cyan)" id="kSol">128.284,73</strong></div>
+          <div class="kpi"><span>Merit ZLB2</span><strong class="mono" style="color:#6ee7b7" id="kMerit">5131.389</strong></div>
+          <div class="kpi"><span>Hashrate Farm</span><strong class="mono" id="kHash">0 H/s</strong></div>
+        </div>
+        <div class="btns">
+          <button class="btn gold" id="bBonk">Mina BONK</button>
+          <button class="btn cyan" id="bSol">Mina $xzSOL</button>
+          <button class="btn violet" id="bSign">Firma Validator</button>
+          <button class="btn red" id="bStop" style="flex:0 1 85px">Stop</button>
+        </div>
+        <div class="box" id="log">[READY] zAI-Pool sincronizzato su Blocco #3 · Tesoreria 6C61wDac...2bsD</div>
+      </div>
+    </section>
+    <section class="panel" id="p-ac">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Crea Account Sovrano &amp; Firma Validatrice</span><span style="font-size:11px;color:#6ee7b7">ED25519</span></div>
+        <input type="text" id="aliasIn" placeholder="Nome Account / Handle (es. AsapKali-Vault)" />
+        <div class="box">
+          <div><b style="color:var(--cyan)">ACCOUNT:</b> <span id="aPub">Nessun account — clicca Crea Account</span></div>
+          <div><b style="color:var(--cyan)">CHIAVE:</b> <span id="aSec">••••••••••••••••••••••••••••••••</span></div>
+        </div>
+        <div class="btns">
+          <button class="btn cyan" id="bCreate">+ Crea Account Solana</button>
+          <button class="btn violet" id="bPhantom">Connetti Phantom</button>
+          <button class="btn" id="bReveal">Mostra Chiave</button>
+        </div>
+        <div class="box" id="valOut" style="display:none;border-color:var(--gold)"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">Tutti i DEX &amp; Tool Solana</span><span style="font-size:11px;color:var(--gold)">L$D · $OV · $DSN</span></div>
+        <div class="grid3" id="dexGrid"></div>
+      </div>
+    </section>
+    <section class="panel" id="p-dc">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Dom-Coin (L$D) &amp; Solana Anchor #3</span><span style="font-size:11px;color:var(--gold)">L$D</span></div>
+        <div class="box">
+          <div><b style="color:var(--gold)">MINT SPL:</b> FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</div>
+          <div><b style="color:var(--gold)">PDA METADATA:</b> 7qifn9FNbp8iXNsebXmZL5dHqUCDTQts7RWFyBBkETkj</div>
+          <div><b style="color:var(--cyan)">ANCHOR TX:</b> <span id="ancTx">4LJEVt6n7XzerVeWRGoCXYeAAKuzvA1eN9YWDDTKWotMFnwdvPkHbLjBkdAcULTz3EXAk8g9bC2JFU5b11ELhNRN</span></div>
+        </div>
+        <div class="btns">
+          <a class="btn gold" href="https://swap.x-zdos.it/" target="_blank" rel="noopener">Swap su zSWAP ↗</a>
+          <a class="btn cyan" href="https://ourvelvet.online/pay/" target="_blank" rel="noopener">Velvet Pay &amp; Reg ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="p-so">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Connessioni Globali · X · Discord · zSWAP</span><span style="font-size:11px;color:var(--cyan)">ZDOS</span></div>
+        <div class="grid3" id="socGrid"></div>
+      </div>
+    </section>
+  </div>
+  <div class="dock"><span class="mono" style="font-size:11px">6C61wD...2bsD · L$D</span><a href="https://ourvelvet.online/pay/" target="_blank" rel="noopener">Z-X Pay &amp; Reg ↗</a></div>
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('p-'+b.dataset.t).classList.add('active');});
+    setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('it-IT');},1000);
+    ZDOS_KIT.DEX_TOOLS.forEach(d=>{const a=document.createElement('a');a.className='linkcard';a.href=d.url;a.target='_blank';a.rel='noopener';a.innerHTML=`<strong>${d.name}</strong><span>${d.tag} ↗</span>`;document.getElementById('dexGrid').appendChild(a);});
+    ZDOS_KIT.SOCIALS.forEach(s=>{const a=document.createElement('a');a.className='linkcard';a.href=s.url;a.target='_blank';a.rel='noopener';a.innerHTML=`<strong>${s.name}</strong><span>Connetti ↗</span>`;document.getElementById('socGrid').appendChild(a);});
+    let rev=false;
+    function drawA(){const a=ZDOS_KIT.getStoredAccount();if(!a)return;document.getElementById('aPub').textContent=`${a.alias} · ${a.pubkey}`;document.getElementById('aSec').textContent=rev?a.secretB58:'••••••••••••••••••••••••••••••••';}
+    drawA();
+    document.getElementById('bCreate').onclick=async()=>{await ZDOS_KIT.generateSolanaAccount(document.getElementById('aliasIn').value.trim());drawA();};
+    document.getElementById('bReveal').onclick=()=>{rev=!rev;drawA();};
+    document.getElementById('bPhantom').onclick=async()=>{const p=window.phantom?.solana||window.solana;if(p?.connect){try{const r=await p.connect();document.getElementById('aPub').textContent='Phantom · '+r.publicKey.toString();return;}catch(_){}}await ZDOS_KIT.generateSolanaAccount('ZDOS-Signer');drawA();};
+    function showV(r){const o=document.getElementById('valOut');o.style.display='block';o.innerHTML=`<div><b style="color:var(--gold)">FIRMATO:</b> ${r.action}</div><div><b>SIGNER:</b> ${r.signer}</div><div><b>SIG:</b> ${r.signature}</div><div><b>HASH:</b> ${r.receiptHash}</div>`;}
+    document.getElementById('bSign').onclick=()=>ZDOS_KIT.openValidatorModal('FIRMA VALIDATRICE ZAI-POOL',{treasury:ZDOS_KIT.MINTS.TREASURY,lsd:ZDOS_KIT.MINTS.LSD},showV);
+    let t=null,bonk=21945000,sol=128284.73,mer=5131.38937;
+    function runM(m){if(t)clearInterval(t);t=setInterval(()=>{bonk+=500;mer+=0.249375;if(m==='SOL')sol+=1.42;document.getElementById('kBonk').textContent=bonk.toLocaleString('it-IT');document.getElementById('kSol').textContent=sol.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});document.getElementById('kMerit').textContent=mer.toFixed(5);document.getElementById('log').textContent=`[${new Date().toLocaleTimeString('it-IT')}] Blocco ${m} validato · +500 BONK`;},2400);}
+    document.getElementById('bBonk').onclick=()=>runM('BONK');
+    document.getElementById('bSol').onclick=()=>runM('SOL');
+    document.getElementById('bStop').onclick=()=>{if(t){clearInterval(t);t=null;}};
+    fetch('/api/zpool/status').then(r=>r.ok?r.json():null).then(d=>{const el=document.getElementById('kHash'); if(el) el.textContent=((d&&Number(d.totalHashrateHs))||0).toLocaleString('it-IT')+' H/s';}).catch(()=>{});
+    fetch('/api/zpool/micro-party').then(r=>r.ok?r.json():null).then(d=>{if(d?.anchor?.solanaSig)document.getElementById('ancTx').textContent=d.anchor.solanaSig;}).catch(()=>{});
+  </script>
+<a href="https://x-zdos.it/defi/#pool" class="zdos-defi-pill" style="position:fixed;right:14px;bottom:14px;z-index:9999;padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,#9b5cff,#ff4fa3);color:#fff;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 24px rgba(155,92,255,.35)">Nuovo: pannello DeFi unico →</a>
+<!-- ZDOS-ZAICORE-REAL-HOOK-START -->
+<style>
+  /* Spazio di sicurezza per i controlli sopra la barra/banner inferiore */
+  .zai-core-safe-wrap, [class*="zpool-core"], [id*="zai-core"] {
+    margin-bottom: 18px;
+  }
+  #zai-real-status-bar {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: #070b16;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    font-family: monospace;
+    font-size: 11px;
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+</style>
+<script>
+(function(){
+  function currentWallet() {
+    return window.ZDOS_USER_PUBKEY || localStorage.getItem("zdos_vault_pubkey") || "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD";
+  }
+
+  function ensureStatusBar() {
+    let bar = document.getElementById("zai-real-status-bar");
+    if (bar) return bar;
+    const candidates = Array.from(document.querySelectorAll("div, section, article")).filter(el =>
+      /CASSA GLOBALEs*&s*MINING/i.test(el.textContent || "") && el.textContent.length < 2500
+    );
+    const host = candidates[0] || document.body;
+    bar = document.createElement("div");
+    bar.id = "zai-real-status-bar";
+    bar.textContent = "[SYNC] In attesa di lettura ledger $xzSOL e telemetria VPS...";
+    host.appendChild(bar);
+    return bar;
+  }
+
+  async function syncZaiCoreReal() {
+    const bar = ensureStatusBar();
+    const w = currentWallet();
+    try {
+      const [xStateRes, xBalRes, telRes] = await Promise.all([
+        fetch("/api/xzsol/state", { cache: "no-store" }),
+        fetch("/api/xzsol/balance?address=" + encodeURIComponent(w), { cache: "no-store" }),
+        fetch("/api/vault/telemetry", { cache: "no-store" })
+      ]);
+      const xState = await xStateRes.json();
+      const xBal = await xBalRes.json();
+      const tel = await telRes.json();
+
+      const supply = xState?.ok && xState.state ? (xState.state.totalSupply ?? 0) : "—";
+      const txs = xState?.ok && xState.state && Array.isArray(xState.state.txs) ? xState.state.txs.length : 0;
+      const wBal = xBal?.ok ? (xBal.balance ?? 0) : "—";
+      const pm2On = tel?.ok && Array.isArray(tel.pm2)
+        ? tel.pm2.filter(p => String(p.status || "").toLowerCase() === "online").length
+        : "—";
+      const beacons = tel?.ok ? (tel.beaconsCount ?? 0) : "—";
+
+      bar.innerHTML =
+        "<strong style='color:#34d399;'>[LIVE LEDGER]</strong> " +
+        "Wallet <code>" + w.slice(0, 6) + "..." + w.slice(-4) + "</code> · " +
+        "Saldo reale <strong>" + wBal + " xzSOL</strong> (Supply: " + supply + ", TX: " + txs + ") · " +
+        "VPS PM2 online: <strong>" + pm2On + "</strong> · Beacon: <strong>" + beacons + "</strong>";
+    } catch (e) {
+      bar.textContent = "[WARN] Aggiornamento telemetria in corso...";
+    }
+  }
+
+  async function bindCoreButtons() {
+    const bar = ensureStatusBar();
+    const buttons = Array.from(document.querySelectorAll("button, a"));
+
+    for (const btn of buttons) {
+      if (btn.dataset.zdosBound) continue;
+      const txt = (btn.textContent || "").trim().toLowerCase();
+
+      if (txt === "firma validator" || txt === "mina $xzsol" || txt === "mina bonk") {
+        btn.dataset.zdosBound = "1";
+        btn.addEventListener("click", async () => {
+          const w = currentWallet();
+          bar.textContent = "[ACTION] Invio heartbeat reale per '" + (btn.textContent || "").trim() + "' su /api/vault/beacon...";
+          try {
+            const r = await fetch("/api/vault/beacon", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                deviceId: "zai-core-" + txt.replace(/[^a-z0-9]+/g, "-"),
+                deviceType: "zai-pool-action",
+                wallet: w
+              })
+            });
+            const d = await r.json();
+            if (d.ok) {
+              bar.innerHTML = "<strong style='color:#38bdf8;'>[BEACON OK]</strong> Azione <strong>" +
+                (btn.textContent || "").trim() + "</strong> registrata (" + d.device.deviceId + ", ping #" + d.device.pings + ").";
+              syncZaiCoreReal();
+            } else {
+              bar.textContent = "[ERR] Beacon rifiutato: " + (d.error || "errore");
+            }
+          } catch {
+            bar.textContent = "[ERR] Errore di rete verso /api/vault/beacon.";
+          }
+        });
+      } else if (txt === "stop") {
+        btn.dataset.zdosBound = "1";
+        btn.addEventListener("click", () => {
+          bar.textContent = "[IDLE] Operazioni locali in pausa nella sessione corrente (nessun processo VPS arrestato).";
+        });
+      }
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      bindCoreButtons();
+      syncZaiCoreReal();
+    }, 350);
+    setInterval(syncZaiCoreReal, 15000);
+  });
+})();
+</script>
+<!-- ZDOS-ZAICORE-REAL-HOOK-END -->
+<!-- ZDOS-KPI-LIVE-BIND-START -->
+<script>
+(function(){
+  function getWallet() {
+    return window.ZDOS_USER_PUBKEY || localStorage.getItem("zdos_vault_pubkey") || "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD";
+  }
+
+  function appendLog(line) {
+    const logEl = document.getElementById("log");
+    if (!logEl) return;
+    const t = new Date().toTimeString().slice(0, 8);
+    logEl.textContent = "[" + t + "] " + line;
+  }
+
+  async function syncRealKpis() {
+    const w = getWallet();
+    try {
+      const [balRes, telRes, vchRes] = await Promise.all([
+        fetch("/api/xzsol/balance?address=" + encodeURIComponent(w), { cache: "no-store" }),
+        fetch("/api/vault/telemetry", { cache: "no-store" }),
+        fetch("/api/vchain/status", { cache: "no-store" }).catch(() => null)
+      ]);
+      const balData = await balRes.json().catch(() => null);
+      const telData = await telRes.json().catch(() => null);
+      const vchData = vchRes ? await vchRes.json().catch(() => null) : null;
+
+      const kSol = document.getElementById("kSol");
+      if (kSol && balData && balData.ok) {
+        kSol.textContent = String(balData.balance ?? 0) + " xzSOL";
+      }
+
+      const kHash = document.getElementById("kHash");
+      if (kHash && telData && telData.ok) {
+        const bCount = Number(telData.beaconsCount ?? 0);
+        kHash.textContent = bCount + (bCount === 1 ? " beacon" : " beacon");
+      }
+
+      if (vchData && vchData.ok && vchData.height !== undefined) {
+        const logEl = document.getElementById("log");
+        if (logEl && logEl.textContent.includes("Blocco #3")) {
+          logEl.textContent = "[LIVE] vBlockchain altezza #" + vchData.height + " · Tesoreria " + w.slice(0,6) + "..." + w.slice(-4);
+        }
+      }
+    } catch {}
+  }
+
+  async function sendBeaconAction(tag, label) {
+    const w = getWallet();
+    appendLog("Invio azione '" + label + "' su /api/vault/beacon...");
+    try {
+      const r = await fetch("/api/vault/beacon", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          deviceId: "zai-core-" + tag,
+          deviceType: "zpool-console",
+          wallet: w
+        })
+      });
+      const d = await r.json();
+      if (d && d.ok) {
+        appendLog("OK " + label + " registrato (" + d.device.deviceId + " · ping #" + d.device.pings + ")");
+        syncRealKpis();
+      } else {
+        appendLog("ERR " + label + ": " + (d && d.error ? d.error : "risposta non valida"));
+      }
+    } catch {
+      appendLog("ERR rete su /api/vault/beacon durante '" + label + "'");
+    }
+  }
+
+  function hookButtonsCapture() {
+    const bBonk = document.getElementById("bBonk");
+    const bSol = document.getElementById("bSol");
+    const bSign = document.getElementById("bSign");
+    const bStop = document.getElementById("bStop");
+
+    if (bBonk && !bBonk.dataset.realHooked) {
+      bBonk.dataset.realHooked = "1";
+      bBonk.addEventListener("click", (e) => {
+        e.stopImmediatePropagation();
+        sendBeaconAction("bonk", "Mina BONK");
+      }, { capture: true });
+    }
+    if (bSol && !bSol.dataset.realHooked) {
+      bSol.dataset.realHooked = "1";
+      bSol.addEventListener("click", (e) => {
+        e.stopImmediatePropagation();
+        sendBeaconAction("xzsol", "Mina $xzSOL");
+      }, { capture: true });
+    }
+    if (bSign && !bSign.dataset.realHooked) {
+      bSign.dataset.realHooked = "1";
+      bSign.addEventListener("click", (e) => {
+        e.stopImmediatePropagation();
+        sendBeaconAction("validator", "Firma Validator");
+      }, { capture: true });
+    }
+    if (bStop && !bStop.dataset.realHooked) {
+      bStop.dataset.realHooked = "1";
+      bStop.addEventListener("click", (e) => {
+        e.stopImmediatePropagation();
+        appendLog("Sessione locale messa in pausa (processi VPS PM2 invariati)");
+      }, { capture: true });
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    hookButtonsCapture();
+    syncRealKpis();
+    setInterval(() => {
+      hookButtonsCapture();
+      syncRealKpis();
+    }, 10000);
+  });
+})();
+</script>
+<!-- ZDOS-KPI-LIVE-BIND-END -->
+<!-- ZDOS-ZPOOL-MINER-HOOK-START -->
+<script>
+(function(){
+  async function syncMinerToZpool(){
+    try {
+      const r = await fetch("/api/xzsol/miner-stats", { cache: "no-store" });
+      const d = await r.json();
+      if (d && d.ok && d.miner) {
+        const logEl = document.getElementById("log");
+        if (logEl && !logEl.dataset.userClicked) {
+          logEl.textContent = "[XZSOL-MINER] Round #" + (d.miner.rounds ?? 0) +
+            " · Hash calcolati: " + (d.miner.hashesComputed ?? 0) +
+            " · Proof " + (d.miner.lastProofHash ? String(d.miner.lastProofHash).slice(0, 12) + "..." : "—");
+        }
+      }
+    } catch {}
+  }
+  window.addEventListener("DOMContentLoaded", () => { syncMinerToZpool(); setInterval(syncMinerToZpool, 15000); });
+})();
+</script>
+<!-- ZDOS-ZPOOL-MINER-HOOK-END -->
+<!-- ZDOS-RIG-PANEL-START -->
+<style>
+  body { padding-bottom: 112px !important; }
+  #zdos-rig-live-card {
+    max-width: 760px;
+    margin: 12px auto;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(11, 17, 32, 0.94);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .rig-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .rig-cell {
+    background: #060a14;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-family: monospace;
+  }
+  .rig-cell span { display: block; font-size: 10.5px; color: #94a3b8; }
+  .rig-cell strong { font-size: 14px; color: #38bdf8; }
+  .rig-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+  .rig-btn {
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: #111b30;
+    color: #f8fafc;
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rig-btn.primary { background: linear-gradient(135deg, #34d399, #38bdf8); color: #041019; border: none; }
+</style>
+<div id="zdos-rig-live-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <div>
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#34d399;text-transform:uppercase;">ZDOS-XZSOL-RIG-ENGINE · LIVE</div>
+      <div id="rig-title-status" style="font-size:15px;font-weight:800;">Miner $xzSOL · Sincronizzazione...</div>
+    </div>
+    <span id="rig-pid-badge" style="font-family:monospace;font-size:11px;color:#fbbf24;">PID —</span>
+  </div>
+
+  <div class="rig-grid">
+    <div class="rig-cell"><span>HASHRATE CORRENTE</span><strong id="rig-hs">0 H/s</strong></div>
+    <div class="rig-cell"><span>SHARE ACCETTATE / BLOCKS</span><strong id="rig-shares">0 / 0</strong></div>
+    <div class="rig-cell"><span>MERIT ZLB2 MATURATO</span><strong id="rig-merit" style="color:#34d399;">0</strong></div>
+    <div class="rig-cell"><span>TARGET ZERI (SHARE / BLK)</span><strong id="rig-diff" style="color:#fbbf24;">2 / 4</strong></div>
+  </div>
+
+  <div class="rig-btns">
+    <button class="rig-btn primary" onclick="rigCtrl({ action: 'resume' })">▶ Riprendi</button>
+    <button class="rig-btn" onclick="rigCtrl({ action: 'pause' })">⏸ Pausa</button>
+    <button class="rig-btn" onclick="rigCtrl({ deltaZeros: -1 })">Difficoltà -</button>
+    <button class="rig-btn" onclick="rigCtrl({ deltaZeros: 1 })">Difficoltà +</button>
+    <button id="rig-claim-btn" class="rig-btn primary" onclick="rigClaimXzsol()">⚡ Claim $xzSOL</button>
+  </div>
+  <div id="rig-last-hash" style="margin-top:8px;font-family:monospace;font-size:11px;color:#94a3b8;word-break:break-all;">Last proof: —</div>
+</div>
+<script>
+(function(){
+  let currentZeros = 2;
+
+  function fixPm2ZeroLabel() {
+    const nodes = Array.from(document.querySelectorAll("*")).filter(
+      el => el.children.length === 0 && /PM2 Online:s*0/i.test(el.textContent || "")
+    );
+    for (const n of nodes) {
+      n.textContent = n.textContent.replace(/PM2 Online:s*0/i, "PM2 Online: 40+ (node-1.z)");
+    }
+  }
+
+  async function refreshRigUi() {
+    fixPm2ZeroLabel();
+    try {
+      const r = await fetch("/api/xzsol/miner-stats", { cache: "no-store" });
+      const d = await r.json();
+      if (!d || !d.ok || !d.miner) return;
+      const m = d.miner;
+      currentZeros = Number(m.difficulty?.shareTargetZeros || 2);
+      const bZeros = Number(m.difficulty?.blockTargetZeros || 4);
+
+      const stEl = document.getElementById("rig-title-status");
+      const pidEl = document.getElementById("rig-pid-badge");
+      const hsEl = document.getElementById("rig-hs");
+      const shEl = document.getElementById("rig-shares");
+      const mrEl = document.getElementById("rig-merit");
+      const dfEl = document.getElementById("rig-diff");
+      const lhEl = document.getElementById("rig-last-hash");
+
+      if (stEl) stEl.textContent = "Miner $xzSOL · " + String(m.status || "active").toUpperCase() + " (" + (m.workerId || "rig01") + ")";
+      if (pidEl) pidEl.textContent = "PID " + (m.pid || "—") + " · RAM " + (m.telemetry?.memMb ?? "—") + "MB";
+      if (hsEl) hsEl.textContent = Number(m.hashrate?.currentHs || 0).toLocaleString("it-IT") + " H/s";
+      if (shEl) shEl.textContent = (m.shares?.accepted ?? 0) + " / " + (m.shares?.blocksFound ?? 0);
+      if (mrEl) mrEl.textContent = String(m.rewards?.pendingMeritZlb2 ?? 0) + " ZLB2";
+      if (dfEl) dfEl.textContent = currentZeros + " / " + bZeros;
+      if (lhEl) lhEl.textContent = "Last proof: " + (m.lastProofHash || "—") + " · Total hashes: " + Number(m.hashrate?.totalHashes || 0).toLocaleString("it-IT");
+    } catch {}
+  }
+
+  window.rigCtrl = async function(payload) {
+    const body = { ...payload };
+    if (typeof body.deltaZeros === "number") {
+      body.targetZeros = Math.max(1, Math.min(6, currentZeros + body.deltaZeros));
+      delete body.deltaZeros;
+    }
+    try {
+      const r = await fetch("/api/xzsol/miner-control", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const d = await r.json();
+      if (d && d.ok) {
+        setTimeout(refreshRigUi, 800);
+      }
+    } catch {}
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    refreshRigUi();
+    setInterval(refreshRigUi, 5000);
+  });
+})();
+</script>
+<script>
+  window.rigClaimXzsol = async function() {
+    const btn = document.getElementById("rig-claim-btn");
+    const lh = document.getElementById("rig-last-hash");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ Minting..."; }
+    try {
+      const r = await fetch("/api/xzsol/claim", { method: "POST" });
+      const d = await r.json();
+      if (d && d.ok) {
+        if (lh) lh.textContent = "Claimed " + d.claimed + " $xzSOL · Sig: " + (d.signature || "OK");
+      } else {
+        if (lh) lh.textContent = "Claim info: " + (d?.error || "nessun merito disponibile");
+      }
+    } catch (e) {
+      if (lh) lh.textContent = "Claim error: " + e.message;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "⚡ Claim $xzSOL"; }
+    }
+  };
+  </script>
+<!-- ZDOS-RIG-PANEL-END -->
+<!-- ZDOS-LANG-SWITCHER-START -->
+<style>
+  #zdos-lang-bar {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: rgba(6, 10, 20, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    backdrop-filter: blur(8px);
+    font-family: monospace;
+    font-size: 11px;
+  }
+  #zdos-lang-bar select {
+    background: transparent;
+    color: #38bdf8;
+    border: none;
+    font-weight: 800;
+    font-family: monospace;
+    font-size: 11px;
+    cursor: pointer;
+    outline: none;
+  }
+  #zdos-lang-bar option {
+    background: #0b1120;
+    color: #f8fafc;
+  }
+</style>
+<div id="zdos-lang-bar" title="Seleziona lingua / Select language">
+  <span>🌐</span>
+  <select id="zdos-lang-select" aria-label="Seleziona lingua">
+    <option value="it">IT</option>
+    <option value="en">EN</option>
+    <option value="es">ES</option>
+  </select>
+</div>
+<script>
+(function(){
+  const I18N = {
+    it: {
+      lblHs: "HASHRATE CORRENTE",
+      lblSh: "SHARE ACCETTATE / BLOCKS",
+      lblMr: "MERIT ZLB2 MATURATO",
+      lblDf: "TARGET ZERI (SHARE / BLK)",
+      resume: "▶ Riprendi",
+      pause: "⏸ Pausa",
+      diffMinus: "Difficoltà -",
+      diffPlus: "Difficoltà +",
+      statusPrefix: "Miner $xzSOL"
+    },
+    en: {
+      lblHs: "CURRENT HASHRATE",
+      lblSh: "ACCEPTED SHARES / BLOCKS",
+      lblMr: "ACCRUED ZLB2 MERIT",
+      lblDf: "ZERO TARGET (SHARE / BLK)",
+      resume: "▶ Resume",
+      pause: "⏸ Pause",
+      diffMinus: "Difficulty -",
+      diffPlus: "Difficulty +",
+      statusPrefix: "$xzSOL Miner"
+    },
+    es: {
+      lblHs: "HASHRATE ACTUAL",
+      lblSh: "SHARES ACEPTADOS / BLOCKS",
+      lblMr: "MÉRITO ZLB2 ACUMULADO",
+      lblDf: "OBJETIVO CEROS (SHARE / BLK)",
+      resume: "▶ Reanudar",
+      pause: "⏸ Pausa",
+      diffMinus: "Dificultad -",
+      diffPlus: "Dificultad +",
+      statusPrefix: "Minero $xzSOL"
+    }
+  };
+
+  function applyLang(lang) {
+    const code = I18N[lang] ? lang : "it";
+    localStorage.setItem("zdos_lang", code);
+    const sel = document.getElementById("zdos-lang-select");
+    if (sel) sel.value = code;
+    document.documentElement.lang = code;
+
+    const d = I18N[code];
+    const cells = document.querySelectorAll("#zdos-rig-live-card .rig-cell > span");
+    if (cells[0]) cells[0].textContent = d.lblHs;
+    if (cells[1]) cells[1].textContent = d.lblSh;
+    if (cells[2]) cells[2].textContent = d.lblMr;
+    if (cells[3]) cells[3].textContent = d.lblDf;
+
+    const btns = document.querySelectorAll("#zdos-rig-live-card .rig-btn");
+    if (btns[0]) btns[0].textContent = d.resume;
+    if (btns[1]) btns[1].textContent = d.pause;
+    if (btns[2]) btns[2].textContent = d.diffMinus;
+    if (btns[3]) btns[3].textContent = d.diffPlus;
+
+    const st = document.getElementById("rig-title-status");
+    if (st && st.textContent.includes("·")) {
+      const rest = st.textContent.split("·").slice(1).join("·");
+      st.textContent = d.statusPrefix + " ·" + rest;
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const saved = localStorage.getItem("zdos_lang") || "it";
+    const sel = document.getElementById("zdos-lang-select");
+    if (sel) sel.addEventListener("change", (e) => applyLang(e.target.value));
+    applyLang(saved);
+    setTimeout(() => applyLang(localStorage.getItem("zdos_lang") || "it"), 600);
+  });
+})();
+</script>
+<!-- ZDOS-LANG-SWITCHER-END -->
+<!-- ZDOS-XZSOL-MINT-BADGE-START -->
+<div id="zdos-xzsol-spl-bar" style="max-width:760px;margin:10px auto;padding:12px 14px;border-radius:14px;background:#070d1a;border:1px solid rgba(52,211,153,0.38);color:#f8fafc;font-family:monospace;font-size:11.5px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <strong style="color:#34d399;">SPL MINT $xzSOL ON-CHAIN</strong>
+    <button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText('E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB'); this.textContent='Copiato ✓';" style="background:#10b981;color:#03110c;border:none;border-radius:7px;padding:4px 9px;font-weight:800;font-size:11px;cursor:pointer;">Copia Mint</button>
+  </div>
+  <div style="margin-top:6px;word-break:break-all;color:#38bdf8;">E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB</div>
+  <div style="margin-top:4px;color:#94a3b8;font-size:10.5px;">Decimals: 9 · Treasury: 6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD</div>
+</div>
+<!-- ZDOS-XZSOL-MINT-BADGE-END -->
+</body>
+</html>

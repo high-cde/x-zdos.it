@@ -1,0 +1,15 @@
+{
+  "name": "ZDOS xzSOL",
+  "symbol": "xzSOL",
+  "description": "ZDOS sovereign PoW & ZLang/ZLB2 ecosystem SPL token anchored to Solana.",
+  "image": "https://x-zdos.it/our-vault/xzsol-logo.png",
+  "external_url": "https://x-zdos.it/our-vault/",
+  "properties": {
+    "mint": "E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB",
+    "treasury": "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD",
+    "authority": "CEokSxDmnpArTTMWk8eL94ZXL6hLkyHZZ3hfmvTu4k9m",
+    "decimals": 9,
+    "chain": "solana-mainnet",
+    "ecosystem": "ZDOS / ZLang / ZLB2"
+  }
+}

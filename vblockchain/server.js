@@ -1,4 +1,19 @@
 
+// ZDOS-XZSOL-NATIVE-START
+const XZSOL_STATE_FILE = "/opt/zdos-vblockchain/xzsol-state.json";
+function loadXzsolState() {
+  try {
+    return JSON.parse(fs.readFileSync(XZSOL_STATE_FILE, "utf8"));
+  } catch {
+    return { asset: "xzSOL", runtime: "z-xSOLANA / ZLang + ZLB2", totalSupply: 0, balances: {}, txs: [] };
+  }
+}
+function saveXzsolState(st) {
+  fs.writeFileSync(XZSOL_STATE_FILE, JSON.stringify(st, null, 2));
+}
+// ZDOS-XZSOL-NATIVE-END
+
+
 
 // --- ZDOS VDEFI ANTI-REPLAY & TIMESTAMP WINDOW ---
 const _VDEFI_MAX_SKEW_MS = 5 * 60 * 1000;
@@ -111,6 +126,7 @@ function verifyPhantomEd25519(signerBase58, messageStr, signatureBase64) {
 const http = require("http");
 const crypto = require("crypto");
 const fs = require("fs");
+const { execFileSync } = require("child_process");
 
 const PORT = 8899;
 const STATE_FILE = "/opt/zdos-vblockchain/vchain-ledger.json";
@@ -125,8 +141,8 @@ const ASSETS = {
 
 const RAILS = {
   pool:   { name: "Z-Pool AI",             port: 8844, url: "https://x-zdos.it/zpool/" },
-  desk:   { name: "ZDesk",                 port: 8868, url: "https://zdesk.x-zdos.it/" },
-  swap:   { name: "ZSwap Sovereign DEX",   port: 8895, url: "https://swap.x-zdos.it/" },
+  desk:   { name: "ZDesk",                 port: 8787, url: "https://zdesk.x-zdos.it/" },
+  swap:   { name: "ZSwap Sovereign DEX",   port: 8897, url: "https://swap.x-zdos.it/" },
   basket: { name: "zBASKET",               port: 8864, url: "https://basket.x-zdos.it/" },
   vcpu:   { name: "zcore-vcpu Dual-Grok2", port: 8900, url: "https://x-zdos.it/api/vcpu/status" }
 };
@@ -217,6 +233,194 @@ function sendJson(res, code, data) {
 http.createServer(async (req, res) => {
   if (req.method === "OPTIONS") return sendJson(res, 200, { ok: true });
   const url = new URL(req.url, `http://127.0.0.1:${PORT}`);
+
+  
+
+  if (req.method === "GET" && url.pathname === "/api/xzsol/claim-history") {
+    try {
+      const logPath = "/opt/zdos-vblockchain/xzsol-claims.json";
+      const items = fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, "utf8")) : [];
+      return sendJson(res, 200, { ok: true, claims: items });
+    } catch {
+      return sendJson(res, 200, { ok: true, claims: [] });
+    }
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/xzsol/claim") {
+    try {
+      const spl = JSON.parse(fs.readFileSync("/opt/zdos-vblockchain/xzsol-spl.json", "utf8"));
+      const statsPath = "/opt/zdos-vblockchain/xzsol-miner-stats.json";
+      const stats = JSON.parse(fs.readFileSync(statsPath, "utf8"));
+      const pending = Number(stats.rewards?.pendingMeritZlb2 || 0);
+      if (!Number.isFinite(pending) || pending <= 0) {
+        return sendJson(res, 400, { ok: false, error: "Nessun merito maturato da riscattare (pendingMeritZlb2 = 0)" });
+      }
+      const envRaw = fs.existsSync("/opt/zdos-vblockchain/.env.anchor") ? fs.readFileSync("/opt/zdos-vblockchain/.env.anchor", "utf8") : "";
+      const kpMatch = envRaw.match(/^SOLANA_KEYPAIR=(.+)$/m);
+      const kpPath = kpMatch ? kpMatch[1].trim() : "/root/.config/solana/id.json";
+      const amountToMint = Number(pending.toFixed(6));
+
+      const out = execFileSync(
+        "spl-token",
+        [
+          "mint",
+          spl.mint,
+          String(amountToMint),
+          "--recipient-owner",
+          spl.treasury,
+          "--url",
+          "http://127.0.0.1:8895",
+          "--fee-payer",
+          kpPath
+        ],
+        { encoding: "utf8", timeout: 30000 }
+      );
+      const sigMatch = out.match(/Signature:s*([1-9A-HJ-NP-Za-km-z]+)/);
+      const signature = sigMatch ? sigMatch[1] : null;
+
+      stats.rewards.pendingMeritZlb2 = 0;
+      stats.rewards.claimedTotal = Number(((stats.rewards.claimedTotal || 0) + amountToMint).toFixed(6));
+      stats.rewards.lastClaimAt = new Date().toISOString();
+      stats.rewards.lastClaimSig = signature;
+      fs.writeFileSync(statsPath, JSON.stringify(stats, null, 2));
+
+      const logPath = "/opt/zdos-vblockchain/xzsol-claims.json";
+      const claims = fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, "utf8")) : [];
+      const entry = {
+        ts: new Date().toISOString(),
+        amount: amountToMint,
+        mint: spl.mint,
+        treasury: spl.treasury,
+        signature
+      };
+      claims.unshift(entry);
+      fs.writeFileSync(logPath, JSON.stringify(claims.slice(0, 50), null, 2));
+
+      return sendJson(res, 200, { ok: true, claimed: amountToMint, signature, treasury: spl.treasury, mint: spl.mint });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message || "Errore durante il mint SPL claim" });
+    }
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/xzsol/metadata") {
+    try {
+      const meta = JSON.parse(fs.readFileSync("/var/www/zpool-ai/xzsol-metadata.json", "utf8"));
+      return sendJson(res, 200, { ok: true, metadata: meta });
+    } catch {
+      return sendJson(res, 404, { ok: false, error: "Metadata non trovato" });
+    }
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/xzsol/spl") {
+    try {
+      const spl = JSON.parse(fs.readFileSync("/opt/zdos-vblockchain/xzsol-spl.json", "utf8"));
+      return sendJson(res, 200, { ok: true, spl });
+    } catch {
+      return sendJson(res, 200, { ok: false, spl: null });
+    }
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/xzsol/miner-stats") {
+    try {
+      const raw = fs.readFileSync("/opt/zdos-vblockchain/xzsol-miner-stats.json", "utf8");
+      return sendJson(res, 200, { ok: true, miner: JSON.parse(raw) });
+    } catch {
+      return sendJson(res, 200, { ok: true, miner: { rounds: 0, hashesComputed: 0, lastProofHash: null } });
+    }
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/xzsol/miner-control") {
+    let body = "";
+    req.on("data", c => { body += c; if (body.length > 4096) req.destroy(); });
+    req.on("end", () => {
+      try {
+        const payload = JSON.parse(body || "{}");
+        const ctrlPath = "/opt/zdos-vblockchain/xzsol-miner-ctrl.json";
+        let cur = { paused: false, targetZeros: 2, blockZeros: 4 };
+        try { cur = { ...cur, ...JSON.parse(fs.readFileSync(ctrlPath, "utf8")) }; } catch {}
+        if (typeof payload.paused === "boolean") cur.paused = payload.paused;
+        if (payload.action === "pause") cur.paused = true;
+        if (payload.action === "resume") cur.paused = false;
+        if (Number.isFinite(Number(payload.targetZeros))) {
+          cur.targetZeros = Math.max(1, Math.min(6, Number(payload.targetZeros)));
+        }
+        if (Number.isFinite(Number(payload.blockZeros))) {
+          cur.blockZeros = Math.max(cur.targetZeros + 1, Math.min(8, Number(payload.blockZeros)));
+        }
+        fs.writeFileSync(ctrlPath, JSON.stringify(cur, null, 2));
+        return sendJson(res, 200, { ok: true, control: cur });
+      } catch {
+        return sendJson(res, 400, { ok: false, error: "JSON non valido" });
+      }
+    });
+    return;
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/xzsol/state") {
+    const st = loadXzsolState();
+    return sendJson(res, 200, { ok: true, state: st });
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/xzsol/balance") {
+    const addr = (url.searchParams.get("address") || "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD").trim();
+    const st = loadXzsolState();
+    return sendJson(res, 200, { ok: true, address: addr, balance: Number(st.balances?.[addr] || 0), asset: "xzSOL" });
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/xzsol/miner-stats") {
+    try {
+      const raw = fs.readFileSync("/opt/zdos-vblockchain/xzsol-miner-stats.json", "utf8");
+      return sendJson(res, 200, { ok: true, miner: JSON.parse(raw) });
+    } catch {
+      return sendJson(res, 200, { ok: true, miner: { rounds: 0, hashesComputed: 0, lastProofHash: null } });
+    }
+  }
+
+  if (req.method === "POST" && (url.pathname === "/api/xzsol/mint" || url.pathname === "/api/xzsol/transfer")) {
+    let body = "";
+    req.on("data", c => { body += c; if (body.length > 8192) req.destroy(); });
+    req.on("end", () => {
+      try {
+        const p = JSON.parse(body || "{}");
+        const amt = Number(p.amount);
+        if (!Number.isFinite(amt) || amt <= 0) {
+          return sendJson(res, 400, { ok: false, error: "Importo non valido" });
+        }
+        const st = loadXzsolState();
+        st.balances = st.balances || {};
+        st.txs = st.txs || [];
+        const prevBlk = ledger.blocks[ledger.blocks.length - 1];
+        const ts = new Date().toISOString();
+
+        if (url.pathname === "/api/xzsol/mint") {
+          const to = String(p.to || "6C61wDacAtx3QHQYVw17fnm5GEaEAnc1XienNJKn2bsD").trim();
+          st.balances[to] = Number(((st.balances[to] || 0) + amt).toFixed(6));
+          st.totalSupply = Number((st.totalSupply + amt).toFixed(6));
+          const txObj = { type: "XZSOL_MINT", to, amount: amt, ts, refPrevHash: prevBlk.hash };
+          txObj.txHash = sha256(JSON.stringify(txObj));
+          st.txs.push(txObj);
+          saveXzsolState(st);
+          return sendJson(res, 200, { ok: true, tx: txObj, balance: st.balances[to], totalSupply: st.totalSupply });
+        } else {
+          const from = String(p.from || "").trim();
+          const to = String(p.to || "").trim();
+          if (!from || !to) return sendJson(res, 400, { ok: false, error: "Indirizzi from e to obbligatori" });
+          const curFrom = Number(st.balances[from] || 0);
+          if (curFrom < amt) return sendJson(res, 400, { ok: false, error: "Saldo xzSOL insufficiente" });
+          st.balances[from] = Number((curFrom - amt).toFixed(6));
+          st.balances[to] = Number(((st.balances[to] || 0) + amt).toFixed(6));
+          const txObj = { type: "XZSOL_TRANSFER", from, to, amount: amt, ts, refPrevHash: prevBlk.hash };
+          txObj.txHash = sha256(JSON.stringify(txObj));
+          st.txs.push(txObj);
+          saveXzsolState(st);
+          return sendJson(res, 200, { ok: true, tx: txObj, fromBalance: st.balances[from], toBalance: st.balances[to] });
+        }
+      } catch (e) {
+        return sendJson(res, 400, { ok: false, error: e.message });
+      }
+    });
+    return;
+  }
 
   if (req.method === "GET" && (url.pathname === "/health" || url.pathname === "/api/vchain/status")) {
     const railEntries = await Promise.all(
@@ -337,5 +541,34 @@ http.createServer(async (req, res) => {
     });
     return;
   }
+
+  // --- ZDOS MINER · radice Merkle delle prove di lavoro (solo locale, firma HMAC zcomm) ---
+  if (req.method === "POST" && url.pathname === "/api/vchain/work-root") {
+    const rip = req.socket.remoteAddress || "";
+    if (!(rip === "127.0.0.1" || rip === "::1" || rip === "::ffff:127.0.0.1") || req.headers["x-real-ip"] || req.headers["x-forwarded-for"]) return sendJson(res, 403, { ok: false, error: "solo locale" });
+    let body = ""; req.on("data", (c) => { body += c; if (body.length > 4096) req.destroy(); });
+    req.on("end", () => {
+      try {
+        const key = fs.readFileSync("/etc/zcomm/hmac.key", "utf8").trim();
+        const ts = Number(req.headers["x-zcomm-ts"]); const sig = String(req.headers["x-zcomm-signature"] || "");
+        const exp = crypto.createHmac("sha256", key).update(String(ts) + "." + body).digest("hex");
+        if (!/^[0-9a-f]{64}$/.test(sig) || Math.abs(Date.now() / 1000 - ts) > 300 || !crypto.timingSafeEqual(Buffer.from(sig, "hex"), Buffer.from(exp, "hex"))) return sendJson(res, 401, { ok: false, error: "firma non valida" });
+        const p = JSON.parse(body);
+        if (p.type !== "ZMINER_WORK_ROOT" || !/^[0-9a-f]{64}$/.test(p.merkleRoot || "")) return sendJson(res, 400, { ok: false, error: "payload non valido" });
+        const prev = ledger.blocks[ledger.blocks.length - 1];
+        const last = [...ledger.blocks].reverse().find((b) => b.tx && b.tx.type === "ZMINER_WORK_ROOT");
+        if (last && Date.now() - Date.parse(last.timestamp) < 55 * 60 * 1000) return sendJson(res, 429, { ok: false, error: "una radice all'ora al massimo" });
+        const height = prev.height + 1; const timestamp = new Date().toISOString();
+        const tx = { type: "ZMINER_WORK_ROOT", merkleRoot: p.merkleRoot, head: String(p.head || "").slice(0, 64), fromN: +p.fromN, toN: +p.toN, count: +p.count,
+          workPoints: +p.workPoints, jobs: p.jobs || {}, from: +p.from, to: +p.to, rail: "zminer", vm: "ZLang + Solana SPL", note: "prove di lavoro ZDOS Miner: nessun token emesso" };
+        const hash = sha256(JSON.stringify({ height, timestamp, prevHash: prev.hash, tx }));
+        const block = { height, timestamp, prevHash: prev.hash, tx, hash };
+        ledger.blocks.push(block); saveLedger();
+        return sendJson(res, 200, { ok: true, block });
+      } catch (e) { return sendJson(res, 400, { ok: false, error: e.message }); }
+    });
+    return;
+  }
+
   sendJson(res, 404, { ok: false, error: "Not found" });
 }).listen(PORT, "127.0.0.1", () => console.log(`vBLOCKCHAIN + vDeFi (xzSOL) ONLINE :${PORT}`));
