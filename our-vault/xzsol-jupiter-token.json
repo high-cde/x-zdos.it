@@ -1,0 +1,19 @@
+{
+  "address": "E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB",
+  "chainId": 101,
+  "decimals": 9,
+  "name": "ZDOS xzSOL",
+  "symbol": "xzSOL",
+  "logoURI": "https://x-zdos.it/our-vault/xzsol-logo.png",
+  "tags": [
+    "community",
+    "zdos-ecosystem"
+  ],
+  "extensions": {
+    "website": "https://x-zdos.it/our-vault/",
+    "dex": "https://dex.x-zdos.it/",
+    "metadata": "https://x-zdos.it/our-vault/xzsol-metadata.json",
+    "github": "https://github.com/high-cde/x-zdos.it",
+    "twitter": "https://x.com/ZDOS_Core"
+  }
+}

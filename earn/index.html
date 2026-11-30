@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZDOS Earn — Dom-Coin (L$D) Hub</title>
+  <style>
+    :root {
+      --bg: #08090d;
+      --surface: #11141d;
+      --surface-2: #181c28;
+      --border: #252b3b;
+      --text: #eef1f8;
+      --muted: #8b95ad;
+      --accent: #a855f7;
+      --accent-2: #22d3ee;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 9, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #050608;
+    }
+    .wallet-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .wallet-btn.connected {
+      border-color: var(--green);
+      color: var(--green);
+    }
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent-2);
+      background: rgba(34, 211, 238, 0.1);
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    h1, h2 { font-size: 1.25rem; line-height: 1.3; margin-bottom: 8px; }
+    p.sub { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-val { font-size: 1.15rem; font-weight: 800; margin-top: 4px; color: var(--text); }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .option:hover { border-color: var(--accent); }
+    .option.selected { border-color: var(--accent-2); background: rgba(34, 211, 238, 0.08); }
+    .option.correct { border-color: var(--green); background: rgba(16, 185, 129, 0.12); }
+    .option.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.12); }
+    .radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      flex-shrink: 0;
+    }
+    .option.selected .radio-dot { border-color: var(--accent-2); background: var(--accent-2); }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #050608;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .task-item:last-child { border-bottom: none; }
+    .task-title { font-weight: 700; font-size: 0.92rem; }
+    .task-desc { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .task-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .task-btn.done {
+      border-color: var(--green);
+      color: var(--green);
+      cursor: default;
+    }
+
+    input.addr-input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.75rem; color: var(--muted); word-break: break-all; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px;
+      z-index: 30;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-item.active { color: var(--accent-2); }
+    .nav-icon { font-size: 1.15rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-badge">L$D</div>
+    <span>ZDOS Earn</span>
+  </div>
+  <button id="connectBtn" class="wallet-btn" onclick="connectPhantom()">Collega Phantom</button>
+</header>
+
+<main>
+  <!-- HOME VIEW -->
+  <section id="view-home" class="view active">
+    <div class="card">
+      <span class="tag">Sovereign Rewards · Solana</span>
+      <h1>Guadagna Dom-Coin (L$D) nell'ecosistema ZDOS</h1>
+      <p class="sub">Completa i quiz sulla sicurezza non-custodial, esplora i moduli ZDOS &amp; OurVelvet e riscatta i tuoi L$D direttamente su Solana Mainnet.</p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Saldo Guadagnato</div>
+          <div class="stat-val" id="homeBalance">0.00 L$D</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Peg di Riferimento</div>
+          <div class="stat-val">€0.0064</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(20,241,149,0.35);">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <img src="https://x-zdos.it/our-vault/xzsol-logo.png" alt="Logo ufficiale ZDOS xzSOL" width="44" height="44" style="border-radius:10px;border:1px solid rgba(20,241,149,0.45);background:#070b14;" />
+        <div>
+          <span class="tag" style="margin-bottom:2px;">Liquidità Attiva · DEX Vault</span>
+          <h2 style="margin:0;">ZDOS xzSOL ($xzSOL) · Peg €0.01</h2>
+        </div>
+      </div>
+      <p class="sub" style="margin-bottom:8px;">Mint SPL Sovrano (Supply 1.250 xzSOL · Riserva DEX: <strong>250 xzSOL</strong>):</p>
+      <div class="mono">E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB</div>
+      <div class="stats-grid" style="margin-top:10px;">
+        <div class="stat-box">
+          <div class="stat-label">Vault DEX ATA (8rYg...4GUD)</div>
+          <div class="stat-val" style="color:#14f195;">250.00 xzSOL</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Quotazione Live DEX</div>
+          <div class="stat-val" id="earnXzsolRate">~65.48 / 0.01 SOL</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:0.82rem;">
+        <a href="https://dex.x-zdos.it/" target="_blank" rel="noopener" style="color:#14f195;">Apri Sovereign DEX ↗</a>
+        <a href="https://x-zdos.it/zpool/" target="_blank" rel="noopener" style="color:var(--accent-2);">Pool &amp; Telemetria $xzSOL ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Trasparenza On-Chain</span>
+      <h2>Contratto &amp; Vesting L$D Verificato</h2>
+      <p class="sub" style="margin-bottom:8px;">Mint Solana (Freeze Authority Revocata · Peg €0.0064):</p>
+      <div class="mono">FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP</div>
+      <p class="sub" style="margin:10px 0 4px;">150.000.000 L$D bloccati su Jupiter Lock:</p>
+      <a href="https://solscan.io/tx/42VNrD3ZSvAjTBmhnmXAdjMfJXAitKbF8Bycd1RnStj9LVAsxxHDwgNSyiXPiKFRnzmPEvvL9FXorMK9hDoHJh9v" target="_blank" rel="noopener" style="color:var(--accent-2);font-size:0.82rem;">Verifica TX su Solscan ↗</a>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view">
+    <div class="card">
+      <span class="tag" id="quizCategory">Security &amp; Sovereignty</span>
+      <h2 id="quizQuestion">Caricamento domanda...</h2>
+      <p class="sub" id="quizProgress">Domanda 1 di 3 · Premio: +25 L$D</p>
+      <div id="quizOptions"></div>
+      <button id="submitQuizBtn" class="btn-primary" onclick="submitQuiz()">Conferma Risposta</button>
+      <div id="quizFeedback" class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- EARN VIEW -->
+  <section id="view-earn" class="view">
+    <div class="card">
+      <span class="tag">Missioni Ecosistema</span>
+      <h2>Attività &amp; Bounty ZDOS</h2>
+      <p class="sub">Completa le azioni verificate per accumulare L$D nel tuo saldo interno.</p>
+
+      <div class="task-item">
+        <div>
+          <div class="task-title">Esplora ZDOS Sovereign DEX ($xzSOL &amp; L$D)</div>
+          <div class="task-desc">Verifica la riserva di 250 xzSOL (peg €0.01) su dex.x-zdos.it</div>
+        </div>
+        <button class="task-btn" id="task-dex" onclick="claimTask('dex', 40, 'https://dex.x-zdos.it/')">+40 L$D</button>
+      </div>
+
+      <div class="task-item">
+        <div>
+          <div class="task-title">Controlla ZPool AI &amp; Nodo $xzSOL</div>
+          <div class="task-desc">Verifica supply (1.250 xzSOL) e telemetria su x-zdos.it/zpool/</div>
+        </div>
+        <button class="task-btn" id="task-xzpool" onclick="claimTask('xzpool', 45, 'https://x-zdos.it/zpool/')">+45 L$D</button>
+      </div>
+
+      <div class="task-item">
+        <div>
+          <div class="task-title">Verifica Vesting Trasparenza</div>
+          <div class="task-desc">Controlla il lock da 150M L$D su x-zdos.it</div>
+        </div>
+        <button class="task-btn" id="task-vesting" onclick="claimTask('vesting', 35, 'https://x-zdos.it/lsd-trasparenza/vesting/')">+35 L$D</button>
+      </div>
+
+      <div class="task-item">
+        <div>
+          <div class="task-title">Segui @ZDOS_Core su X</div>
+          <div class="task-desc">Resta aggiornato sulle release ZLang e ZDOS</div>
+        </div>
+        <button class="task-btn" id="task-x" onclick="claimTask('x', 30, 'https://x.com/ZDOS_Core')">+30 L$D</button>
+      </div>
+
+      <div class="task-item">
+        <div>
+          <div class="task-title">Apri ZPool AI / K.I.R.A.</div>
+          <div class="task-desc">Testa i nodi di inferenza distribuiti su x-zdos.it</div>
+        </div>
+        <button class="task-btn" id="task-kira" onclick="claimTask('kira', 50, 'https://x-zdos.it')">+50 L$D</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WITHDRAW VIEW -->
+  <section id="view-withdraw" class="view">
+    <div class="card">
+      <span class="tag">Payout &amp; Conversione DEX</span>
+      <h2>Riscatta in $xzSOL o Dom-Coin (L$D)</h2>
+      <p class="sub">Saldo accumulato: <strong id="withdrawBalance" style="color:var(--text);">0.00 L$D</strong> (soglia minima: 50 L$D).</p>
+      <label for="payoutAssetSelect" style="display:block;font-size:0.8rem;color:var(--muted);margin:10px 0 4px;">Asset di destinazione (Cassa DEX verificata):</label>
+      <select id="payoutAssetSelect" onchange="updatePayoutPreview()" class="addr-input" style="margin-bottom:8px;">
+        <option value="xzSOL">ZDOS xzSOL ($xzSOL · Peg €0.01 · Riserva DEX: 250 xzSOL)</option>
+        <option value="L$D">Dom-Coin (L$D · Peg €0.0064)</option>
+      </select>
+      <div id="payoutPreviewBox" class="mono" style="margin-bottom:10px;color:#14f195;">Equivalente stimato: 0.0000 xzSOL (rapporto peg 0.64)</div>
+      <input type="text" id="walletInput" class="addr-input" placeholder="Indirizzo Solana (es. A4JY5VGS...)" />
+      <button id="withdrawBtn" class="btn-primary" onclick="requestWithdraw()">Richiedi Riscatto su Solana</button>
+      <div id="withdrawFeedback" class="feedback"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchTab('home', this)">
+    <span class="nav-icon">⌂</span>
+    <span>Home</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('quiz', this)">
+    <span class="nav-icon">✓</span>
+    <span>Quiz</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('earn', this)">
+    <span class="nav-icon">◈</span>
+    <span>Earn</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('withdraw', this)">
+    <span class="nav-icon">⇄</span>
+    <span id="navBalance">0.00 L$D</span>
+  </button>
+</nav>
+
+<script>
+  const QUESTIONS = [
+    {
+      cat: "Sicurezza Non-Custodial",
+      q: "Qual è il modo più sicuro per conservare grandi quantità di crypto (inclusi L$D e SOL) a lungo termine?",
+      opts: [
+        "Usare un hardware wallet o cold storage custodito in un luogo sicuro",
+        "Lasciarli su un exchange centralizzato con KYC",
+        "Inviarli a un conoscente per custodirli",
+        "Salvarli in chiaro nelle note del telefono"
+      ],
+      ans: 0,
+      reward: 25
+    },
+    {
+      cat: "Architettura ZDOS & Solana",
+      q: "Cosa garantisce la revoca della Freeze Authority sul mint di Dom-Coin (L$D)?",
+      opts: [
+        "Nessuna autorità centrale può congelare i token nei wallet degli utenti",
+        "Il token cambia automaticamente rete da Solana a Ethereum",
+        "Le commissioni di rete diventano negative",
+        "La supply aumenta ogni giorno"
+      ],
+      ans: 0,
+      reward: 25
+    },
+    {
+      cat: "Trasparenza Vesting",
+      q: "Dove sono bloccati i 150.000.000 L$D di riserva dell'ecosistema ZDOS?",
+      opts: [
+        "Su Jupiter Lock (LocpQgucEQHbqNABEYvBvwoxCPsSbG91A1QaQhQQqjn) on-chain",
+        "In un foglio Excel privato",
+        "Su un conto bancario tradizionale",
+        "In un server FTP non verificabile"
+      ],
+      ans: 0,
+      reward: 25
+    }
+  ];
+
+  let state = JSON.parse(localStorage.getItem("zdos_earn_state") || '{"balance":0,"qIndex":0,"tasks":{},"wallet":""}');
+  let selectedOption = null;
+
+  function saveState() {
+    localStorage.setItem("zdos_earn_state", JSON.stringify(state));
+    updateBalances();
+  }
+
+  function updateBalances() {
+    const fmt = state.balance.toFixed(2) + " L$D";
+    document.getElementById("homeBalance").textContent = fmt;
+    document.getElementById("withdrawBalance").textContent = fmt;
+    document.getElementById("navBalance").textContent = fmt;
+    if (state.wallet) {
+      document.getElementById("walletInput").value = state.wallet;
+      const btn = document.getElementById("connectBtn");
+      btn.textContent = state.wallet.slice(0, 4) + "..." + state.wallet.slice(-4);
+      btn.classList.add("connected");
+    }
+    for (const key of Object.keys(state.tasks)) {
+      const el = document.getElementById("task-" + key);
+      if (el) {
+        el.textContent = "Completato ✓";
+        el.classList.add("done");
+      }
+    }
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("view-" + name).classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  async function connectPhantom() {
+    try {
+      const provider = window.solana || window.phantom?.solana;
+      if (!provider || !provider.isPhantom) {
+        alert("Apri questa pagina dal browser interno di Phantom Mobile o installa Phantom.");
+        return;
+      }
+      const resp = await provider.connect();
+      state.wallet = resp.publicKey.toString();
+      saveState();
+    } catch (e) {
+      alert("Connessione annullata: " + e.message);
+    }
+  }
+
+  function renderQuiz() {
+    const feedback = document.getElementById("quizFeedback");
+    feedback.textContent = "";
+    selectedOption = null;
+
+    if (state.qIndex >= QUESTIONS.length) {
+      document.getElementById("quizCategory").textContent = "Quiz Completato";
+      document.getElementById("quizQuestion").textContent = "Hai completato tutti i quiz disponibili per questa sessione!";
+      document.getElementById("quizProgress").textContent = "Torna nella sezione Earn per altre missioni ZDOS.";
+      document.getElementById("quizOptions").innerHTML = "";
+      document.getElementById("submitQuizBtn").style.display = "none";
+      return;
+    }
+
+    const item = QUESTIONS[state.qIndex];
+    document.getElementById("quizCategory").textContent = item.cat;
+    document.getElementById("quizQuestion").textContent = item.q;
+    document.getElementById("quizProgress").textContent = `Domanda ${state.qIndex + 1} di ${QUESTIONS.length} · Premio: +${item.reward} L$D`;
+
+    const container = document.getElementById("quizOptions");
+    container.innerHTML = "";
+    item.opts.forEach((opt, idx) => {
+      const div = document.createElement("div");
+      div.className = "option";
+      div.innerHTML = `<div class="radio-dot"></div><div>${opt}</div>`;
+      div.onclick = () => {
+        document.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+        div.classList.add("selected");
+        selectedOption = idx;
+      };
+      container.appendChild(div);
+    });
+  }
+
+  function submitQuiz() {
+    if (selectedOption === null) return;
+    const item = QUESTIONS[state.qIndex];
+    const opts = document.querySelectorAll(".option");
+    const feedback = document.getElementById("quizFeedback");
+
+    if (selectedOption === item.ans) {
+      opts[selectedOption].classList.add("correct");
+      state.balance += item.reward;
+      state.qIndex += 1;
+      saveState();
+      feedback.style.color = "var(--green)";
+      feedback.textContent = `Risposta esatta! +${item.reward} L$D accreditati.`;
+      setTimeout(renderQuiz, 1100);
+    } else {
+      opts[selectedOption].classList.add("wrong");
+      feedback.style.color = "var(--red)";
+      feedback.textContent = "Risposta errata, riprova.";
+    }
+  }
+
+  function claimTask(id, reward, url) {
+    if (state.tasks[id]) return;
+    window.open(url, "_blank", "noopener");
+    state.tasks[id] = true;
+    state.balance += reward;
+    saveState();
+  }
+
+  function updatePayoutPreview() {
+    const sel = document.getElementById("payoutAssetSelect");
+    const box = document.getElementById("payoutPreviewBox");
+    if (!sel || !box) return;
+    if (sel.value === "xzSOL") {
+      const xzAmt = Number((state.balance * 0.0064 / 0.01).toFixed(4));
+      box.style.color = "#14f195";
+      box.textContent = `Equivalente stimato: ${xzAmt.toFixed(4)} xzSOL (Mint E2cdLNMi...CFWvPB · Riserva DEX: 250 xzSOL)`;
+    } else {
+      box.style.color = "var(--accent-2)";
+      box.textContent = `Equivalente stimato: ${state.balance.toFixed(2)} L$D (Mint FSwCz9qg...MxDgP · Peg €0.0064)`;
+    }
+  }
+
+  async function requestWithdraw() {
+    const addr = document.getElementById("walletInput").value.trim();
+    const sel = document.getElementById("payoutAssetSelect");
+    const chosenToken = sel ? sel.value : "xzSOL";
+    const fb = document.getElementById("withdrawFeedback");
+    const btn = document.getElementById("withdrawBtn");
+
+    if (state.balance < 50) {
+      fb.style.color = "var(--amber)";
+      fb.textContent = "Servono almeno 50.00 L$D per richiedere il prelievo.";
+      return;
+    }
+    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(addr)) {
+      fb.style.color = "var(--red)";
+      fb.textContent = "Inserisci un indirizzo Solana base58 valido.";
+      return;
+    }
+
+    const rawLsd = state.balance;
+    const isXzsol = chosenToken === "xzSOL";
+    const sendAmount = isXzsol ? Number((rawLsd * 0.0064 / 0.01).toFixed(4)) : rawLsd;
+    const mintAddr = isXzsol
+      ? "E2cdLNMiAyRdZs6zPnMTDtNdVtVmVNHLnsshsnCFWvPB"
+      : "FSwCz9qgcvfWGEU8QU3h4fQpyQ8TB2KLHYC9bmoMxDgP";
+
+    btn.disabled = true;
+    fb.style.color = "var(--accent-2)";
+    fb.textContent = `Invio richiesta payout di ${sendAmount} ${chosenToken} in corso...`;
+
+    try {
+      const res = await fetch("/api/dex/airdrop", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          recipient: addr,
+          wallet: addr,
+          token: chosenToken,
+          mint: mintAddr,
+          amount: sendAmount,
+          source: "zdos-earn-xzsol-dex"
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      state.balance = 0;
+      state.wallet = addr;
+      saveState();
+      updatePayoutPreview();
+      fb.style.color = "var(--green)";
+      const sig = data.signature || data.tx || "";
+      fb.innerHTML = sig
+        ? `Inviati ${sendAmount} ${chosenToken}! <a href="https://solscan.io/tx/${sig}" target="_blank" rel="noopener" style="color:var(--accent-2);">Vedi TX ↗</a>`
+        : `Richiesta elaborata per ${sendAmount} ${chosenToken} verso ${addr.slice(0,6)}...${addr.slice(-4)}.`;
+    } catch (err) {
+      fb.style.color = "var(--amber)";
+      fb.textContent = `Payout automatico non completato (${err.message}). Il tuo saldo di ${rawLsd.toFixed(2)} L$D è rimasto intatto.`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  fetch("https://dex.x-zdos.it/api/dex/quote?token=xzSOL&side=SOL_TO_TOKEN&amount=0.01")
+    .then(r => r.ok ? r.json() : null)
+    .then(q => {
+      if (q && q.ok && q.outAmount) {
+        const el = document.getElementById("earnXzsolRate");
+        if (el) el.textContent = q.outAmount + " / 0.01 SOL";
+      }
+    }).catch(() => {});
+  updatePayoutPreview();
+
+  updateBalances();
+  renderQuiz();
+</script>
+</body>
+</html>
